@@ -30,7 +30,7 @@ A production build refuses to start in this mode (see `src/lib/env.ts`).
    - Activate International Payments (cards), and request Apple Pay and Google Pay if eligible. *None of these are verified for this account yet.*
    - Create a webhook to `https://YOUR_DOMAIN/api/webhooks/razorpay` with these events: `payment.captured`, `order.paid`, `payment.failed`, `refund.processed`, `payment.dispute.created`, `payment.dispute.won`.
 3. Copy `.env.example`, fill in every value, and store them in your host's secret manager.
-4. Deploy. Vercel or any Node 22 host works: `npm run build && npm start`.
+4. Deploy. Step-by-step Vercel guide: [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md). Any Node 22 host also works: `npm run build && npm start`.
 
 ## Scripts
 
