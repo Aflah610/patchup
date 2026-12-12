@@ -11,6 +11,7 @@ import { useAppState } from "@/lib/client/store";
 type Tool = { id: string; href: string; title: string; body: string; Icon: ComponentType<{ size?: number }>; free?: boolean; tone: string };
 
 const supportTools: Tool[] = [
+  { id: "guide", href: "/guide", title: "Talk it through", body: "A scripted guide for today's lesson, urges and hard moments.", Icon: IconSparkle, free: true, tone: "champagne" },
   { id: "pause", href: "/pause", title: "Emergency Pause", body: "Two minutes of support when things feel like too much.", Icon: IconPause, free: true, tone: "rose" },
   { id: "wave", href: "/support/wave", title: "Ride the Wave", body: "Breathe through an urge without acting on it.", Icon: IconWave, free: true, tone: "lavender" },
   { id: "journal", href: "/support/journal", title: "Private journal", body: "Encrypted writing space with gentle prompts.", Icon: IconPen, free: true, tone: "champagne" },

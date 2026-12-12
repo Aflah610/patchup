@@ -55,6 +55,9 @@ function TodayInner() {
         <h1 className="mt-1 font-display text-[2.4rem] leading-[1.05]">
           {greeting()}{s.prefs.name ? `, ${s.prefs.name}` : ""}.
         </h1>
+        <Link href="/guide" className="mt-3 inline-flex items-center gap-2 text-[14.5px] font-semibold text-moss underline decoration-1 underline-offset-[5px]">
+          Talk it through with your guide <IconArrow size={15} />
+        </Link>
       </header>
 
       <AnimatePresence>

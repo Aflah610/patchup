@@ -98,3 +98,22 @@ test("Ride the Wave offers a grounding option without breathing", async ({ page 
   await page.getByRole("button", { name: "I'm ready to check in" }).click();
   await expect(page.getByText("How does the wave feel now?")).toBeVisible();
 });
+
+test("scripted guide walks through today's lesson", async ({ page }) => {
+  await onboard(page);
+  await page.goto("/today");
+  await page.getByRole("link", { name: /Talk it through with your guide/ }).click();
+  await expect(page).toHaveURL(/\/guide/);
+  await page.getByRole("button", { name: "Walk me through today's lesson" }).click();
+  await expect(page.getByText("Today is Day 1: Getting through today.")).toBeVisible();
+  await page.getByRole("button", { name: "Skip to the exercise" }).click();
+  await expect(page.getByRole("link", { name: /Start Day 1/ })).toBeVisible();
+  await page.getByRole("button", { name: "Something else" }).click();
+  await page.getByRole("button", { name: "I want to text them" }).click();
+  await page.getByRole("button", { name: "Comfort" }).click();
+  await expect(page.getByRole("link", { name: /Ride the Wave/ })).toBeVisible();
+  await page.getByLabel("Type a message").fill("I can't sleep");
+  await page.getByRole("button", { name: "Send", exact: true }).click();
+  await expect(page.getByRole("link", { name: /Night Comfort/ })).toBeVisible();
+  await noHorizontalOverflow(page);
+});
