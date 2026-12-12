@@ -16,8 +16,11 @@ const isoReq = (v: unknown) => iso(v) as string;
 export class PgRepo implements Repo {
   constructor(private pool: Pool) {}
 
-  static fromUrl(url: string) {
-    return new PgRepo(new Pool({ connectionString: url, max: 5, ssl: url.includes("localhost") || url.includes("127.0.0.1") ? false : { rejectUnauthorized: false } }));
+  static fromUrl(url: string, ca?: string) {
+    const local = url.includes("localhost") || url.includes("127.0.0.1");
+    // With DATABASE_CA_CERT set the server certificate is verified; without it the connection is encrypted but unverified.
+    const ssl = local ? false : ca ? { ca, rejectUnauthorized: true } : { rejectUnauthorized: false };
+    return new PgRepo(new Pool({ connectionString: url, max: 5, ssl }));
   }
 
   private q<T = Record<string, unknown>>(sql: string, params: unknown[] = []) {
@@ -293,22 +296,25 @@ export class PgRepo implements Repo {
   }
 
   async metrics(product: string): Promise<AdminMetrics> {
-    const [u] = await this.q<{ n: string }>(`select count(*) n from profiles`);
-    const [p] = await this.q<{ n: string }>(`select count(*) n from entitlements where product=$1 and status='active'`, [product]);
-    const [rev] = await this.q<{ s: string | null }>(`select sum(amount_cents) s from payment_transactions where kind='payment' and status='captured'`);
-    const [ref] = await this.q<{ s: string | null }>(`select sum(amount_cents) s from payment_transactions where kind='refund'`);
-    const dc = await this.q<{ day: number; n: string }>(`select day, count(*) n from day_progress where status='completed' group by day`);
-    const [reach] = await this.q<Record<string, string>>(
-      `select count(*) filter (where m>=3) d3, count(*) filter (where m>=7) d7, count(*) filter (where m>=14) d14, count(*) filter (where m>=30) d30
-       from (select user_id, max(day) m from day_progress where status='completed' group by user_id) x`,
-    );
-    const gs = await this.q<{ game: string; n: string }>(`select game, count(*) n from mini_game_sessions group by game`);
-    const [sup] = await this.q<{ n: string }>(`select count(*) n from support_requests where status='open'`);
+    const [[u], [p], [money], dc, [reach], gs, [sup]] = await Promise.all([
+      this.q<{ n: string }>(`select count(*) n from profiles`),
+      this.q<{ n: string }>(`select count(*) n from entitlements where product=$1 and status='active'`, [product]),
+      this.q<{ rev: string | null; ref: string | null }>(
+        `select sum(amount_cents) filter (where kind='payment' and status='captured') rev, sum(amount_cents) filter (where kind='refund') ref from payment_transactions`,
+      ),
+      this.q<{ day: number; n: string }>(`select day, count(*) n from day_progress where status='completed' group by day`),
+      this.q<Record<string, string>>(
+        `select count(*) filter (where m>=3) d3, count(*) filter (where m>=7) d7, count(*) filter (where m>=14) d14, count(*) filter (where m>=30) d30
+         from (select user_id, max(day) m from day_progress where status='completed' group by user_id) x`,
+      ),
+      this.q<{ game: string; n: string }>(`select game, count(*) n from mini_game_sessions group by game`),
+      this.q<{ n: string }>(`select count(*) n from support_requests where status='open'`),
+    ]);
     const totalUsers = Number(u.n);
     const paidUsers = Number(p.n);
-    const refundedCents = Number(ref.s ?? 0);
+    const refundedCents = Number(money.ref ?? 0);
     return {
-      totalUsers, paidUsers, freeUsers: totalUsers - paidUsers, revenueCents: Number(rev.s ?? 0) - refundedCents, refundedCents,
+      totalUsers, paidUsers, freeUsers: totalUsers - paidUsers, revenueCents: Number(money.rev ?? 0) - refundedCents, refundedCents,
       conversionRate: totalUsers ? paidUsers / totalUsers : 0,
       dayCompletions: Object.fromEntries(dc.map((r) => [Number(r.day), Number(r.n)])),
       usersReachedDay: { day3: Number(reach.d3), day7: Number(reach.d7), day14: Number(reach.d14), day30: Number(reach.d30) },

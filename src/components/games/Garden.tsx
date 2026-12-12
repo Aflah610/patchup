@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
 import { Button, Chip, inputCls } from "@/components/ui";
 import { logSession, saveGame } from "@/lib/client/actions";
@@ -33,7 +33,7 @@ function Flower({ plant, x, i }: { plant: Plant; x: number; i: number }) {
   const h = 46 + (i % 3) * 10;
   return (
     <g transform={`translate(${x} 0)`}>
-      <motion.path
+      <m.path
         d={`M0 160 C-3 ${160 - h / 2} 3 ${160 - h * 0.8} 0 ${160 - h}`}
         stroke="var(--sage)"
         strokeWidth="2.5"
@@ -42,16 +42,16 @@ function Flower({ plant, x, i }: { plant: Plant; x: number; i: number }) {
         animate={{ pathLength: bloomed ? 1 : 0.45 }}
         transition={{ duration: 1.1, ease: "easeOut" }}
       />
-      <motion.ellipse cx="-7" cy={160 - h * 0.35} rx="7" ry="3.2" fill="var(--sage)" transform={`rotate(-30 -7 ${160 - h * 0.35})`} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4 }} />
+      <m.ellipse cx="-7" cy={160 - h * 0.35} rx="7" ry="3.2" fill="var(--sage)" transform={`rotate(-30 -7 ${160 - h * 0.35})`} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4 }} />
       {bloomed ? (
-        <motion.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 140, damping: 11, delay: 0.6 }} style={{ originX: "0px", originY: `${160 - h}px` }}>
+        <m.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 140, damping: 11, delay: 0.6 }} style={{ originX: "0px", originY: `${160 - h}px` }}>
           {[0, 60, 120, 180, 240, 300].map((a) => (
             <ellipse key={a} cx="0" cy={160 - h - 8} rx="5" ry="9" fill={color} opacity=".95" transform={`rotate(${a} 0 ${160 - h})`} />
           ))}
           <circle cx="0" cy={160 - h} r="4.5" fill="var(--champagne)" />
-        </motion.g>
+        </m.g>
       ) : (
-        <motion.circle cx="0" cy={160 - h * 0.45} r="4" fill={color} opacity=".7" initial={{ scale: 0 }} animate={{ scale: 1 }} />
+        <m.circle cx="0" cy={160 - h * 0.45} r="4" fill={color} opacity=".7" initial={{ scale: 0 }} animate={{ scale: 1 }} />
       )}
     </g>
   );
@@ -151,7 +151,7 @@ export function Garden({ day, onComplete, mode }: GameProps & { mode: "plant" | 
 
       <AnimatePresence>
         {thisSession.length > 0 && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-2">
+          <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-2">
             <p className="text-[14px] font-semibold">Planted today</p>
             {thisSession.map((p) => (
               <div key={p.id} className="flex items-center justify-between gap-3 rounded-md bg-surface-2 px-4 py-3">
@@ -167,7 +167,7 @@ export function Garden({ day, onComplete, mode }: GameProps & { mode: "plant" | 
                 </Button>
               </div>
             ))}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

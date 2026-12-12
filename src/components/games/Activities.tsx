@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button, Chip, Spinner, inputCls } from "@/components/ui";
@@ -41,21 +41,21 @@ export function FeelingsNeed({ day, onComplete }: GameProps) {
       </div>
       <AnimatePresence>
         {sel.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
+          <m.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
             <p className="mb-1 text-[14px] text-muted">It makes sense to feel {sel.slice(0, 2).join(" and ").toLowerCase()}{sel.length > 2 ? ", and more" : ""} right now.</p>
             <p className="mb-2.5 mt-4 text-[15px] font-semibold">One thing I need today is…</p>
             <div className="flex flex-wrap gap-2">
               {needs.map((n) => <Chip key={n} selected={need === n} onClick={() => setNeed(n)}>{n}</Chip>)}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       <AnimatePresence>
         {need && (
-          <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="rounded-lg border border-accent/40 bg-accent/10 p-5">
+          <m.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="rounded-lg border border-accent/40 bg-accent/10 p-5">
             <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-accent">Your small plan</p>
             <p className="mt-2 font-display text-xl leading-snug">{needActions[need]}</p>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
       <DoneBar disabled={!need} onClick={() => { saveGame("dayNeeds", [...getGame<unknown[]>("dayNeeds", []), { feelings: sel, need, at: new Date().toISOString() }]); logSession("feelings-need", day); onComplete(); }} />
@@ -92,7 +92,7 @@ export function UrgeMap({ day, onComplete }: GameProps) {
         ))}
       </ol>
       {cur && (
-        <motion.div key={cur.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-3 rounded-md bg-surface-2 p-4">
+        <m.div key={cur.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-3 rounded-md bg-surface-2 p-4">
           <p className="font-semibold">{cur.q}</p>
           <div className="flex flex-wrap gap-2">{cur.opts.map((o) => <Chip key={o} onClick={() => setVals((v) => ({ ...v, [cur.key]: o }))}>{o}</Chip>)}</div>
           <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (custom.trim()) { setVals((v) => ({ ...v, [cur.key]: custom.trim() })); setCustom(""); } }}>
@@ -100,7 +100,7 @@ export function UrgeMap({ day, onComplete }: GameProps) {
             <input id="urge-custom" value={custom} maxLength={80} onChange={(e) => setCustom(e.target.value)} placeholder="Something else…" className={inputCls} />
             <Button type="submit" variant="secondary" disabled={!custom.trim()}>Add</Button>
           </form>
-        </motion.div>
+        </m.div>
       )}
       {!cur && (
         <p className="rounded-md bg-sage/10 p-4 text-[15px] leading-relaxed">
@@ -211,7 +211,7 @@ export function DigitalBoundary({ day, onComplete }: GameProps) {
         <div className="relative grid size-20 shrink-0 place-items-center">
           <svg viewBox="0 0 80 80" className="absolute inset-0" aria-hidden>
             <circle cx="40" cy="40" r="34" stroke="var(--line-strong)" strokeWidth="5" fill="none" />
-            <motion.circle cx="40" cy="40" r="34" stroke="var(--sage)" strokeWidth="5" fill="none" strokeLinecap="round" transform="rotate(-90 40 40)" initial={false} animate={{ pathLength: pct }} transition={{ duration: 0.6 }} />
+            <m.circle cx="40" cy="40" r="34" stroke="var(--sage)" strokeWidth="5" fill="none" strokeLinecap="round" transform="rotate(-90 40 40)" initial={false} animate={{ pathLength: pct }} transition={{ duration: 0.6 }} />
           </svg>
           <IconShield size={28} className="text-sage" />
         </div>
@@ -261,10 +261,10 @@ export function Milestone({ day, onComplete, week, withToolSelection }: GameProp
     <Stage className="space-y-5">
       <div className="grid grid-cols-2 gap-2.5">
         {stats.map((x, i) => (
-          <motion.div key={x.l} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} className="rounded-md bg-surface-2 p-4">
+          <m.div key={x.l} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} className="rounded-md bg-surface-2 p-4">
             <p className="font-display text-3xl">{x.n}</p>
             <p className="text-[13px] text-muted">{x.l}</p>
-          </motion.div>
+          </m.div>
         ))}
       </div>
       <p className="text-[13.5px] text-muted">These aren&apos;t scores. They&apos;re a record of you showing up. Days you skipped don&apos;t count against you.</p>
@@ -315,12 +315,12 @@ export function CompassionBuilder({ day, onComplete }: GameProps) {
         )}
       </div>
       {stage < 4 && (
-        <motion.div key={stage} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
+        <m.div key={stage} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
           <p className="text-[14px] font-semibold">{stage + 1}. {groups[stage][1]}</p>
           {frag[groups[stage][0]].map((f) => (
             <button key={f} onClick={() => { const next = [...picks, f]; setPicks(next); if (next.length === 4) setText(next.join(" ")); }} className="block min-h-12 w-full rounded-md border border-line bg-surface px-4 py-3 text-left text-[15px] hover:border-accent/60">{f}</button>
           ))}
-        </motion.div>
+        </m.div>
       )}
       {stage === 4 && <p className="text-[13px] text-muted">Change any words so it sounds like you. We&apos;ll keep it in Support for hard moments.</p>}
       <DoneBar disabled={stage < 4 || !text.trim()} onClick={() => { saveGame("compassion", { text, at: new Date().toISOString() }); logSession("compassion-builder", day); onComplete(); }} />
@@ -394,7 +394,7 @@ export function Defusion({ day, onComplete }: GameProps) {
         </svg>
         <AnimatePresence>
           {leaves.map((l, i) => (
-            <motion.div
+            <m.div
               key={l.id}
               initial={{ x: -40, opacity: 0, rotate: -8 }}
               animate={{ x: 380, opacity: [0, 1, 1, 0], rotate: [-8, 4, -4, 6] }}
@@ -403,7 +403,7 @@ export function Defusion({ day, onComplete }: GameProps) {
               style={{ top: 30 + (i % 3) * 55 }}
             >
               {l.t}
-            </motion.div>
+            </m.div>
           ))}
         </AnimatePresence>
         {leaves.length === 0 && <p className="absolute inset-0 grid place-items-center px-8 text-center text-[14px] text-muted">The stream is quiet. Place a thought on a leaf below.</p>}
@@ -469,5 +469,3 @@ export function ToolkitBuilder({ day, onComplete }: GameProps) {
     </Stage>
   );
 }
-
-export { tools as toolCatalogue };

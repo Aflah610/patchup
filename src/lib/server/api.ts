@@ -11,8 +11,11 @@ export class HttpError extends Error {
   }
 }
 
-export const json = (data: unknown, status = 200) =>
-  NextResponse.json(data, { status, headers: { "Cache-Control": "no-store" } });
+export const json = (data: unknown, status = 200, cacheControl = "no-store") =>
+  NextResponse.json(data, { status, headers: { "Cache-Control": cacheControl } });
+
+/** Static course content: safe to keep in the user's own browser cache briefly, never in shared caches. */
+export const PRIVATE_CONTENT_CACHE = "private, max-age=300";
 
 export async function requireUser(): Promise<SessionUser> {
   const u = await getSessionUser();

@@ -44,14 +44,6 @@ export function ButtonLink({
   );
 }
 
-export function Card({ className, children, as: As = "div", ...rest }: { className?: string; children: ReactNode; as?: "div" | "section" | "article" | "li" } & Record<string, unknown>) {
-  return (
-    <As className={clsx("card p-5", className)} {...rest}>
-      {children}
-    </As>
-  );
-}
-
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
   return <p className={clsx("text-[11px] font-bold uppercase tracking-[0.2em] text-sage", className)}>{children}</p>;
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useRef, useState } from "react";
 import type { CardSortDeck } from "@/content/types";
 import { Button } from "@/components/ui";
@@ -61,7 +61,7 @@ export function CardSort({ deck, day, onComplete }: GameProps & { deck: CardSort
       <div className="relative grid min-h-[150px] place-items-center">
         <AnimatePresence mode="popLayout">
           {current && !feedback && (
-            <motion.div
+            <m.div
               key={current.id}
               drag
               dragSnapToOrigin
@@ -80,10 +80,10 @@ export function CardSort({ deck, day, onComplete }: GameProps & { deck: CardSort
             >
               <p className="font-display text-[1.45rem] leading-snug">&ldquo;{current.text}&rdquo;</p>
               <p className="mt-3 text-[12px] text-faint">Drag to a box, or tap one below</p>
-            </motion.div>
+            </m.div>
           )}
           {feedback && fb && (
-            <motion.div
+            <m.div
               key={"fb" + fb.id}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -99,10 +99,10 @@ export function CardSort({ deck, day, onComplete }: GameProps & { deck: CardSort
               </p>
               <p className="text-[15px] leading-relaxed text-text/90">{fb.explanation}</p>
               <Button block onClick={() => setFeedback(null)}>{remaining.length ? "Next thought" : "See summary"}</Button>
-            </motion.div>
+            </m.div>
           )}
           {finished && (
-            <motion.div key="summary" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full space-y-3">
+            <m.div key="summary" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full space-y-3">
               {deck.bins.map((b) => {
                 const cards = placed.filter((p) => p.bin === b.id).map((p) => deck.cards.find((c) => c.id === p.cardId)!);
                 return (
@@ -117,7 +117,7 @@ export function CardSort({ deck, day, onComplete }: GameProps & { deck: CardSort
                 );
               })}
               <p className="pt-1 text-[15px] leading-relaxed">{deck.closing}</p>
-            </motion.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

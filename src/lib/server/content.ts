@@ -1,9 +1,9 @@
 import "server-only";
-import { days, getDay } from "@/content/days";
+import { getDay } from "@/content/days";
 import * as games from "@/content/games";
-import { CONTENT_VERSION, outline } from "@/content/outline";
+import { CONTENT_VERSION } from "@/content/outline";
 import type { JourneyDay } from "@/content/types";
-import type { Repo } from "./repo/types";
+import type { ContentVersionRow, Repo } from "./repo/types";
 
 type DayOverride = Partial<Pick<JourneyDay, "title" | "checkInPrompt" | "completion">> & {
   learn?: Partial<JourneyDay["learn"]>;
@@ -17,10 +17,25 @@ type DayOverride = Partial<Pick<JourneyDay, "title" | "checkInPrompt" | "complet
  * a content version whose text overrides are layered on top, without a deploy.
  * Structural changes (new activities) still go through code review.
  */
+let publishedCache: { at: number; value: ContentVersionRow | null } | null = null;
+const PUBLISHED_TTL_MS = 60_000;
+
+/** The published version changes rarely, so each server instance re-reads it at most once a minute. */
+async function publishedVersion(r: Repo) {
+  if (publishedCache && Date.now() - publishedCache.at < PUBLISHED_TTL_MS) return publishedCache.value;
+  const value = await r.getPublishedContentVersion().catch(() => null);
+  publishedCache = { at: Date.now(), value };
+  return value;
+}
+
+export function clearPublishedContentCache() {
+  publishedCache = null;
+}
+
 export async function resolveDay(r: Repo, n: number): Promise<{ day: JourneyDay; version: string } | null> {
   const base = getDay(n);
   if (!base) return null;
-  const published = await r.getPublishedContentVersion().catch(() => null);
+  const published = await publishedVersion(r);
   const ov = (published?.overrides?.[String(n)] ?? null) as DayOverride | null;
   if (!ov) return { day: base, version: CONTENT_VERSION };
   return {
@@ -52,8 +67,3 @@ export const toolContent = {
 } as const;
 
 export type ToolId = keyof typeof toolContent;
-
-export function allDays() {
-  return days;
-}
-export { outline };

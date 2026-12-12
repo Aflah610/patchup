@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
 import type { ScenarioSet } from "@/content/types";
 import { Button } from "@/components/ui";
@@ -37,7 +37,7 @@ export function NextStep({ set, day, onComplete }: GameProps & { set: ScenarioSe
       )}
       <AnimatePresence mode="wait">
         {!done ? (
-          <motion.div key={sc.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
+          <m.div key={sc.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
             <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-faint">Scenario {idx + 1} of {set.scenarios.length} · {sc.title}</p>
             <div className="rounded-lg bg-surface-2 p-5">
               <p className="font-display text-[1.35rem] leading-snug">{sc.situation}</p>
@@ -61,10 +61,10 @@ export function NextStep({ set, day, onComplete }: GameProps & { set: ScenarioSe
             </div>
             <AnimatePresence mode="wait">
               {choice && (
-                <motion.div key={choice.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-2 rounded-md border border-line p-4" role="status">
+                <m.div key={choice.id} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-2 rounded-md border border-line p-4" role="status">
                   <span className={clsx("inline-block rounded-full border px-2.5 py-0.5 text-[11.5px] font-bold", lensStyle[choice.lens].cls)}>{lensStyle[choice.lens].label}</span>
                   <p className="text-[15px] leading-relaxed">{choice.outcome}</p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
             {seen.length > 0 && (
@@ -74,16 +74,16 @@ export function NextStep({ set, day, onComplete }: GameProps & { set: ScenarioSe
                 <Button block onClick={() => { setIdx(idx + 1); setCurrent(null); }}>{idx + 1 < set.scenarios.length ? "Next situation" : "Finish"}</Button>
               </div>
             )}
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
+          <m.div key="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-4">
             <p className="font-display text-2xl">You explored {Object.values(explored).flat().length} paths.</p>
             <p className="text-[15px] leading-relaxed text-muted">Every situation and relationship is different. Choosing in advance, while calm, can make hard moments a little easier.</p>
             <ul className="space-y-2">
               {set.scenarios.map((s) => <li key={s.id} className="rounded-md bg-surface-2 p-3 text-[14px]">{s.takeaway}</li>)}
             </ul>
             <DoneBar onClick={() => { logSession(`next-step:${set.id}`, day); onComplete(); }} />
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </Stage>

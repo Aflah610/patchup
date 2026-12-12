@@ -86,7 +86,7 @@ export class RazorpayProvider implements PaymentProvider {
 /* Uses the same signature scheme so the verification path is real.    */
 /* ------------------------------------------------------------------ */
 
-export const SANDBOX_SECRET = "sandbox-key-secret";
+const SANDBOX_SECRET = "sandbox-key-secret";
 export const SANDBOX_WEBHOOK_SECRET = "sandbox-webhook-secret";
 
 const sandboxPayments = new Map<string, ProviderPayment>();
@@ -125,13 +125,7 @@ export class SandboxProvider implements PaymentProvider {
   }
 }
 
-let override: PaymentProvider | null = null;
-export function _setProviderForTests(p: PaymentProvider | null) {
-  override = p;
-}
-
 export function paymentProvider(): PaymentProvider {
-  if (override) return override;
   if (paymentsMode === "razorpay") {
     return new RazorpayProvider(env.razorpayKeyId, env.razorpayKeySecret, env.razorpayWebhookSecret);
   }

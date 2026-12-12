@@ -67,17 +67,20 @@ export async function applyOps(r: Repo, userId: string, ops: SyncOp[], premium: 
 
 /** Rebuild the client state from the database (used on sign-in / new device). */
 export async function loadState(r: Repo, userId: string) {
-  const vault = await userVault(r, userId);
-  const prefs = (await r.getPreferences(userId))?.data ?? {};
+  const [vault, prefsRow, progressRows, gameRows, moods, boundaryRows, goalRows, sessions] = await Promise.all([
+    userVault(r, userId), r.getPreferences(userId), r.listDayProgress(userId), r.listGameStates(userId),
+    r.listMoods(userId), r.listBoundaryEvents(userId), r.listGoals(userId), r.listGameSessions(userId),
+  ]);
+  const prefs = prefsRow?.data ?? {};
   const { nameEnc, boundary, ...settings } = prefs as Record<string, unknown> & {
     nameEnc?: string;
     boundary?: { startDate: string | null; intentionEnc?: string; mode: string };
   };
   const progress = Object.fromEntries(
-    (await r.listDayProgress(userId)).map((p) => [p.day, { status: p.status, step: p.step, oneMinute: p.oneMinute, completedAt: p.completedAt, updatedAt: p.updatedAt }]),
+    progressRows.map((p) => [p.day, { status: p.status, step: p.step, oneMinute: p.oneMinute, completedAt: p.completedAt, updatedAt: p.updatedAt }]),
   );
   const games: Record<string, unknown> = {};
-  for (const g of await r.listGameStates(userId)) {
+  for (const g of gameRows) {
     try {
       games[g.game] = vault.openJson(`game:${g.game}`, g.stateEnc);
     } catch {
@@ -87,17 +90,17 @@ export async function loadState(r: Repo, userId: string) {
   return {
     prefs: { ...settings, name: nameEnc ? vault.open("name", nameEnc) : undefined },
     progress,
-    moods: await r.listMoods(userId),
+    moods,
     boundary: {
       startDate: boundary?.startDate ?? null,
       mode: boundary?.mode ?? null,
       intention: boundary?.intentionEnc ? vault.open("boundary-intention", boundary.intentionEnc) : "",
-      events: (await r.listBoundaryEvents(userId)).map((e) => ({
+      events: boundaryRows.map((e) => ({
         id: e.id, type: e.type, strategy: e.strategy, note: e.noteEnc ? vault.open("boundary-note", e.noteEnc) : null, createdAt: e.createdAt,
       })),
     },
-    goals: (await r.listGoals(userId)).map((g) => ({ id: g.id, text: vault.open("goal", g.textEnc), status: g.status, createdAt: g.createdAt })),
+    goals: goalRows.map((g) => ({ id: g.id, text: vault.open("goal", g.textEnc), status: g.status, createdAt: g.createdAt })),
     games,
-    sessions: await r.listGameSessions(userId),
+    sessions,
   };
 }

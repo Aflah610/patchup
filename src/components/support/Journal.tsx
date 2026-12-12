@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { useSession } from "@/components/layout/Providers";
 import { MoodFace, moodScale } from "@/components/session/CheckIn";
@@ -101,7 +101,7 @@ export function Journal() {
       {!writing ? (
         <Button size="lg" block onClick={() => setWriting(true)}>Write an entry</Button>
       ) : (
-        <motion.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="card space-y-4 p-5" aria-label="New entry">
+        <m.section initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="card space-y-4 p-5" aria-label="New entry">
           <div>
             <p className="mb-2 text-[13px] font-semibold text-muted">A prompt, if it helps</p>
             <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
@@ -117,9 +117,9 @@ export function Journal() {
           <div>
             <p className="mb-2 text-[13px] font-semibold text-muted">Mood (optional)</p>
             <div className="flex gap-1.5" role="radiogroup" aria-label="Mood">
-              {moodScale.map((m) => (
-                <button key={m.v} role="radio" aria-checked={mood === m.v} aria-label={m.label} onClick={() => setMood(mood === m.v ? null : m.v)} className={`rounded-full p-1 ${mood === m.v ? "bg-accent/20" : ""}`}>
-                  <MoodFace v={m.v} size={34} />
+              {moodScale.map((option) => (
+                <button key={option.v} role="radio" aria-checked={mood === option.v} aria-label={option.label} onClick={() => setMood(mood === option.v ? null : option.v)} className={`rounded-full p-1 ${mood === option.v ? "bg-accent/20" : ""}`}>
+                  <MoodFace v={option.v} size={34} />
                 </button>
               ))}
             </div>
@@ -129,7 +129,7 @@ export function Journal() {
             <Button variant="secondary" onClick={() => setWriting(false)}>Close</Button>
             <Button block disabled={!body.trim() || saving} onClick={save}>{saving ? "Saving…" : "Save entry"}</Button>
           </div>
-        </motion.section>
+        </m.section>
       )}
 
       {error ? (
@@ -142,7 +142,7 @@ export function Journal() {
         <ul className="space-y-3">
           <AnimatePresence initial={false}>
             {entries.map((e) => (
-              <motion.li key={e.id} layout exit={{ opacity: 0, height: 0 }} className="card overflow-hidden p-0">
+              <m.li key={e.id} layout exit={{ opacity: 0, height: 0 }} className="card overflow-hidden p-0">
                 <button className="flex w-full items-start gap-3 p-4 text-left" onClick={() => setOpen(open === e.id ? null : e.id)} aria-expanded={open === e.id}>
                   {e.mood && <MoodFace v={e.mood} size={30} />}
                   <span className="min-w-0 flex-1">
@@ -164,7 +164,7 @@ export function Journal() {
                     )}
                   </div>
                 )}
-              </motion.li>
+              </m.li>
             ))}
           </AnimatePresence>
         </ul>

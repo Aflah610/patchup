@@ -80,7 +80,7 @@ export function saveReflection(day: number, answers: string[]) {
 
 /* ------------------------------ API helper ------------------------------ */
 
-export class ApiError extends Error {
+class ApiError extends Error {
   constructor(public status: number, message: string) {
     super(message);
   }
@@ -93,7 +93,6 @@ export async function api<T>(path: string, init?: { method?: string; body?: unkn
       method: init?.method ?? (init?.body ? "POST" : "GET"),
       headers: init?.body ? { "Content-Type": "application/json" } : undefined,
       body: init?.body ? JSON.stringify(init.body) : undefined,
-      cache: "no-store",
     });
   } catch {
     throw new ApiError(0, "You seem to be offline. Your work is kept on this device.");

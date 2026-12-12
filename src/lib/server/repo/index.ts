@@ -11,14 +11,10 @@ export function repo(): Repo {
   if (!g.__patchupRepo) {
     g.__patchupRepo =
       dbMode === "postgres"
-        ? PgRepo.fromUrl(env.databaseUrl)
+        ? PgRepo.fromUrl(env.databaseUrl, env.databaseCaCert || undefined)
         : new MemoryRepo(process.env.PATCHUP_DEV_DB_FILE ?? path.join(process.cwd(), ".data", "dev-db.json"));
   }
   return g.__patchupRepo;
-}
-
-export function _setRepoForTests(r: Repo) {
-  g.__patchupRepo = r;
 }
 
 export type { Repo } from "./types";

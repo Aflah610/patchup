@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Chip } from "@/components/ui";
 import { addBoundaryEvent, logSession } from "@/lib/client/actions";
@@ -130,7 +130,7 @@ export function RideTheWave({
           <path d={wavePath(amp * 0.8, offset.current + 2, 340, 200, 140)} fill="var(--rose)" opacity=".18" />
         </svg>
         <div className="absolute inset-0 grid place-items-center">
-          <motion.div
+          <m.div
             animate={{ scale }}
             transition={{ duration: 0.3, ease: "linear" }}
             className="grid size-24 place-items-center rounded-full border border-line-strong bg-bg/60"
@@ -139,7 +139,7 @@ export function RideTheWave({
             <span className="text-[13px] font-semibold text-text">
               {phase === "ride" && mode === "ground" ? `${5 - groundStep}` : phase === "ride" ? (breath.phase === "in" ? "Breathe in" : "Breathe out") : `${intensity}/10`}
             </span>
-          </motion.div>
+          </m.div>
         </div>
         <p className="sr-only" aria-live="polite">
           {phase === "ride" && mode === "breathe" ? (breath.phase === "in" ? "Breathe in for four" : "Breathe out for six") : ""}

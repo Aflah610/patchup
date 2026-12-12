@@ -19,7 +19,7 @@ import { env, isProduction } from "@/lib/env";
 
 const DEV_FALLBACK_KEY = Buffer.alloc(32, 7); // dev/test only; refused in production
 
-export const KEK_VERSION = 1;
+const KEK_VERSION = 1;
 
 function masterKey(): Buffer {
   if (env.journalMasterKey) {
@@ -31,7 +31,7 @@ function masterKey(): Buffer {
   return DEV_FALLBACK_KEY;
 }
 
-export type Sealed = { v: 1; iv: string; ct: string; tag: string };
+type Sealed = { v: 1; iv: string; ct: string; tag: string };
 
 function seal(key: Buffer, plaintext: Buffer, aad: string): Sealed {
   const iv = randomBytes(12);

@@ -1,22 +1,23 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import type { CardSortDeck, ScenarioSet } from "@/content/types";
-import { DigitalBoundary, ThoughtDetective } from "@/components/games/Activities";
-import { CardSort } from "@/components/games/CardSort";
-import { Garden, GardenScene, type GardenState } from "@/components/games/Garden";
-import { NextStep } from "@/components/games/NextStep";
-import { RideTheWave } from "@/components/games/RideTheWave";
-import { Room } from "@/components/games/Room";
-import { Universe } from "@/components/games/Universe";
+import { CardSort, DigitalBoundary, Garden, GardenScene, NextStep, RideTheWave, Room, ThoughtDetective, Universe } from "@/components/games";
+import type { GardenState } from "@/components/games/Garden";
 import { PremiumGate } from "@/components/session/PremiumGate";
-import { Journal } from "@/components/support/Journal";
-import { BoundaryTracker, Letters, NightComfort, SetbackRecovery } from "@/components/support/Tools";
 import { Button, ButtonLink, Chip, EmptyState, ErrorState, Notice, Spinner, Title, TopBar } from "@/components/ui";
 import { api, saveGame } from "@/lib/client/actions";
 import { useAppState } from "@/lib/client/store";
+
+const loading = () => <Spinner />;
+const Journal = dynamic(() => import("@/components/support/Journal").then((m) => m.Journal), { loading });
+const BoundaryTracker = dynamic(() => import("@/components/support/Tools").then((m) => m.BoundaryTracker), { loading });
+const Letters = dynamic(() => import("@/components/support/Tools").then((m) => m.Letters), { loading });
+const NightComfort = dynamic(() => import("@/components/support/Tools").then((m) => m.NightComfort), { loading });
+const SetbackRecovery = dynamic(() => import("@/components/support/Tools").then((m) => m.SetbackRecovery), { loading });
 
 function Fetch<T>({ id, children }: { id: string; children: (d: T) => ReactNode }) {
   const [d, setD] = useState<T | null>(null);

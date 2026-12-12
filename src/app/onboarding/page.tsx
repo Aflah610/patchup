@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -132,7 +132,7 @@ export default function Onboarding() {
       </div>
 
       <AnimatePresence mode="wait" custom={dir}>
-        <motion.div
+        <m.div
           key={step}
           custom={dir}
           initial={{ opacity: 0, x: dir * 28 }}
@@ -261,7 +261,7 @@ export default function Onboarding() {
               <Button size="lg" block disabled={!canNext} onClick={() => go(step + 1)}>Continue</Button>
             </div>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

@@ -1,10 +1,9 @@
 "use client";
 
 import clsx from "clsx";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
-import { brand } from "@/config/brand";
 import { outline, stages } from "@/content/outline";
 import { useSession } from "@/components/layout/Providers";
 import { EmptyState, Eyebrow, Title } from "@/components/ui";
@@ -50,7 +49,7 @@ export default function JourneyPage() {
               <ol className="relative space-y-2 pl-6">
                 <span aria-hidden className="absolute bottom-3 left-[11px] top-3 w-px bg-line-strong" />
                 {outline.filter((d) => d.week === st.week).map((d, i) => {
-                  const a = dayAccess(d.day, progress, !!me?.premium, brand.freeDays);
+                  const a = dayAccess(d.day, progress, !!me?.premium);
                   const isCur = d.day === cur && a !== "completed";
                   const href = a === "premium" ? "/unlock" : a === "upcoming" ? undefined : `/journey/${d.day}`;
                   const inner = (
@@ -73,13 +72,13 @@ export default function JourneyPage() {
                     </>
                   );
                   return (
-                    <motion.li key={d.day} initial={{ opacity: 0, x: -6 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }} className="relative">
+                    <m.li key={d.day} initial={{ opacity: 0, x: -6 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }} className="relative">
                       {href ? (
                         <Link href={href} className={clsx("flex items-center gap-3 rounded-md border p-4 transition-colors", isCur ? "border-accent/50 bg-accent/10" : "border-line bg-surface hover:border-line-strong")}>{inner}</Link>
                       ) : (
                         <div aria-disabled className="flex items-center gap-3 rounded-md border border-line bg-surface/50 p-4 opacity-75">{inner}</div>
                       )}
-                    </motion.li>
+                    </m.li>
                   );
                 })}
               </ol>
