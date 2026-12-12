@@ -1,0 +1,29 @@
+import { brand } from "@/config/brand";
+import { HttpError, json, limit, requireUser, route } from "@/lib/server/api";
+import { paymentProvider } from "@/lib/server/payments/provider";
+import { createCheckoutOrder, PaymentError } from "@/lib/server/payments/service";
+import { repo } from "@/lib/server/repo";
+
+export const POST = route(async (req: Request) => {
+  limit(req, "checkout", 10);
+  const user = await requireUser();
+  try {
+    const p = paymentProvider();
+    const res = await createCheckoutOrder(repo(), p, user);
+    if (res.alreadyOwned) return json({ alreadyOwned: true });
+    return json({
+      alreadyOwned: false,
+      provider: p.name,
+      keyId: res.keyId,
+      orderId: res.order.providerOrderId,
+      amount: res.order.amountCents,
+      currency: res.order.currency,
+      name: brand.name,
+      description: brand.product.name,
+      email: user.email,
+    });
+  } catch (e) {
+    if (e instanceof PaymentError) throw new HttpError(e.code === "auth" ? 401 : 502, e.message);
+    throw e;
+  }
+});

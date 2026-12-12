@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Patchup design tokens                                               */
+/* Dark ("midnight") is the default; light ("ivory") follows the       */
+/* system or the user's choice. All text pairs meet WCAG AA.           */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: #1c1b29;
+  --bg-deep: #151421;
+  --surface: #242232;
+  --surface-2: #2e2b40;
+  --surface-3: #39354e;
+  --line: rgb(245 240 233 / 0.09);
+  --line-strong: rgb(245 240 233 / 0.18);
+  --text: #f5f0e9;
+  --muted: #b3adbf;
+  --faint: #8a8499;
+  --lavender: #d6b9e8;
+  --rose: #e5b4c3;
+  --sage: #9db8a6;
+  --champagne: #e8d3a9;
+  --accent: var(--lavender);
+  --accent-ink: #241a2e;
+  --danger: #f0a3a3;
+  --glow-a: rgb(214 185 232 / 0.16);
+  --glow-b: rgb(229 180 195 / 0.1);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f0e9;
+  --bg-deep: #ede6dc;
+  --surface: #fffdf9;
+  --surface-2: #f1ebe3;
+  --surface-3: #e6ded3;
+  --line: rgb(36 34 50 / 0.09);
+  --line-strong: rgb(36 34 50 / 0.18);
+  --text: #242232;
+  --muted: #5c5568;
+  --faint: #7a7386;
+  --lavender: #7a5594;
+  --rose: #a4566e;
+  --sage: #4b6b56;
+  --champagne: #8a6a2f;
+  --accent: #6c4886;
+  --accent-ink: #fffdf9;
+  --danger: #a63d3d;
+  --glow-a: rgb(214 185 232 / 0.35);
+  --glow-b: rgb(229 180 195 / 0.25);
+  --shadow: 0 1px 2px rgb(36 34 50 / 0.04), 0 18px 40px -28px rgb(36 34 50 / 0.35);
+  color-scheme: light;
+}
+
+/* Night Comfort: lowest stimulation, warm and dim. */
+:root[data-night="true"] {
+  --bg: #0f0e16;
+  --bg-deep: #0b0a10;
+  --surface: #17151f;
+  --surface-2: #1d1a27;
+  --surface-3: #24212f;
+  --text: #e7ddd0;
+  --muted: #a69c90;
+  --accent: #cdb38a;
+  --lavender: #b9a3c7;
+  --glow-a: rgb(205 179 138 / 0.06);
+  --glow-b: transparent;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-deep: var(--bg-deep);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-lavender: var(--lavender);
+  --color-rose: var(--rose);
+  --color-sage: var(--sage);
+  --color-champagne: var(--champagne);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-danger: var(--danger);
+  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: 1.75rem;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft ambient glow + fine grain texture behind everything. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, var(--glow-a), transparent 60%),
+    radial-gradient(50rem 30rem at -10% 30%, var(--glow-b), transparent 60%);
+}
+.ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings: "SOFT" 60, "WONK" 0;
+  letter-spacing: -0.015em;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 0.75rem;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--lavender) 40%, transparent);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px; /* prevents iOS zoom on focus */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-reduced-motion="on"] *,
+:root[data-reduced-motion="on"] *::before,
+:root[data-reduced-motion="on"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes drift {
+  from { transform: translateX(-10%); }
+  to { transform: translateX(110%); }
+}
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
