@@ -86,3 +86,15 @@ test("progress syncs to the server and survives sign-out / sign-in", async ({ pa
   await expect(page).toHaveURL(/\/today/);
   await expect(page.getByText("1 of 30 explored")).toBeVisible();
 });
+
+test("Ride the Wave offers a grounding option without breathing", async ({ page }) => {
+  await onboard(page);
+  await page.goto("/support/wave");
+  await page.getByRole("button", { name: "Grounding, no breathing" }).click();
+  await page.getByRole("button", { name: "Start riding the wave" }).click();
+  await expect(page.getByText("Name five things you can see right now.")).toBeVisible();
+  await expect(page.getByText(/Breathe (in|out)/)).toHaveCount(0);
+  for (let i = 0; i < 4; i++) await page.getByRole("button", { name: "Next" }).click();
+  await page.getByRole("button", { name: "I'm ready to check in" }).click();
+  await expect(page.getByText("How does the wave feel now?")).toBeVisible();
+});

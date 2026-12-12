@@ -10,6 +10,15 @@ import { DoneBar, Stage, type GameProps } from "./common";
 const IN = 4;
 const OUT = 6;
 
+/** Non-breathing alternative: a 5-4-3-2-1 senses walk the user steps through at their own pace. */
+const GROUND_STEPS = [
+  "Name five things you can see right now.",
+  "Notice four things you can touch: your clothes, the chair, the floor.",
+  "Listen for three sounds, near or far.",
+  "Find two things you can smell, or two scents you like.",
+  "Notice one thing you can taste, or take a sip of water.",
+];
+
 /** Breathing pacer: returns phase and progress (0..1) within it. */
 function useBreath(running: boolean) {
   const [t, setT] = useState(0);
@@ -58,7 +67,9 @@ export function RideTheWave({
   const [history, setHistory] = useState<number[]>([]);
   const [rounds, setRounds] = useState(0);
   const [choice, setChoice] = useState<string | null>(null);
-  const breath = useBreath(phase === "ride");
+  const [mode, setMode] = useState<"breathe" | "ground">("breathe");
+  const [groundStep, setGroundStep] = useState(0);
+  const breath = useBreath(phase === "ride" && mode === "breathe");
   const amp = 14 + intensity * 7.5;
   const offset = useRef(0);
   const [, force] = useState(0);
@@ -78,10 +89,15 @@ export function RideTheWave({
 
   // After three breaths, pause to check in.
   useEffect(() => {
-    if (phase === "ride" && breath.breaths >= 3) setPhase("check");
-  }, [phase, breath.breaths]);
+    if (phase === "ride" && mode === "breathe" && breath.breaths >= 3) setPhase("check");
+  }, [phase, mode, breath.breaths]);
 
-  const scale = phase === "ride" ? (breath.phase === "in" ? 0.7 + 0.3 * breath.p : 1 - 0.3 * breath.p) : 0.85;
+  function startRide() {
+    setGroundStep(0);
+    setPhase("ride");
+  }
+
+  const scale = phase === "ride" && mode === "ground" ? 0.85 + groundStep * 0.03 : phase === "ride" ? (breath.phase === "in" ? 0.7 + 0.3 * breath.p : 1 - 0.3 * breath.p) : 0.85;
   const guidance = useMemo(() => {
     const lines = [
       "Notice where you feel it in your body.",
@@ -107,7 +123,7 @@ export function RideTheWave({
 
   return (
     <Stage className="p-0">
-      <div className="relative h-[220px] w-full overflow-hidden bg-gradient-to-b from-surface-2 to-surface">
+      <div className="relative h-[220px] w-full overflow-hidden bg-surface-2">
         <svg viewBox="0 0 340 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
           <path d={wavePath(amp * 0.6, offset.current * 1.3 + 1)} fill="var(--lavender)" opacity=".14" />
           <path d={wavePath(amp, offset.current)} fill="var(--lavender)" opacity=".28" />
@@ -121,12 +137,12 @@ export function RideTheWave({
             aria-hidden
           >
             <span className="text-[13px] font-semibold text-text">
-              {phase === "ride" ? (breath.phase === "in" ? "Breathe in" : "Breathe out") : `${intensity}/10`}
+              {phase === "ride" && mode === "ground" ? `${5 - groundStep}` : phase === "ride" ? (breath.phase === "in" ? "Breathe in" : "Breathe out") : `${intensity}/10`}
             </span>
           </motion.div>
         </div>
         <p className="sr-only" aria-live="polite">
-          {phase === "ride" ? (breath.phase === "in" ? "Breathe in for four" : "Breathe out for six") : ""}
+          {phase === "ride" && mode === "breathe" ? (breath.phase === "in" ? "Breathe in for four" : "Breathe out for six") : ""}
         </p>
       </div>
 
@@ -159,11 +175,32 @@ export function RideTheWave({
                 className="mt-3 w-full accent-[var(--accent)]"
               />
             </div>
-            <Button size="lg" block onClick={() => setPhase("ride")}>Start riding the wave</Button>
+            <div>
+              <p className="mb-2 text-[14px] font-semibold">How do you want to ride it?</p>
+              <div className="flex flex-wrap gap-2">
+                <Chip selected={mode === "breathe"} onClick={() => setMode("breathe")}>Slow breathing</Chip>
+                <Chip selected={mode === "ground"} onClick={() => setMode("ground")}>Grounding, no breathing</Chip>
+              </div>
+              {mode === "ground" && <p className="mt-2 text-[13px] text-muted">If breathing exercises make you more anxious, use your senses instead. Go at your own pace.</p>}
+            </div>
+            <Button size="lg" block onClick={startRide}>Start riding the wave</Button>
           </>
         )}
 
-        {phase === "ride" && (
+        {phase === "ride" && mode === "ground" && (
+          <div className="space-y-4 text-center">
+            <p className="font-display text-xl">{GROUND_STEPS[groundStep]}</p>
+            <p className="text-[13px] text-faint">Step {groundStep + 1} of {GROUND_STEPS.length}. Take as long as you need.</p>
+            <div className="flex justify-center gap-2">
+              <Button variant="secondary" size="sm" onClick={() => (groundStep < GROUND_STEPS.length - 1 ? setGroundStep(groundStep + 1) : setPhase("check"))}>
+                {groundStep < GROUND_STEPS.length - 1 ? "Next" : "I'm ready to check in"}
+              </Button>
+              {groundStep < GROUND_STEPS.length - 1 && <Button variant="quiet" size="sm" onClick={() => setPhase("check")}>Check in now</Button>}
+            </div>
+          </div>
+        )}
+
+        {phase === "ride" && mode === "breathe" && (
           <div className="space-y-4 text-center">
             <p className="font-display text-xl">{guidance}</p>
             <p className="text-[13px] text-faint">In for {IN}, out for {OUT}. Breath {Math.min(breath.breaths + 1, 3)} of 3</p>
@@ -176,9 +213,9 @@ export function RideTheWave({
             <p className="font-display text-xl">How does the wave feel now?</p>
             <p className="text-[14px] text-muted">It&apos;s okay if it hasn&apos;t changed. Sometimes waves take a while.</p>
             <div className="grid grid-cols-3 gap-2">
-              <Button variant="secondary" onClick={() => { rate(Math.max(1, intensity - 2)); setPhase(rounds >= 2 ? "choose" : "ride"); }}>Smaller</Button>
-              <Button variant="secondary" onClick={() => { rate(intensity); setPhase(rounds >= 2 ? "choose" : "ride"); }}>Same</Button>
-              <Button variant="secondary" onClick={() => { rate(Math.min(10, intensity + 1)); setPhase(rounds >= 2 ? "choose" : "ride"); }}>Bigger</Button>
+              <Button variant="secondary" onClick={() => { rate(Math.max(1, intensity - 2)); setGroundStep(0); setPhase(rounds >= 2 ? "choose" : "ride"); }}>Smaller</Button>
+              <Button variant="secondary" onClick={() => { rate(intensity); setGroundStep(0); setPhase(rounds >= 2 ? "choose" : "ride"); }}>Same</Button>
+              <Button variant="secondary" onClick={() => { rate(Math.min(10, intensity + 1)); setGroundStep(0); setPhase(rounds >= 2 ? "choose" : "ride"); }}>Bigger</Button>
             </div>
             <Button variant="quiet" block onClick={() => setPhase("choose")}>I&apos;m done riding for now</Button>
           </div>
