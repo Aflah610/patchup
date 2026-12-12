@@ -40,15 +40,13 @@ export default function SupportPage() {
     const locked = !t.free && !me?.premium;
     return (
       <li>
-        <Link href={t.href} className="card flex items-center gap-4 p-4 transition-colors hover:border-line-strong">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full" style={{ background: `color-mix(in oklab, var(--${t.tone}) 16%, transparent)`, color: `var(--${t.tone})` }}>
-            <t.Icon size={21} />
-          </span>
+        <Link href={t.href} className="group flex items-start gap-4 border-b border-line py-4">
+          <span aria-hidden className="mt-1.5 h-2.5 w-2.5 shrink-0" style={{ background: `var(--${t.tone})` }} />
           <span className="min-w-0 flex-1">
-            <span className="block text-[15.5px] font-semibold">{t.title}</span>
-            <span className="block text-[13px] leading-snug text-muted">{t.body}</span>
+            <span className="block font-display text-[1.2rem] leading-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{t.title}</span>
+            <span className="mt-0.5 block text-[13.5px] leading-snug text-muted">{t.body}</span>
           </span>
-          {locked ? <IconLock size={17} /> : <IconArrow size={17} />}
+          <span className="mt-1 text-faint">{locked ? <IconLock size={16} /> : <IconArrow size={16} />}</span>
         </Link>
       </li>
     );
@@ -62,17 +60,17 @@ export default function SupportPage() {
       </div>
       {pinnedTools.length > 0 && (
         <section>
-          <h2 className="mb-3 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">Your pinned tools</h2>
-          <ul className="space-y-2.5">{pinnedTools.map((t) => <Row key={t.id} t={t} />)}</ul>
+          <h2 className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.2em] text-sage">Your pinned tools</h2>
+          <ul className="border-t border-line-strong">{pinnedTools.map((t) => <Row key={t.id} t={t} />)}</ul>
         </section>
       )}
       <section>
-        <h2 className="mb-3 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">Always free</h2>
-        <ul className="space-y-2.5">{free.map((t) => <Row key={t.id} t={t} />)}</ul>
+        <h2 className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.2em] text-sage">Always free</h2>
+        <ul className="border-t border-line-strong">{free.map((t) => <Row key={t.id} t={t} />)}</ul>
       </section>
       <section>
-        <h2 className={clsx("mb-3 text-[13px] font-bold uppercase tracking-[0.14em] text-faint")}>More tools</h2>
-        <ul className="space-y-2.5">{more.map((t) => <Row key={t.id} t={t} />)}</ul>
+        <h2 className={clsx("mb-3 text-[11.5px] font-bold uppercase tracking-[0.2em] text-sage")}>More tools</h2>
+        <ul className="border-t border-line-strong">{more.map((t) => <Row key={t.id} t={t} />)}</ul>
       </section>
     </div>
   );

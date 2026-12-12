@@ -76,7 +76,7 @@ export function CardSort({ deck, day, onComplete }: GameProps & { deck: CardSort
               animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
               whileDrag={{ scale: 1.04, rotate: 2, cursor: "grabbing" }}
-              className="w-full max-w-[320px] cursor-grab touch-none select-none rounded-3xl border border-line-strong bg-surface-2 p-6 text-center shadow-xl"
+              className="w-full max-w-[320px] cursor-grab touch-none select-none rounded-lg border border-line-strong bg-surface-2 p-6 text-center shadow-xl"
             >
               <p className="font-display text-[1.45rem] leading-snug">&ldquo;{current.text}&rdquo;</p>
               <p className="mt-3 text-[12px] text-faint">Drag to a box, or tap one below</p>
@@ -88,7 +88,7 @@ export function CardSort({ deck, day, onComplete }: GameProps & { deck: CardSort
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="w-full space-y-3 rounded-3xl border border-line bg-surface-2 p-5"
+              className="w-full space-y-3 rounded-lg border border-line bg-surface-2 p-5"
               role="status"
             >
               <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-faint">&ldquo;{fb.text}&rdquo;</p>
@@ -106,7 +106,7 @@ export function CardSort({ deck, day, onComplete }: GameProps & { deck: CardSort
               {deck.bins.map((b) => {
                 const cards = placed.filter((p) => p.bin === b.id).map((p) => deck.cards.find((c) => c.id === p.cardId)!);
                 return (
-                  <div key={b.id} className="rounded-2xl border border-line bg-surface-2 p-4">
+                  <div key={b.id} className="rounded-md border border-line bg-surface-2 p-4">
                     <p className="text-[13px] font-bold">{b.label} <span className="text-faint">({cards.length})</span></p>
                     {cards.length > 0 && (
                       <ul className="mt-1.5 space-y-1 text-[14px] text-muted">
@@ -137,7 +137,7 @@ export function CardSort({ deck, day, onComplete }: GameProps & { deck: CardSort
                 onClick={() => place(b.id)}
                 aria-label={`Place in ${b.label}`}
                 className={clsx(
-                  "flex min-h-[88px] flex-col items-center justify-center rounded-2xl border-2 border-dashed p-3 text-center transition-all",
+                  "flex min-h-[88px] flex-col items-center justify-center rounded-md border-2 border-dashed p-3 text-center transition-all",
                   dragOver === b.id ? "scale-[1.03] border-accent bg-accent/15" : "border-line-strong bg-surface hover:border-accent/60",
                   "disabled:opacity-60",
                 )}

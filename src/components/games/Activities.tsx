@@ -52,7 +52,7 @@ export function FeelingsNeed({ day, onComplete }: GameProps) {
       </AnimatePresence>
       <AnimatePresence>
         {need && (
-          <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="rounded-3xl border border-accent/40 bg-accent/10 p-5">
+          <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="rounded-lg border border-accent/40 bg-accent/10 p-5">
             <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-accent">Your small plan</p>
             <p className="mt-2 font-display text-xl leading-snug">{needActions[need]}</p>
           </motion.div>
@@ -92,7 +92,7 @@ export function UrgeMap({ day, onComplete }: GameProps) {
         ))}
       </ol>
       {cur && (
-        <motion.div key={cur.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-3 rounded-2xl bg-surface-2 p-4">
+        <motion.div key={cur.key} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-3 rounded-md bg-surface-2 p-4">
           <p className="font-semibold">{cur.q}</p>
           <div className="flex flex-wrap gap-2">{cur.opts.map((o) => <Chip key={o} onClick={() => setVals((v) => ({ ...v, [cur.key]: o }))}>{o}</Chip>)}</div>
           <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (custom.trim()) { setVals((v) => ({ ...v, [cur.key]: custom.trim() })); setCustom(""); } }}>
@@ -103,7 +103,7 @@ export function UrgeMap({ day, onComplete }: GameProps) {
         </motion.div>
       )}
       {!cur && (
-        <p className="rounded-2xl bg-sage/10 p-4 text-[15px] leading-relaxed">
+        <p className="rounded-md bg-sage/10 p-4 text-[15px] leading-relaxed">
           When <strong>{vals.trigger?.toLowerCase()}</strong> and I feel <strong>{vals.feeling?.toLowerCase()}</strong>, I may want to <strong>{vals.urge?.toLowerCase()}</strong>. Next time, I can try: <strong>{vals.alt?.toLowerCase()}</strong>.
         </p>
       )}
@@ -176,7 +176,7 @@ export function ThoughtDetective({ day, onComplete }: GameProps) {
       )}
       {step === 5 && (
         <div className="space-y-3">
-          <div className="rounded-3xl border border-line bg-surface-2 p-5">
+          <div className="rounded-lg border border-line bg-surface-2 p-5">
             <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-faint">Original</p>
             <p className="mt-1 text-muted line-through decoration-faint/60">{thought}</p>
             <p className="mt-4 text-[12px] font-bold uppercase tracking-[0.14em] text-sage">Balanced</p>
@@ -222,7 +222,7 @@ export function DigitalBoundary({ day, onComplete }: GameProps) {
           const on = done.includes(d.id);
           return (
             <li key={d.id}>
-              <button onClick={() => setDone((x) => (on ? x.filter((y) => y !== d.id) : [...x, d.id]))} aria-pressed={on} className={clsx("flex w-full items-center gap-3 rounded-2xl border p-3.5 text-left transition-all", on ? "border-sage/50 bg-sage/10" : "border-line bg-surface hover:border-line-strong")}>
+              <button onClick={() => setDone((x) => (on ? x.filter((y) => y !== d.id) : [...x, d.id]))} aria-pressed={on} className={clsx("flex w-full items-center gap-3 rounded-md border p-3.5 text-left transition-all", on ? "border-sage/50 bg-sage/10" : "border-line bg-surface hover:border-line-strong")}>
                 <span className={clsx("grid size-7 shrink-0 place-items-center rounded-full border", on ? "border-sage bg-sage text-bg" : "border-line-strong")}>{on && <IconCheck size={16} />}</span>
                 <span><span className="block text-[15px] font-semibold">{d.label}</span><span className="block text-[13px] text-muted">{d.detail}</span></span>
               </button>
@@ -261,7 +261,7 @@ export function Milestone({ day, onComplete, week, withToolSelection }: GameProp
     <Stage className="space-y-5">
       <div className="grid grid-cols-2 gap-2.5">
         {stats.map((x, i) => (
-          <motion.div key={x.l} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} className="rounded-2xl bg-surface-2 p-4">
+          <motion.div key={x.l} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }} className="rounded-md bg-surface-2 p-4">
             <p className="font-display text-3xl">{x.n}</p>
             <p className="text-[13px] text-muted">{x.l}</p>
           </motion.div>
@@ -303,7 +303,7 @@ export function CompassionBuilder({ day, onComplete }: GameProps) {
   const stage = picks.length;
   return (
     <Stage className="space-y-5">
-      <div className="min-h-[120px] rounded-3xl border border-line bg-surface-2 p-5">
+      <div className="min-h-[120px] rounded-lg border border-line bg-surface-2 p-5">
         <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-faint">My message to me</p>
         {stage < 4 ? (
           <p className="mt-2 font-display text-xl leading-snug">{picks.join(" ") || <span className="text-faint">Choose a sentence below…</span>}</p>
@@ -318,7 +318,7 @@ export function CompassionBuilder({ day, onComplete }: GameProps) {
         <motion.div key={stage} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="space-y-2">
           <p className="text-[14px] font-semibold">{stage + 1}. {groups[stage][1]}</p>
           {frag[groups[stage][0]].map((f) => (
-            <button key={f} onClick={() => { const next = [...picks, f]; setPicks(next); if (next.length === 4) setText(next.join(" ")); }} className="block min-h-12 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-left text-[15px] hover:border-accent/60">{f}</button>
+            <button key={f} onClick={() => { const next = [...picks, f]; setPicks(next); if (next.length === 4) setText(next.join(" ")); }} className="block min-h-12 w-full rounded-md border border-line bg-surface px-4 py-3 text-left text-[15px] hover:border-accent/60">{f}</button>
           ))}
         </motion.div>
       )}
@@ -351,7 +351,7 @@ export function SocialReconnect({ day, onComplete }: GameProps) {
       <div className="space-y-2">
         <p className="text-[14px] font-semibold">Pick a low-pressure message</p>
         {templates.map((t) => (
-          <button key={t} onClick={() => setMsg(t)} aria-pressed={msg === t} className={clsx("block w-full rounded-2xl border px-4 py-3 text-left text-[15px]", msg === t ? "border-accent bg-accent/10" : "border-line bg-surface")}>{t}</button>
+          <button key={t} onClick={() => setMsg(t)} aria-pressed={msg === t} className={clsx("block w-full rounded-md border px-4 py-3 text-left text-[15px]", msg === t ? "border-accent bg-accent/10" : "border-line bg-surface")}>{t}</button>
         ))}
         <label htmlFor="msg" className="sr-only">Edit message</label>
         <textarea id="msg" rows={2} value={msg} maxLength={300} onChange={(e) => setMsg(e.target.value)} className={inputCls} />
@@ -361,7 +361,7 @@ export function SocialReconnect({ day, onComplete }: GameProps) {
         <a href={`sms:?&body=${encodeURIComponent(msg)}`} className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-line bg-surface-2 text-[15px] font-semibold">Open Messages</a>
       </div>
       <p className="text-[12.5px] text-faint">Patchup never sends messages for you. You send it from your own phone, when you&apos;re ready.</p>
-      <button onClick={() => setSent(!sent)} aria-pressed={sent} className={clsx("flex w-full items-center gap-3 rounded-2xl border p-4 text-left", sent ? "border-sage/50 bg-sage/10" : "border-line")}>
+      <button onClick={() => setSent(!sent)} aria-pressed={sent} className={clsx("flex w-full items-center gap-3 rounded-md border p-4 text-left", sent ? "border-sage/50 bg-sage/10" : "border-line")}>
         <span className={clsx("grid size-7 place-items-center rounded-full border", sent ? "border-sage bg-sage text-bg" : "border-line-strong")}>{sent && <IconCheck size={16} />}</span>
         <span className="text-[15px] font-semibold">I sent it (or I will today)</span>
       </button>
@@ -461,7 +461,7 @@ export function ToolkitBuilder({ day, onComplete }: GameProps) {
         <label htmlFor="tk-plan" className="block text-[15px] font-semibold">4. When things get hard, I will…</label>
         <textarea id="tk-plan" rows={3} value={k.plan} maxLength={600} onChange={(e) => setK((x) => ({ ...x, plan: e.target.value }))} className={inputCls} />
       </section>
-      <label className="flex items-start gap-3 rounded-2xl bg-surface-2 p-4 text-[14px]">
+      <label className="flex items-start gap-3 rounded-md bg-surface-2 p-4 text-[14px]">
         <input type="checkbox" checked={k.professional} onChange={(e) => setK((x) => ({ ...x, professional: e.target.checked }))} className="mt-0.5 size-5 accent-[var(--accent)]" />
         <span>If my warning signs last for more than two weeks, or I feel unsafe, I&apos;ll contact a professional. <Link href="/safety" className="underline">Resources</Link></span>
       </label>

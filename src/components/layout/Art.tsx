@@ -1,57 +1,73 @@
-/** Hand-built SVG illustrations (no external assets). */
+/** Hand-built SVG illustrations (no external assets). Palette: moss, sage, marigold, terracotta on paper. */
 
-export function HeroArt({ className }: { className?: string }) {
-  const stars: [number, number, number][] = [
-    [62, 70, 2.6], [128, 42, 2], [196, 84, 3.2], [250, 40, 1.8], [292, 110, 2.4], [150, 128, 1.6], [228, 160, 2.2], [92, 150, 1.4],
-  ];
+function Leaf({ d, fill, vein = true }: { d: string; fill: string; vein?: boolean }) {
   return (
-    <svg viewBox="0 0 340 300" className={className} role="img" aria-label="A constellation above a small growing garden">
-      <defs>
-        <radialGradient id="moon" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="var(--champagne)" stopOpacity=".95" />
-          <stop offset="100%" stopColor="var(--champagne)" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="hill" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="var(--sage)" stopOpacity=".55" />
-          <stop offset="100%" stopColor="var(--sage)" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <circle cx="278" cy="58" r="44" fill="url(#moon)" opacity=".35" />
-      <circle cx="278" cy="58" r="15" fill="var(--champagne)" opacity=".9" />
-      <path d="M62 70 128 42 196 84 250 40M196 84 292 110M196 84 150 128 92 150M150 128 228 160 292 110" stroke="var(--lavender)" strokeOpacity=".45" strokeWidth="1.2" fill="none" strokeDasharray="2 4" />
-      {stars.map(([x, y, r], i) => (
-        <g key={i} style={{ animation: `twinkle ${3 + (i % 3)}s ease-in-out ${i * 0.4}s infinite` }}>
-          <circle cx={x} cy={y} r={r * 3} fill="var(--lavender)" opacity=".12" />
-          <circle cx={x} cy={y} r={r} fill="var(--text)" />
-        </g>
-      ))}
-      <path d="M0 250 C70 214 130 226 180 240 S290 222 340 236 V300 H0Z" fill="url(#hill)" />
-      {[
-        [96, 236, "var(--rose)"],
-        [140, 230, "var(--lavender)"],
-        [188, 238, "var(--champagne)"],
-        [232, 232, "var(--rose)"],
-      ].map(([x, y, c], i) => (
-        <g key={i} style={{ transformOrigin: `${x}px ${Number(y) + 30}px`, animation: `sway ${5 + i}s ease-in-out infinite` }}>
-          <path d={`M${x} ${Number(y) + 30} C${Number(x) - 2} ${Number(y) + 18} ${Number(x) + 2} ${Number(y) + 10} ${x} ${y}`} stroke="var(--sage)" strokeWidth="2" fill="none" />
-          <ellipse cx={Number(x) - 6} cy={Number(y) + 16} rx="6" ry="3" fill="var(--sage)" opacity=".8" transform={`rotate(-30 ${Number(x) - 6} ${Number(y) + 16})`} />
-          {[0, 72, 144, 216, 288].map((a) => (
-            <ellipse key={a} cx={x} cy={Number(y) - 5} rx="3.2" ry="6" fill={String(c)} opacity=".92" transform={`rotate(${a} ${x} ${y})`} />
-          ))}
-          <circle cx={x} cy={y} r="2.6" fill="var(--champagne)" />
-        </g>
+    <g>
+      <path d={d} fill={fill} />
+      {vein && <path d={d} fill="none" stroke="rgb(31 42 23 / .18)" strokeWidth="1" />}
+    </g>
+  );
+}
+
+/** A mended sprig: leaves growing out of a stitched patch, under a low sun. */
+export function HeroArt({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 360 420" className={className} role="img" aria-label="Leaves growing from a stitched patch under a low sun">
+      {/* sun */}
+      <circle cx="250" cy="110" r="64" fill="var(--marigold)" />
+      {[...Array(24)].map((_, i) => {
+        const a = (i / 24) * Math.PI * 2;
+        return <line key={i} x1={250 + Math.cos(a) * 74} y1={110 + Math.sin(a) * 74} x2={250 + Math.cos(a) * 86} y2={110 + Math.sin(a) * 86} stroke="var(--champagne)" strokeWidth="2" strokeLinecap="round" />;
+      })}
+      {/* stems */}
+      <g style={{ transformOrigin: "180px 360px", animation: "sway 9s ease-in-out infinite" }}>
+        <path d="M180 360 C176 300 150 240 112 186" stroke="var(--moss)" strokeWidth="3" fill="none" />
+        <path d="M180 360 C186 290 214 230 262 196" stroke="var(--moss)" strokeWidth="3" fill="none" />
+        <path d="M180 360 C180 280 184 200 178 120" stroke="var(--moss)" strokeWidth="3" fill="none" />
+        <Leaf d="M112 186 C86 170 70 136 76 104 C104 118 122 150 112 186Z" fill="var(--sage)" />
+        <Leaf d="M140 232 C110 236 84 222 70 200 C100 192 128 204 140 232Z" fill="var(--moss)" />
+        <Leaf d="M262 196 C290 186 312 160 314 130 C284 138 262 164 262 196Z" fill="var(--sage)" />
+        <Leaf d="M224 244 C254 250 282 240 298 220 C270 210 240 220 224 244Z" fill="var(--moss)" />
+        <Leaf d="M178 120 C164 96 166 66 180 44 C194 66 194 96 178 120Z" fill="var(--moss)" />
+        <Leaf d="M181 200 C160 188 150 166 152 146 C172 156 184 176 181 200Z" fill="var(--sage)" />
+        {/* terracotta bloom */}
+        {[0, 60, 120, 180, 240, 300].map((r) => (
+          <ellipse key={r} cx="112" cy="172" rx="7" ry="15" fill="var(--rose)" transform={`rotate(${r} 112 186) translate(0 0)`} opacity=".92" />
+        ))}
+        <circle cx="112" cy="186" r="6" fill="var(--marigold)" />
+      </g>
+      {/* the patch */}
+      <rect x="110" y="336" width="140" height="64" fill="var(--surface)" stroke="var(--forest)" strokeWidth="1.5" transform="rotate(-3 180 368)" />
+      <rect x="120" y="345" width="120" height="46" fill="none" stroke="var(--rose)" strokeWidth="1.6" strokeDasharray="6 5" transform="rotate(-3 180 368)" />
+      {[132, 156, 180, 204, 228].map((x) => (
+        <path key={x} d={`M${x} 330 l6 12`} stroke="var(--forest)" strokeWidth="1.6" strokeLinecap="round" />
       ))}
     </svg>
   );
 }
 
+/** Small mark: a stitched square patch with a sun in the corner. */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <circle cx="16" cy="16" r="15" fill="var(--surface-2)" stroke="var(--line-strong)" />
-      <path d="M10 17.5c0-3.5 2.6-6 6-6s6 2.5 6 6" stroke="var(--lavender)" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M13 21h6" stroke="var(--rose)" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="22.5" cy="9.5" r="1.6" fill="var(--champagne)" />
+      <rect x="2" y="2" width="28" height="28" rx="4" fill="var(--moss)" />
+      <rect x="7" y="7" width="18" height="18" fill="none" stroke="#fbf8f1" strokeWidth="1.6" strokeDasharray="3 2.4" />
+      <circle cx="23.5" cy="8.5" r="3.2" fill="var(--marigold)" />
+    </svg>
+  );
+}
+
+/** A thin botanical sprig used as a section ornament. */
+export function Sprig({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 120 40" className={className} aria-hidden>
+      <path d="M4 30 C40 24 80 22 116 10" stroke="var(--moss)" strokeWidth="1.5" fill="none" />
+      {[20, 42, 64, 86].map((x, i) => (
+        <g key={x}>
+          <path d={`M${x} ${28 - i * 3} c4 -10 12 -14 18 -14 c-2 8 -8 14 -18 14Z`} fill="var(--sage)" />
+          <path d={`M${x + 4} ${29 - i * 3} c6 6 14 8 20 6 c-6 -6 -12 -8 -20 -6Z`} fill="var(--moss)" />
+        </g>
+      ))}
     </svg>
   );
 }

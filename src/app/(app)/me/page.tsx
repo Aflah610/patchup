@@ -52,9 +52,9 @@ export default function MePage() {
       <section className="card p-5" aria-labelledby="ins-h">
         <h2 id="ins-h" className="font-display text-xl">What you&apos;ve explored</h2>
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-          <div className="rounded-2xl bg-surface-2 p-3"><p className="font-display text-2xl">{completedDays(s.progress).length}</p><p className="text-[12px] text-muted">days</p></div>
-          <div className="rounded-2xl bg-surface-2 p-3"><p className="font-display text-2xl">{ins.checkIns}</p><p className="text-[12px] text-muted">check-ins</p></div>
-          <div className="rounded-2xl bg-surface-2 p-3"><p className="font-display text-2xl">{b.urgesManaged}</p><p className="text-[12px] text-muted">urges managed</p></div>
+          <div className="rounded-md bg-surface-2 p-3"><p className="font-display text-2xl">{completedDays(s.progress).length}</p><p className="text-[12px] text-muted">days</p></div>
+          <div className="rounded-md bg-surface-2 p-3"><p className="font-display text-2xl">{ins.checkIns}</p><p className="text-[12px] text-muted">check-ins</p></div>
+          <div className="rounded-md bg-surface-2 p-3"><p className="font-display text-2xl">{b.urgesManaged}</p><p className="text-[12px] text-muted">urges managed</p></div>
         </div>
         {ins.weekly.length > 0 && (
           <div className="mt-5">

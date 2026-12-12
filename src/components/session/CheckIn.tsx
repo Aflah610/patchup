@@ -56,7 +56,7 @@ export function CheckIn({
             aria-label={m.label}
             onClick={() => setMood(m.v)}
             className={clsx(
-              "flex flex-col items-center gap-1.5 rounded-2xl border py-3 transition-all",
+              "flex flex-col items-center gap-1.5 rounded-md border py-3 transition-all",
               mood === m.v ? "border-accent bg-accent/10" : "border-transparent hover:bg-surface-2",
             )}
           >

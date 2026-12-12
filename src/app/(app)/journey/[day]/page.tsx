@@ -139,7 +139,7 @@ export default function SessionPage() {
               <div className="space-y-4 text-[16.5px] leading-[1.7] text-text/90">
                 {day.learn.body.map((p, i) => <p key={i}>{p}</p>)}
               </div>
-              <p className="rounded-2xl border border-line bg-surface-2 px-4 py-3 text-[13px] text-muted">
+              <p className="rounded-md border border-line bg-surface-2 px-4 py-3 text-[13px] text-muted">
                 <span className="font-semibold text-text">Draws on:</span> {day.learn.basedOn}. This is general self-help information, not personal medical advice.
               </p>
               <Button size="lg" block onClick={() => goto(2)}>Start the activity</Button>

@@ -187,7 +187,7 @@ export function NightComfort() {
       <p className="text-[15px] leading-relaxed text-muted">A quiet space for hard evenings. Nothing here moves fast. This isn&apos;t a sleep treatment, just some comfort.</p>
 
       {track ? (
-        <section className="rounded-3xl border border-line p-6" aria-live="polite">
+        <section className="rounded-lg border border-line p-6" aria-live="polite">
           <p className="text-[12px] uppercase tracking-[0.16em] text-faint">{track.title}</p>
           <p key={step} className="mt-6 min-h-[96px] font-display text-[1.6rem] leading-snug transition-opacity duration-[2000ms]">{track.steps[step]}</p>
           <div className="mt-6 flex justify-between">
@@ -203,7 +203,7 @@ export function NightComfort() {
         <ul className="space-y-2.5">
           {nightTracks.map((t) => (
             <li key={t.id}>
-              <button onClick={() => setTrack(t)} className="flex w-full items-center justify-between rounded-3xl border border-line px-5 py-4 text-left">
+              <button onClick={() => setTrack(t)} className="flex w-full items-center justify-between rounded-lg border border-line px-5 py-4 text-left">
                 <span className="text-[16px]">{t.title}</span>
                 <span className="text-[13px] text-faint">{t.minutes} min</span>
               </button>
@@ -212,7 +212,7 @@ export function NightComfort() {
         </ul>
       )}
 
-      <section className="space-y-2.5 rounded-3xl border border-line p-5">
+      <section className="space-y-2.5 rounded-lg border border-line p-5">
         <label htmlFor="park" className="block text-[15px]">Park a thought for tomorrow</label>
         <p className="text-[13px] text-faint">Write it down so your mind doesn&apos;t have to hold it overnight. It goes to your private journal.</p>
         <textarea id="park" rows={3} value={note} maxLength={2000} onChange={(e) => { setNote(e.target.value); setParked(false); }} className={inputCls} />
@@ -220,7 +220,7 @@ export function NightComfort() {
         {parked && <p role="status" className="text-center text-[13px] text-muted">Parked. It&apos;ll be there in the morning.</p>}
       </section>
 
-      <section className="rounded-3xl border border-line p-5 text-[14px] leading-relaxed text-muted">
+      <section className="rounded-lg border border-line p-5 text-[14px] leading-relaxed text-muted">
         <p className="text-text">A gentle wind-down</p>
         <ul className="mt-2 space-y-1">
           <li>· Phone face-down, out of reach</li>
@@ -282,11 +282,11 @@ export function BoundaryTracker() {
             </div>
             <Button variant="quiet" size="sm" onClick={() => setEditing(true)}>Edit</Button>
           </div>
-          {b.intention && <p className="mt-3 rounded-2xl bg-surface-2 p-3 font-display text-[16px] italic">&ldquo;{b.intention}&rdquo;</p>}
+          {b.intention && <p className="mt-3 rounded-md bg-surface-2 p-3 font-display text-[16px] italic">&ldquo;{b.intention}&rdquo;</p>}
           <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-            <div className="rounded-2xl bg-sage/10 p-3"><p className="font-display text-2xl">{sum.urgesManaged}</p><p className="text-[12px] text-muted">urges managed</p></div>
-            <div className="rounded-2xl bg-surface-2 p-3"><p className="font-display text-2xl">{sum.contacts}</p><p className="text-[12px] text-muted">times reached out</p></div>
-            <div className="rounded-2xl bg-surface-2 p-3"><p className="font-display text-2xl">{sum.necessary}</p><p className="text-[12px] text-muted">practical contact</p></div>
+            <div className="rounded-md bg-sage/10 p-3"><p className="font-display text-2xl">{sum.urgesManaged}</p><p className="text-[12px] text-muted">urges managed</p></div>
+            <div className="rounded-md bg-surface-2 p-3"><p className="font-display text-2xl">{sum.contacts}</p><p className="text-[12px] text-muted">times reached out</p></div>
+            <div className="rounded-md bg-surface-2 p-3"><p className="font-display text-2xl">{sum.necessary}</p><p className="text-[12px] text-muted">practical contact</p></div>
           </div>
           <p className="mt-3 text-[13px] text-faint">Your count never resets. Reaching out is part of the story, not the end of it.</p>
           {sum.topStrategies.length > 0 && <p className="mt-2 text-[13.5px] text-muted">What&apos;s helped most: {sum.topStrategies.join(", ")}.</p>}
@@ -325,7 +325,7 @@ export function BoundaryTracker() {
           <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">History</p>
           <ul className="space-y-2">
             {[...b.events].reverse().slice(0, 30).map((e) => (
-              <li key={e.id} className="flex items-start gap-3 rounded-2xl bg-surface p-3 text-[14px]">
+              <li key={e.id} className="flex items-start gap-3 rounded-md bg-surface p-3 text-[14px]">
                 <span className={clsx("mt-1.5 size-2 shrink-0 rounded-full", e.type === "urge_managed" ? "bg-sage" : e.type === "necessary_contact" ? "bg-champagne" : "bg-rose")} />
                 <span className="flex-1">
                   <span className="font-semibold">{{ urge_managed: "Managed an urge", contact: "Reached out", checked_profile: "Checked their profile", necessary_contact: "Practical contact", reflection: "Reflection" }[e.type]}</span>

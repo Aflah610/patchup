@@ -109,7 +109,7 @@ export default function UnlockPage() {
         {state === "pending" && <p className="mt-2 text-[13px] text-muted">If you were charged, access unlocks automatically once the payment is confirmed. <Link href="/me/account" className="underline">Contact support</Link> if it doesn&apos;t within an hour.</p>}
       </div>
       {state === "sandbox" && (
-        <div className="space-y-3 rounded-3xl border-2 border-dashed border-champagne/50 p-5">
+        <div className="space-y-3 rounded-lg border-2 border-dashed border-champagne/50 p-5">
           <p className="font-semibold">Sandbox checkout (no real payment)</p>
           <p className="text-[13.5px] text-muted">Razorpay keys aren&apos;t configured, so this simulates the checkout. It still runs the real server-side signature check and verification.</p>
           <div className="grid grid-cols-2 gap-2">

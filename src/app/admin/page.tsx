@@ -49,7 +49,7 @@ function Overview() {
       <div className="card p-5">
         <p className="font-semibold">Aggregated retention (users who completed at least…)</p>
         <div className="mt-3 grid grid-cols-4 gap-2 text-center">
-          {Object.entries(m.usersReachedDay).map(([k, v]) => <div key={k} className="rounded-2xl bg-surface-2 p-3"><p className="font-display text-2xl">{v}</p><p className="text-[12px] text-muted">{k.replace("day", "Day ")}</p></div>)}
+          {Object.entries(m.usersReachedDay).map(([k, v]) => <div key={k} className="rounded-md bg-surface-2 p-3"><p className="font-display text-2xl">{v}</p><p className="text-[12px] text-muted">{k.replace("day", "Day ")}</p></div>)}
         </div>
       </div>
       <div className="card p-5">

@@ -32,7 +32,7 @@ export function RoomScene({ state, onSlot, active }: { state: RoomState; onSlot?
     ) : null;
   const appear = { initial: { opacity: 0, y: 10, scale: 0.9 }, animate: { opacity: 1, y: 0, scale: 1 }, transition: { type: "spring" as const, stiffness: 200, damping: 16 } };
   return (
-    <svg viewBox="0 0 340 230" className="w-full rounded-2xl" role="img" aria-label={`Your room with ${Object.keys(state.items).length} of 6 objects`}>
+    <svg viewBox="0 0 340 230" className="w-full rounded-md" role="img" aria-label={`Your room with ${Object.keys(state.items).length} of 6 objects`}>
       <rect width="340" height="230" fill="var(--surface-2)" />
       <rect y="170" width="340" height="60" fill="var(--surface-3)" />
       <rect x="120" y="30" width="100" height="70" rx="6" fill="var(--bg-deep)" stroke="var(--line-strong)" />
@@ -84,7 +84,7 @@ export function Room({ day, onComplete }: GameProps) {
       </div>
       <AnimatePresence mode="wait">
         {active && (
-          <motion.div key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-2 rounded-2xl bg-surface-2 p-4">
+          <motion.div key={active} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-2 rounded-md bg-surface-2 p-4">
             <p className="text-[14px] font-semibold">{slots[active].label}: which routine will it stand for?</p>
             {slots[active].routines.map((r) => (
               <Button key={r} variant="secondary" block className="justify-start text-left" onClick={() => choose(r)}>{r}</Button>

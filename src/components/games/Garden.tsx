@@ -106,7 +106,7 @@ export function Garden({ day, onComplete, mode }: GameProps & { mode: "plant" | 
 
   return (
     <Stage className="space-y-5">
-      <div className="rounded-2xl bg-gradient-to-b from-surface-2 to-surface p-2">
+      <div className="rounded-md bg-gradient-to-b from-surface-2 to-surface p-2">
         <GardenScene plants={garden.plants} />
       </div>
 
@@ -138,7 +138,7 @@ export function Garden({ day, onComplete, mode }: GameProps & { mode: "plant" | 
       <div className="space-y-2">
         <p className="text-[14px] font-semibold">{mode === "grow" ? "Something slightly stretching" : "Something small and realistic"}</p>
         {ideas.map((idea) => (
-          <button key={idea} onClick={() => plant(idea)} className="flex min-h-12 w-full items-center justify-between rounded-2xl border border-line bg-surface-2 px-4 text-left text-[15px] hover:border-accent/50">
+          <button key={idea} onClick={() => plant(idea)} className="flex min-h-12 w-full items-center justify-between rounded-md border border-line bg-surface-2 px-4 text-left text-[15px] hover:border-accent/50">
             {idea} <span className="text-[13px] font-semibold text-accent">Plant</span>
           </button>
         ))}
@@ -154,7 +154,7 @@ export function Garden({ day, onComplete, mode }: GameProps & { mode: "plant" | 
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-2">
             <p className="text-[14px] font-semibold">Planted today</p>
             {thisSession.map((p) => (
-              <div key={p.id} className="flex items-center justify-between gap-3 rounded-2xl bg-surface-2 px-4 py-3">
+              <div key={p.id} className="flex items-center justify-between gap-3 rounded-md bg-surface-2 px-4 py-3">
                 <div>
                   <p className="text-[15px]">{p.activity}</p>
                   <p className="text-[12px] text-faint">

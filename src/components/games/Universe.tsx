@@ -45,7 +45,7 @@ export function Sky({
       ref={ref}
       viewBox="0 0 340 300"
       style={{ height }}
-      className={clsx("w-full rounded-2xl bg-[radial-gradient(ellipse_at_top,var(--surface-3),var(--bg-deep))]", onSkyClick && "cursor-crosshair")}
+      className={clsx("w-full rounded-md bg-[radial-gradient(ellipse_at_top,var(--surface-3),var(--bg-deep))]", onSkyClick && "cursor-crosshair")}
       role="img"
       aria-label={`Your constellation: ${state.stars.map((s) => s.label).join(", ") || "empty sky"}`}
       onClick={(e) => {

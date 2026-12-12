@@ -117,7 +117,7 @@ export function RideTheWave({
           <motion.div
             animate={{ scale }}
             transition={{ duration: 0.3, ease: "linear" }}
-            className="grid size-24 place-items-center rounded-full border border-line-strong bg-bg/60 backdrop-blur"
+            className="grid size-24 place-items-center rounded-full border border-line-strong bg-bg/60"
             aria-hidden
           >
             <span className="text-[13px] font-semibold text-text">
@@ -199,7 +199,7 @@ export function RideTheWave({
               ))}
             </div>
             {choice === "I still want to reach out" && (
-              <p className="rounded-2xl bg-surface-2 p-3 text-[13.5px] text-muted">
+              <p className="rounded-md bg-surface-2 p-3 text-[13.5px] text-muted">
                 That&apos;s honest. If you decide to, you could wait 20 minutes first, or write it as an unsent letter and see how it feels.
               </p>
             )}

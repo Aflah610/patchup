@@ -5,67 +5,83 @@
 /* Dark ("midnight") is the default; light ("ivory") follows the       */
 /* system or the user's choice. All text pairs meet WCAG AA.           */
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/* Patchup design tokens: "paper garden".                              */
+/* Light paper is the default; "forest" is the dark option.            */
+/* Token names are kept stable so components don't change:             */
+/*   lavender = moss (primary ink accent), rose = terracotta,          */
+/*   champagne = marigold, sage = sage leaf.                           */
+/* ------------------------------------------------------------------ */
 :root {
-  --bg: #1c1b29;
-  --bg-deep: #151421;
-  --surface: #242232;
-  --surface-2: #2e2b40;
-  --surface-3: #39354e;
-  --line: rgb(245 240 233 / 0.09);
-  --line-strong: rgb(245 240 233 / 0.18);
-  --text: #f5f0e9;
-  --muted: #b3adbf;
-  --faint: #8a8499;
-  --lavender: #d6b9e8;
-  --rose: #e5b4c3;
-  --sage: #9db8a6;
-  --champagne: #e8d3a9;
-  --accent: var(--lavender);
-  --accent-ink: #241a2e;
-  --danger: #f0a3a3;
-  --glow-a: rgb(214 185 232 / 0.16);
-  --glow-b: rgb(229 180 195 / 0.1);
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 18px 40px -24px rgb(0 0 0 / 0.6);
-  color-scheme: dark;
+  --bg: #f3eee2;
+  --bg-deep: #e8e1cf;
+  --surface: #fbf8f1;
+  --surface-2: #efe8d8;
+  --surface-3: #e3dac4;
+  --line: rgb(31 42 23 / 0.13);
+  --line-strong: rgb(31 42 23 / 0.26);
+  --text: #1f2a17;
+  --muted: #4b5641;
+  --faint: #66705a;
+  --lavender: #4a6a38;
+  --rose: #a34d26;
+  --sage: #5d7a45;
+  --champagne: #8f6210;
+  --marigold: #f1b854;
+  --marigold-ink: #1f2a17;
+  --moss: #4a6a38;
+  --forest: #1f2a17;
+  --accent: #4a6a38;
+  --accent-ink: #fbf8f1;
+  --danger: #a3332b;
+  --paper-tone: rgb(122 110 70 / 0.09);
+  --shadow: 0 1px 0 rgb(31 42 23 / 0.06), 0 16px 32px -24px rgb(31 42 23 / 0.45);
+  --press: 0 3px 0 0 var(--forest);
+  color-scheme: light;
 }
 
-:root[data-theme="light"] {
-  --bg: #f5f0e9;
-  --bg-deep: #ede6dc;
-  --surface: #fffdf9;
-  --surface-2: #f1ebe3;
-  --surface-3: #e6ded3;
-  --line: rgb(36 34 50 / 0.09);
-  --line-strong: rgb(36 34 50 / 0.18);
-  --text: #242232;
-  --muted: #5c5568;
-  --faint: #7a7386;
-  --lavender: #7a5594;
-  --rose: #a4566e;
-  --sage: #4b6b56;
-  --champagne: #8a6a2f;
-  --accent: #6c4886;
-  --accent-ink: #fffdf9;
-  --danger: #a63d3d;
-  --glow-a: rgb(214 185 232 / 0.35);
-  --glow-b: rgb(229 180 195 / 0.25);
-  --shadow: 0 1px 2px rgb(36 34 50 / 0.04), 0 18px 40px -28px rgb(36 34 50 / 0.35);
-  color-scheme: light;
+:root[data-theme="dark"] {
+  --bg: #161d10;
+  --bg-deep: #10160b;
+  --surface: #1f2817;
+  --surface-2: #28331e;
+  --surface-3: #323e26;
+  --line: rgb(243 238 226 / 0.11);
+  --line-strong: rgb(243 238 226 / 0.22);
+  --text: #f3eee2;
+  --muted: #cbc8b6;
+  --faint: #a3a390;
+  --lavender: #b8cf8e;
+  --rose: #eaa07a;
+  --sage: #a9c08d;
+  --champagne: #f1b854;
+  --moss: #6f9554;
+  --forest: #0b0f07;
+  --accent: #f1b854;
+  --accent-ink: #1f2a17;
+  --danger: #f0a39b;
+  --paper-tone: rgb(0 0 0 / 0.18);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 36px -24px rgb(0 0 0 / 0.7);
+  --press: 0 3px 0 0 #0b0f07;
+  color-scheme: dark;
 }
 
 /* Night Comfort: lowest stimulation, warm and dim. */
 :root[data-night="true"] {
-  --bg: #0f0e16;
-  --bg-deep: #0b0a10;
-  --surface: #17151f;
-  --surface-2: #1d1a27;
-  --surface-3: #24212f;
+  --bg: #12150d;
+  --bg-deep: #0d1009;
+  --surface: #191d13;
+  --surface-2: #1f2418;
+  --surface-3: #262c1e;
+  --line: rgb(231 221 208 / 0.09);
+  --line-strong: rgb(231 221 208 / 0.18);
   --text: #e7ddd0;
   --muted: #a69c90;
+  --faint: #8f877b;
   --accent: #cdb38a;
-  --lavender: #b9a3c7;
-  --glow-a: rgb(205 179 138 / 0.06);
-  --glow-b: transparent;
+  --accent-ink: #191d13;
+  --lavender: #c3b79b;
+  --paper-tone: rgb(0 0 0 / 0.2);
   color-scheme: dark;
 }
 
@@ -85,11 +101,16 @@
   --color-sage: var(--sage);
   --color-champagne: var(--champagne);
   --color-accent: var(--accent);
+  --color-marigold: var(--marigold);
+  --color-marigold-ink: var(--marigold-ink);
+  --color-moss: var(--moss);
+  --color-forest: var(--forest);
   --color-accent-ink: var(--accent-ink);
   --color-danger: var(--danger);
-  --font-display: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --radius-card: 1.75rem;
+  --font-display: var(--font-young), "Iowan Old Style", Georgia, serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-card: 0.625rem;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -109,30 +130,47 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Soft ambient glow + fine grain texture behind everything. */
+/* Paper: warm tone variation + visible grain behind everything. */
 .ambient {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(60rem 40rem at 85% -10%, var(--glow-a), transparent 60%),
-    radial-gradient(50rem 30rem at -10% 30%, var(--glow-b), transparent 60%);
+    radial-gradient(40rem 26rem at 90% 0%, var(--paper-tone), transparent 70%),
+    radial-gradient(36rem 30rem at 0% 100%, var(--paper-tone), transparent 70%);
 }
 .ambient::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.06;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .ambient::after,
+:root[data-night="true"] .ambient::after {
+  mix-blend-mode: screen;
+  opacity: 0.08;
 }
 
 .font-display {
   font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 60, "WONK" 0;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.font-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+/* Display headings: italic words inside them switch to the serif script. */
+.font-display em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .card {
@@ -140,6 +178,71 @@ body {
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow);
+}
+
+/* A paper note pinned to the board. */
+.pinned {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  box-shadow: 0 2px 0 rgb(31 42 23 / 0.05), 0 22px 30px -22px rgb(31 42 23 / 0.55);
+}
+.pinned::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #fff3cf, var(--marigold) 45%, #9a6a12 100%);
+  box-shadow: 0 3px 4px rgb(31 42 23 / 0.35);
+}
+.tilt-l { transform: rotate(-1.4deg); }
+.tilt-r { transform: rotate(1.2deg); }
+/* A strip of tape across the top corner. */
+.taped {
+  position: relative;
+}
+.taped::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 18px;
+  width: 74px;
+  height: 22px;
+  transform: rotate(6deg);
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(31 42 23 / 0.06);
+  box-shadow: 0 1px 2px rgb(31 42 23 / 0.12);
+}
+:root[data-theme="dark"] .taped::after { background: rgb(243 238 226 / 0.16); }
+
+/* Corkboard / sage paper band, like a noticeboard. */
+.board {
+  background-color: #c9cfae;
+  background-image:
+    radial-gradient(rgb(31 42 23 / 0.35) 0.8px, transparent 1.2px),
+    linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 40%);
+  background-size: 46px 46px, 100% 100%;
+}
+:root[data-theme="dark"] .board { background-color: #263019; }
+
+/* Divider: a small sun ornament between hairlines. */
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--sage);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
 }
 
 .hairline {
@@ -153,7 +256,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--lavender) 40%, transparent);
+  background: color-mix(in oklab, var(--marigold) 55%, transparent);
 }
 
 .safe-bottom {
@@ -199,6 +302,13 @@ select {
   from { transform: translateX(-10%); }
   to { transform: translateX(110%); }
 }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.7s var(--ease-soft) both; }
+.rise-2 { animation: rise 0.7s 0.12s var(--ease-soft) both; }
+.rise-3 { animation: rise 0.7s 0.24s var(--ease-soft) both; }
 @keyframes sway {
   0%, 100% { transform: rotate(-2deg); }
   50% { transform: rotate(2deg); }

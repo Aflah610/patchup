@@ -29,9 +29,9 @@ export default function JourneyPage() {
       <Title className="mt-1">{done.length === 0 ? "Thirty days, one at a time" : `${done.length} of 30 days explored`}</Title>
       <p className="mt-2 text-[15px] text-muted">Self-paced. Revisit any completed day whenever you like.</p>
 
-      <div role="tablist" className="mt-6 grid grid-cols-2 rounded-full bg-surface-2 p-1">
+      <div role="tablist" className="mt-6 flex gap-6 border-b border-line-strong">
         {(["map", "reflections"] as const).map((t) => (
-          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={clsx("min-h-11 rounded-full text-[14px] font-semibold transition-colors", tab === t ? "bg-surface text-text shadow" : "text-muted")}>
+          <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={clsx("-mb-px min-h-11 border-b-[3px] text-[14.5px] font-semibold transition-colors", tab === t ? "border-marigold text-text" : "border-transparent text-muted hover:text-text")}>
             {t === "map" ? "Roadmap" : "Saved reflections"}
           </button>
         ))}
@@ -75,9 +75,9 @@ export default function JourneyPage() {
                   return (
                     <motion.li key={d.day} initial={{ opacity: 0, x: -6 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.03 }} className="relative">
                       {href ? (
-                        <Link href={href} className={clsx("flex items-center gap-3 rounded-2xl border p-4 transition-colors", isCur ? "border-accent/50 bg-accent/10" : "border-line bg-surface hover:border-line-strong")}>{inner}</Link>
+                        <Link href={href} className={clsx("flex items-center gap-3 rounded-md border p-4 transition-colors", isCur ? "border-accent/50 bg-accent/10" : "border-line bg-surface hover:border-line-strong")}>{inner}</Link>
                       ) : (
-                        <div aria-disabled className="flex items-center gap-3 rounded-2xl border border-line bg-surface/50 p-4 opacity-75">{inner}</div>
+                        <div aria-disabled className="flex items-center gap-3 rounded-md border border-line bg-surface/50 p-4 opacity-75">{inner}</div>
                       )}
                     </motion.li>
                   );

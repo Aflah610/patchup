@@ -50,42 +50,39 @@ export function AppShell({ children }: { children: ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">
         Skip to content
       </a>
-      <main id="main" className={clsx("flex-1 px-5", immersive ? "pb-10" : "pb-44")}>
+      <main id="main" className={clsx("flex-1 px-5", immersive ? "pb-10" : "pb-28")}>
         {children}
       </main>
       {!immersive && (
-        <>
-          <Link
-            href="/pause"
-            className="fixed bottom-[calc(env(safe-area-inset-bottom)+5.6rem)] right-[max(1rem,calc(50vw-224px))] z-30 flex min-h-12 items-center gap-2 rounded-full border border-rose/40 bg-surface/95 px-4 text-[14px] font-semibold text-rose shadow-lg backdrop-blur-md"
-          >
-            <IconPause size={20} /> Pause
-          </Link>
-          <nav aria-label="Main" className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/85 backdrop-blur-xl">
-            <ul className="mx-auto grid max-w-[480px] grid-cols-4 px-2 pt-2">
-              {tabs.map(({ href, label, Icon }) => {
-                const active = pathname === href || pathname.startsWith(href + "/");
-                return (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      aria-current={active ? "page" : undefined}
-                      className={clsx(
-                        "flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-[11.5px] font-semibold transition-colors",
-                        active ? "text-text" : "text-faint hover:text-muted",
-                      )}
-                    >
-                      <span className={clsx("grid h-8 w-14 place-items-center rounded-full transition-all duration-300", active && "bg-accent/15 text-accent")}>
-                        <Icon size={22} />
-                      </span>
-                      {label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        </>
+        <nav aria-label="Main" className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line-strong bg-bg">
+          <ul className="mx-auto grid max-w-[480px] grid-cols-[repeat(4,1fr)_auto] items-stretch">
+            {tabs.map(({ href, label, Icon }) => {
+              const active = pathname === href || pathname.startsWith(href + "/");
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    aria-current={active ? "page" : undefined}
+                    className={clsx(
+                      "relative flex min-h-[3.75rem] flex-col items-center justify-center gap-1 text-[11.5px] tracking-[0.02em] transition-colors",
+                      active ? "font-bold text-text" : "font-medium text-faint hover:text-text",
+                    )}
+                  >
+                    <span aria-hidden className={clsx("absolute inset-x-4 top-0 h-[3px] transition-opacity", active ? "bg-marigold opacity-100" : "opacity-0")} />
+                    <Icon size={20} />
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+            <li className="border-l border-line">
+              <Link href="/pause" className="flex h-full min-h-[3.75rem] flex-col items-center justify-center gap-1 px-4 text-[11.5px] font-bold tracking-[0.02em] text-rose">
+                <IconPause size={20} />
+                Pause
+              </Link>
+            </li>
+          </ul>
+        </nav>
       )}
     </div>
   );

@@ -45,7 +45,7 @@ function GardenManager() {
       {growing.length > 0 && (
         <ul className="space-y-2">
           {growing.map((p) => (
-            <li key={p.id} className="flex items-center justify-between gap-3 rounded-2xl bg-surface p-3">
+            <li key={p.id} className="flex items-center justify-between gap-3 rounded-md bg-surface p-3">
               <span className="text-[15px]">{p.activity}{p.plannedFor && <span className="block text-[12px] text-faint">Planned for {new Date(p.plannedFor + "T12:00").toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" })}</span>}</span>
               <Button size="sm" variant="secondary" onClick={() => saveGame("garden", { plants: garden.plants.map((x) => (x.id === p.id ? { ...x, bloomedAt: new Date().toISOString() } : x)) })}>I did it</Button>
             </li>

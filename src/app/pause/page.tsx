@@ -41,7 +41,7 @@ function Senses() {
   return (
     <div className="space-y-3 py-4">
       {steps.map((s, idx) => (
-        <motion.button key={s} onClick={() => setI(idx + 1)} animate={{ opacity: idx <= i ? 1 : 0.35 }} className={clsx("flex w-full items-center gap-3 rounded-2xl border p-4 text-left text-[16px]", idx < i ? "border-sage/40 bg-sage/10" : "border-line bg-surface")}>
+        <motion.button key={s} onClick={() => setI(idx + 1)} animate={{ opacity: idx <= i ? 1 : 0.35 }} className={clsx("flex w-full items-center gap-3 rounded-md border p-4 text-left text-[16px]", idx < i ? "border-sage/40 bg-sage/10" : "border-line bg-surface")}>
           <span className="font-display text-2xl text-lavender">{5 - idx}</span>{s}
         </motion.button>
       ))}
@@ -99,7 +99,7 @@ export default function PausePage() {
             </div>
             <div className="grid gap-2.5">
               {pauseStruggles.map((p) => (
-                <button key={p.id} onClick={() => { setS(p); setStep(0); setNeed(null); setNextStep(null); }} className="min-h-14 rounded-2xl border border-line bg-surface px-5 text-left text-[16px] font-semibold transition-colors hover:border-rose/50">
+                <button key={p.id} onClick={() => { setS(p); setStep(0); setNeed(null); setNextStep(null); }} className="min-h-14 rounded-md border border-line bg-surface px-5 text-left text-[16px] font-semibold transition-colors hover:border-rose/50">
                   {p.label}
                 </button>
               ))}
@@ -137,7 +137,7 @@ export default function PausePage() {
                 <p className="text-[15px] text-muted">You need {need?.toLowerCase()}. Here are a few options. Pick one.</p>
                 <div className="grid gap-2">
                   {s.nextSteps.map((n) => (
-                    <button key={n} onClick={() => setNextStep(n)} aria-pressed={nextStep === n} className={clsx("min-h-12 rounded-2xl border px-4 py-3 text-left text-[15px]", nextStep === n ? "border-accent bg-accent/10" : "border-line bg-surface")}>{n}</button>
+                    <button key={n} onClick={() => setNextStep(n)} aria-pressed={nextStep === n} className={clsx("min-h-12 rounded-md border px-4 py-3 text-left text-[15px]", nextStep === n ? "border-accent bg-accent/10" : "border-line bg-surface")}>{n}</button>
                   ))}
                 </div>
                 {nextStep?.includes("unsent letter") && <Link href={me?.premium ? "/support/letters" : "/support/journal"} className="block text-[14px] font-semibold text-accent underline">Open {me?.premium ? "the Post Office" : "your journal"}</Link>}
