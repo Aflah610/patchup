@@ -7,7 +7,6 @@ import { useEffect, useState } from "react";
 import { pauseStruggles, type PauseStruggle } from "@/content/support";
 import { RideTheWave } from "@/components/games/RideTheWave";
 import { useSession } from "@/components/layout/Providers";
-import { CrisisCard } from "@/components/session/Crisis";
 import { Button, Chip } from "@/components/ui";
 import { IconBack, IconClose } from "@/components/ui/icons";
 import { addBoundaryEvent, addMood } from "@/lib/client/actions";
@@ -105,7 +104,6 @@ export default function PausePage() {
                 </button>
               ))}
             </div>
-            <CrisisCard compact />
           </motion.div>
         ) : (
           <motion.div key={s.id + step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-5">
@@ -143,7 +141,6 @@ export default function PausePage() {
                   ))}
                 </div>
                 {nextStep?.includes("unsent letter") && <Link href={me?.premium ? "/support/letters" : "/support/journal"} className="block text-[14px] font-semibold text-accent underline">Open {me?.premium ? "the Post Office" : "your journal"}</Link>}
-                {nextStep?.includes("988") && <a href="tel:988" className="block text-[15px] font-semibold text-rose underline">Call 988 now</a>}
                 <Button size="lg" block disabled={!nextStep} onClick={() => { finish(); setStep(4); }}>I&apos;ll do that</Button>
               </>
             )}
@@ -157,7 +154,6 @@ export default function PausePage() {
                   <p role="status" className="text-center text-[14px] text-sage">We&apos;ll ask next time you open Emergency Pause.</p>
                 )}
                 <Link href={signedIn ? "/today" : "/"} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent font-semibold text-accent-ink">Done</Link>
-                <CrisisCard compact />
               </>
             )}
           </motion.div>

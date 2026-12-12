@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { StaticPage } from "@/components/layout/StaticPage";
-import { CrisisCard } from "@/components/session/Crisis";
 
 export const metadata: Metadata = { title: "Safety and crisis support" };
 
 export default function Safety() {
   return (
     <StaticPage title="Safety and crisis support">
-      <CrisisCard />
       <h2>When to look for more support</h2>
       <p>Heartbreak is painful, and for most people it gradually becomes more bearable. It&apos;s a good idea to talk to a doctor or licensed mental-health professional if:</p>
       <ul>

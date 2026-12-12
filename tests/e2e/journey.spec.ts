@@ -1,16 +1,14 @@
 import { expect, test } from "@playwright/test";
 import { completeDayQuick, noHorizontalOverflow, onboard, uniqueEmail } from "./helpers";
 
-test("landing page renders, has crisis info and no overflow", async ({ page }) => {
+test("landing page renders, and has no overflow", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Not every patch-up");
-  await expect(page.getByRole("link", { name: "988" }).first()).toBeVisible();
   await noHorizontalOverflow(page);
 });
 
 test("Emergency Pause works without an account", async ({ page }) => {
   await page.goto("/pause");
-  await expect(page.getByRole("link", { name: "Call 988" })).toBeVisible();
   await page.getByRole("button", { name: "I feel lonely tonight" }).click();
   await page.getByRole("button", { name: "Let's steady things first" }).click();
   await expect(page.getByText(/Breathe (in|out)/).first()).toBeVisible();

@@ -4,7 +4,6 @@ import clsx from "clsx";
 import Link from "next/link";
 import type { ComponentType } from "react";
 import { useSession } from "@/components/layout/Providers";
-import { CrisisCard } from "@/components/session/Crisis";
 import { Eyebrow, Title } from "@/components/ui";
 import { IconArrow, IconEnvelope, IconLeaf, IconLock, IconMoon, IconPause, IconPen, IconRefresh, IconSearch, IconShield, IconSparkle, IconStar, IconWave } from "@/components/ui/icons";
 import { useAppState } from "@/lib/client/store";
@@ -75,7 +74,6 @@ export default function SupportPage() {
         <h2 className={clsx("mb-3 text-[13px] font-bold uppercase tracking-[0.14em] text-faint")}>More tools</h2>
         <ul className="space-y-2.5">{more.map((t) => <Row key={t.id} t={t} />)}</ul>
       </section>
-      <CrisisCard />
     </div>
   );
 }

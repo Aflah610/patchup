@@ -108,7 +108,7 @@ export const pauseStruggles: PauseStruggle[] = [
     acknowledge: "When everything feels like too much, the only job right now is to get through the next few minutes. You don't have to fix anything.",
     grounding: "breath",
     needs: ["Calm", "Safety", "Someone to talk to", "Rest"],
-    nextSteps: ["Keep breathing slowly for two more minutes", "Hold something cold", "Reach out to someone you trust", "If you feel unsafe, contact 988 now"],
+    nextSteps: ["Keep breathing slowly for two more minutes", "Hold something cold", "Reach out to someone you trust", "Talk to someone you trust in person"],
   },
 ];
 

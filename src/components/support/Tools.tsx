@@ -228,7 +228,6 @@ export function NightComfort() {
           <li>· If you can&apos;t sleep after 20 minutes, get up and do something quiet</li>
         </ul>
       </section>
-      <p className="text-center text-[13px] text-faint">In crisis? Call or text <a href="tel:988" className="underline">988</a>, any time.</p>
     </div>
   );
 }

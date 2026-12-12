@@ -132,9 +132,6 @@ export default function Landing() {
       </section>
 
       <footer className="mx-auto max-w-6xl px-5 pb-12 pt-6">
-        <div className="rounded-3xl border border-rose/30 bg-rose/5 p-5 text-[14px] leading-relaxed">
-          <strong>If you&apos;re in crisis or thinking about harming yourself</strong>, call or text <a className="font-semibold underline" href="tel:988">988</a> (Suicide &amp; Crisis Lifeline, US) or call <a className="font-semibold underline" href="tel:911">911</a> in an emergency. Patchup is not an emergency service. <Link className="underline" href="/safety">More support options</Link>
-        </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 text-[13px] text-faint">
           <p>© {new Date().getFullYear()} {brand.company}. {brand.name} is a self-help product and does not provide medical advice.</p>
           <nav className="flex gap-4">

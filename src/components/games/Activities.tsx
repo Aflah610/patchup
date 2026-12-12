@@ -463,7 +463,7 @@ export function ToolkitBuilder({ day, onComplete }: GameProps) {
       </section>
       <label className="flex items-start gap-3 rounded-2xl bg-surface-2 p-4 text-[14px]">
         <input type="checkbox" checked={k.professional} onChange={(e) => setK((x) => ({ ...x, professional: e.target.checked }))} className="mt-0.5 size-5 accent-[var(--accent)]" />
-        <span>If my warning signs last for more than two weeks, or I feel unsafe, I&apos;ll contact a professional or call/text 988. <Link href="/safety" className="underline">Resources</Link></span>
+        <span>If my warning signs last for more than two weeks, or I feel unsafe, I&apos;ll contact a professional. <Link href="/safety" className="underline">Resources</Link></span>
       </label>
       <DoneBar disabled={k.tools.length === 0} onClick={() => { saveGame("toolkit", k); saveGame("pinnedTools", k.tools.slice(0, 3)); logSession("toolkit", day); onComplete(); }} />
     </Stage>
