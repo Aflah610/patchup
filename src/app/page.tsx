@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { brand } from "@/config/brand";
-import { outline, stages } from "@/content/outline";
-import { HeroArt, Logo, Sprig } from "@/components/layout/Art";
+import { HeroArt, Logo } from "@/components/layout/Art";
 
 const games = [
   { name: "Ride the Wave", body: "Follow an animated wave and your breath while a strong urge rises and falls." },
@@ -90,28 +89,6 @@ export default function Landing() {
             ))}
           </ol>
         </div>
-      </section>
-
-      {/* The four weeks as a timeline. */}
-      <section className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24" aria-labelledby="journey-h">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="journey-h" className="font-display text-[2.5rem] leading-[1.02] md:text-[3.2rem]">Four weeks</h2>
-          <Sprig className="h-8 w-28" />
-        </div>
-        <ol className="mt-10 grid border-t-2 border-forest md:grid-cols-4">
-          {stages.map((s, i) => (
-            <li key={s.week} className={i > 0 ? "border-t border-line pt-6 md:border-l md:border-t-0 md:pl-6" : "pt-6 md:pr-6"}>
-              <p className="text-[11.5px] font-bold uppercase tracking-[0.2em]" style={{ color: `var(--${s.tone})` }}>Week {s.week}</p>
-              <h3 className="mt-3 font-display text-[1.55rem] leading-tight">{s.name}</h3>
-              <p className="mt-2 pb-6 text-[14.5px] leading-relaxed text-muted">{s.blurb}</p>
-              <ul className="space-y-1 pb-8 text-[13px] text-faint">
-                {outline.filter((d) => d.week === s.week).slice(0, 4).map((d) => (
-                  <li key={d.day}><span className="tabular-nums">{String(d.day).padStart(2, "0")}</span> &nbsp;{d.title}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
       </section>
 
       {/* Games: a noticeboard of pinned notes. */}
