@@ -14,6 +14,7 @@ Nothing below is claimed as done. Status reflects what was actually built and te
 | 5 | **Run against a real Supabase project** | Migrations and RLS were tested against plain Postgres 16 with a stub of Supabase's `auth` schema (10/10 pass). Real Supabase Auth (email confirm, password reset emails, anonymous sign-in upgrade) has not been run. | Untested on Supabase |
 | 6 | **Age gate (18+)** | Onboarding states the app is for adults but does not verify age. At minimum add an explicit 18+ confirmation and record it. | Not built |
 | 7 | **Production keys and secrets** | `JOURNAL_MASTER_KEY`, `SESSION_SECRET`, Razorpay keys and webhook secret must be generated and stored in the host's secret manager. The app refuses to boot in production without them (`assertProductionSafe`). | Ops task |
+| 7b | **Crisis resources removed from the UI (owner's decision, 2026-12-12)** | The 988/911 crisis card and links were removed from Pause, Support, Night Comfort, Safety and the home page. Only the Terms page mentions 988. Have the clinical and legal reviewers confirm this is acceptable for a US breakup-support product; the data is still in `src/content/support.ts` if it needs to come back. | Decision to review |
 | 8 | **Remove `ALLOW_SANDBOX_IN_PRODUCTION`** from any production env | It exists only so E2E tests can run `next start`. | Ops task |
 
 ## P1: before public marketing
