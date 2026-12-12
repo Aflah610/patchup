@@ -54,7 +54,3 @@ export const outline: DayOutline[] = [
   { day: 29, week: 4, title: "Recognising my growth", activityLabel: "Milestone reflection", minutes: 8 },
   { day: 30, week: 4, title: "My next chapter", activityLabel: "Build your continuation plan", minutes: 12 },
 ];
-
-export function isFreeDay(day: number, freeDays = 3) {
-  return day >= 1 && day <= freeDays;
-}

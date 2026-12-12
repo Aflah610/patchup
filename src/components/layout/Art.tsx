@@ -56,18 +56,3 @@ export function Logo({ className }: { className?: string }) {
     </svg>
   );
 }
-
-/** A thin botanical sprig used as a section ornament. */
-export function Sprig({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 40" className={className} aria-hidden>
-      <path d="M4 30 C40 24 80 22 116 10" stroke="var(--moss)" strokeWidth="1.5" fill="none" />
-      {[20, 42, 64, 86].map((x, i) => (
-        <g key={x}>
-          <path d={`M${x} ${28 - i * 3} c4 -10 12 -14 18 -14 c-2 8 -8 14 -18 14Z`} fill="var(--sage)" />
-          <path d={`M${x + 4} ${29 - i * 3} c6 6 14 8 20 6 c-6 -6 -12 -8 -20 -6Z`} fill="var(--moss)" />
-        </g>
-      ))}
-    </svg>
-  );
-}

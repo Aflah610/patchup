@@ -28,8 +28,8 @@ export const viewport: Viewport = {
   ],
 };
 
-// Applies the saved theme before first paint to avoid a flash.
-const themeScript = `try{var s=JSON.parse(localStorage.getItem("patchup.state.v1")||"{}").prefs||{};var t=s.theme||"system";if(t==="system")t="light";document.documentElement.dataset.theme=t;if(s.reducedMotion==="on")document.documentElement.dataset.reducedMotion="on";}catch(e){}`;
+// Applies the saved theme before first paint to avoid a flash. Must match the logic in Providers.
+const themeScript = `try{var s=JSON.parse(localStorage.getItem("patchup.state.v1")||"{}").prefs||{};var t=s.theme||"light";if(t==="system")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(s.reducedMotion==="on")document.documentElement.dataset.reducedMotion="on";}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

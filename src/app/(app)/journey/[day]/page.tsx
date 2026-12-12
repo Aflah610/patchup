@@ -1,7 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
-import Link from "next/link";
+import { AnimatePresence, m } from "motion/react";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { brand } from "@/config/brand";
@@ -31,7 +30,7 @@ export default function SessionPage() {
   const [step, setStep] = useState<number>(() => Math.min(progress[n]?.status === "completed" ? 0 : progress[n]?.step ?? 0, 5));
   const [oneMinute, setOneMinute] = useState<boolean>(sessionLength === "one_minute" && progress[n]?.status !== "completed");
   const meta = outline.find((o) => o.day === n);
-  const access = dayAccess(n, progress, !!me?.premium, brand.freeDays);
+  const access = dayAccess(n, progress, !!me?.premium);
 
   const fetchDay = useCallback(async () => {
     setLoad({ state: "loading" });
@@ -110,7 +109,7 @@ export default function SessionPage() {
       </div>
 
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={step}
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -175,7 +174,7 @@ export default function SessionPage() {
           {step === 4 && <Reflection day={day} onDone={() => goto(5)} />}
 
           {step === 5 && <Completion day={day} />}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );
@@ -226,9 +225,9 @@ function Completion({ day }: { day: JourneyDay }) {
   }, [day.day]);
   return (
     <div className="flex flex-col items-center pt-6 text-center">
-      <motion.svg width="150" height="150" viewBox="0 0 150 150" aria-hidden initial="h" animate="s">
+      <m.svg width="150" height="150" viewBox="0 0 150 150" aria-hidden initial="h" animate="s">
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-          <motion.circle
+          <m.circle
             key={i}
             cx={75 + Math.cos((i / 8) * Math.PI * 2) * 52}
             cy={75 + Math.sin((i / 8) * Math.PI * 2) * 52}
@@ -237,8 +236,8 @@ function Completion({ day }: { day: JourneyDay }) {
             variants={{ h: { opacity: 0, scale: 0 }, s: { opacity: [0, 1, 0.5], scale: 1, transition: { delay: 0.3 + i * 0.06, duration: 0.8 } } }}
           />
         ))}
-        <motion.circle cx="75" cy="75" r="38" fill="var(--accent)" opacity=".15" variants={{ h: { scale: 0 }, s: { scale: 1, transition: { type: "spring", stiffness: 120, damping: 12 } } }} />
-        <motion.path
+        <m.circle cx="75" cy="75" r="38" fill="var(--accent)" opacity=".15" variants={{ h: { scale: 0 }, s: { scale: 1, transition: { type: "spring", stiffness: 120, damping: 12 } } }} />
+        <m.path
           d="M58 76l11 11 23-24"
           stroke="var(--accent)"
           strokeWidth="5"
@@ -247,7 +246,7 @@ function Completion({ day }: { day: JourneyDay }) {
           fill="none"
           variants={{ h: { pathLength: 0 }, s: { pathLength: 1, transition: { delay: 0.25, duration: 0.6 } } }}
         />
-      </motion.svg>
+      </m.svg>
       <p className="mt-2 text-[13px] font-bold uppercase tracking-[0.16em] text-faint">Day {day.day} complete</p>
       <h2 className="mt-3 font-display text-[2.1rem] leading-[1.1]">{day.completion}</h2>
       <p className="mt-4 max-w-sm text-[15px] text-muted">
@@ -271,7 +270,7 @@ function OneMinute({ day, onDone, onFull }: { day: JourneyDay; onDone: () => voi
       <p className="text-muted">Some days, this is enough. It still counts.</p>
       <ol className="space-y-3">
         {steps.map((s, idx) => (
-          <motion.li
+          <m.li
             key={idx}
             animate={{ opacity: idx <= i ? 1 : 0.35 }}
             className="card flex items-center gap-4 p-4"
@@ -280,7 +279,7 @@ function OneMinute({ day, onDone, onFull }: { day: JourneyDay; onDone: () => voi
               {idx < i ? <IconCheck size={18} /> : idx + 1}
             </span>
             <span className="text-[16px]">{s}</span>
-          </motion.li>
+          </m.li>
         ))}
       </ol>
       {i < steps.length ? (

@@ -32,7 +32,10 @@ The server connects with a privileged role and scopes every query by user. RLS i
 - Zod validation on every input, with request size caps.
 - In-memory rate limits on auth, sync, checkout, journal, letters, export and delete. **Replace with a shared store for multi-instance hosting.**
 - Security headers: CSP (Razorpay origins only, no third-party analytics), HSTS, nosniff, frame-ancestors none, and a restrictive Permissions-Policy.
-- The service worker never caches `/api/*` or `/admin`.
+- The service worker never caches `/api/*` or `/admin`, never caches error responses, and caps its cache at 80 entries.
+- Auth redirects (`/auth/callback?next=`) resolve the target and require the same origin, so `//host`, backslash and tab tricks can't send users off-site.
+- Database TLS: set `DATABASE_CA_CERT` (Supabase's SSL certificate) so the server certificate is verified. Without it the connection is encrypted but not verified.
+- Sandbox mode (`ALLOW_SANDBOX_IN_PRODUCTION=true`, used by the public preview) has no password checks and uses public dev secrets. Never set `DEV_ADMIN_EMAILS` there and never put real user data in it.
 - No analytics SDKs anywhere. If marketing analytics are added, keep them on the marketing pages only, cookieless (e.g. Plausible), and never on `/support/journal`, `/support/letters` or the session routes.
 - Data export (`/api/account/export`) returns decrypted JSON. Deletion removes the auth user, cascades all personal rows, and nulls `payment_orders.user_id` (accounting retention).
 

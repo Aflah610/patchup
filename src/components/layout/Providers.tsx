@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { MotionConfig } from "motion/react";
 import { hydrateForUser, useAppState } from "@/lib/client/store";
 
 export type Me = {
@@ -19,7 +18,7 @@ export function Providers({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Me | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const theme = useAppState((s) => s.prefs.theme ?? "system");
+  const theme = useAppState((s) => s.prefs.theme ?? "light");
   const reduced = useAppState((s) => s.prefs.reducedMotion ?? "system");
 
   const refresh = useCallback(async () => {
@@ -45,13 +44,12 @@ export function Providers({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
+    const mq = matchMedia("(prefers-color-scheme: dark)");
     const apply = () => {
-      const t = theme === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : theme;
-      root.dataset.theme = t;
+      root.dataset.theme = theme === "system" ? (mq.matches ? "dark" : "light") : theme;
     };
     apply();
     root.dataset.reducedMotion = reduced === "on" ? "on" : "";
-    const mq = matchMedia("(prefers-color-scheme: light)");
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
   }, [theme, reduced]);
@@ -64,7 +62,7 @@ export function Providers({ children }: { children: ReactNode }) {
 
   return (
     <SessionCtx.Provider value={{ me, loading, error, refresh }}>
-      <MotionConfig reducedMotion={reduced === "on" ? "always" : "user"}>{children}</MotionConfig>
+      {children}
     </SessionCtx.Provider>
   );
 }

@@ -1,11 +1,6 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------ */
-/* Patchup design tokens                                               */
-/* Dark ("midnight") is the default; light ("ivory") follows the       */
-/* system or the user's choice. All text pairs meet WCAG AA.           */
-/* ------------------------------------------------------------------ */
-/* ------------------------------------------------------------------ */
 /* Patchup design tokens: "paper garden".                              */
 /* Light paper is the default; "forest" is the dark option.            */
 /* Token names are kept stable so components don't change:             */
@@ -202,24 +197,6 @@ body {
 }
 .tilt-l { transform: rotate(-1.4deg); }
 .tilt-r { transform: rotate(1.2deg); }
-/* A strip of tape across the top corner. */
-.taped {
-  position: relative;
-}
-.taped::after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  right: 18px;
-  width: 74px;
-  height: 22px;
-  transform: rotate(6deg);
-  background: rgb(255 255 255 / 0.55);
-  border: 1px solid rgb(31 42 23 / 0.06);
-  box-shadow: 0 1px 2px rgb(31 42 23 / 0.12);
-}
-:root[data-theme="dark"] .taped::after { background: rgb(243 238 226 / 0.16); }
-
 /* Corkboard / sage paper band, like a noticeboard. */
 .board {
   background-color: #c9cfae;
@@ -243,10 +220,6 @@ body {
   flex: 1;
   height: 1px;
   background: var(--line-strong);
-}
-
-.hairline {
-  border-color: var(--line);
 }
 
 :focus-visible {

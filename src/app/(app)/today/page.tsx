@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
@@ -39,7 +39,7 @@ function TodayInner() {
   const hasCheckedInToday = checkedIn || s.moods.some((m) => new Date(m.createdAt).toDateString() === today);
   const cur = currentDay(s.progress);
   const meta = outline.find((o) => o.day === cur)!;
-  const access = dayAccess(cur, s.progress, !!me?.premium, brand.freeDays);
+  const access = dayAccess(cur, s.progress, !!me?.premium);
   const inProgress = s.progress[cur]?.status === "in_progress";
   const done = completedDays(s.progress).length;
   const finished = journeyComplete(s.progress);
@@ -59,9 +59,9 @@ function TodayInner() {
 
       <AnimatePresence>
         {justCompleted && (
-          <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+          <m.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
             <Notice tone="safe">Day {justCompleted} is done. Thank you for showing up for yourself.</Notice>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
 

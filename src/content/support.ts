@@ -1,5 +1,6 @@
 /** Free, public support content: Emergency Pause flows and crisis resources. */
 
+// Not shown in the UI since 2026-12-12 (owner decision). Kept so it can be restored; see docs/LAUNCH_BLOCKERS.md 7b.
 export const crisisResources = [
   {
     id: "988",

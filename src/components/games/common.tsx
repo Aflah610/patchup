@@ -1,7 +1,6 @@
 "use client";
 
 import clsx from "clsx";
-import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui";
 
@@ -22,13 +21,6 @@ export function DoneBar({ label = "Continue", onClick, disabled, note }: { label
   );
 }
 
-export function Reveal({ children, k }: { children: ReactNode; k: string | number }) {
-  return (
-    <motion.div key={k} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-      {children}
-    </motion.div>
-  );
-}
 
 export const lensStyle = {
   "often-helpful": { label: "Often helpful", cls: "bg-sage/15 text-sage border-sage/30" },

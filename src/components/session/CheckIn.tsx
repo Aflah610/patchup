@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useState } from "react";
 import { Button, Chip } from "@/components/ui";
 
@@ -13,7 +13,7 @@ export const moodScale = [
   { v: 5, label: "Good", hue: "var(--sage)" },
 ];
 
-export const feelingOptions = [
+const feelingOptions = [
   "Sad", "Lonely", "Anxious", "Angry", "Numb", "Confused", "Hopeful", "Relieved", "Ashamed", "Tired", "Restless", "Calm",
 ];
 
@@ -48,21 +48,21 @@ export function CheckIn({
     <div className="space-y-6">
       <h2 className="font-display text-[1.75rem] leading-tight">{prompt}</h2>
       <div role="radiogroup" aria-label="How you feel" className="grid grid-cols-5 gap-2">
-        {moodScale.map((m) => (
+        {moodScale.map((option) => (
           <button
-            key={m.v}
+            key={option.v}
             role="radio"
-            aria-checked={mood === m.v}
-            aria-label={m.label}
-            onClick={() => setMood(m.v)}
+            aria-checked={mood === option.v}
+            aria-label={option.label}
+            onClick={() => setMood(option.v)}
             className={clsx(
               "flex flex-col items-center gap-1.5 rounded-md border py-3 transition-all",
-              mood === m.v ? "border-accent bg-accent/10" : "border-transparent hover:bg-surface-2",
+              mood === option.v ? "border-accent bg-accent/10" : "border-transparent hover:bg-surface-2",
             )}
           >
-            <motion.span animate={{ scale: mood === m.v ? 1.12 : 1 }} transition={{ type: "spring", stiffness: 400, damping: 18 }}>
-              <MoodFace v={m.v} />
-            </motion.span>
+            <m.span animate={{ scale: mood === option.v ? 1.12 : 1 }} transition={{ type: "spring", stiffness: 400, damping: 18 }}>
+              <MoodFace v={option.v} />
+            </m.span>
           </button>
         ))}
       </div>

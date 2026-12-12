@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import { useRef, useState } from "react";
 import { Button, Chip, inputCls } from "@/components/ui";
 import { logSession, saveGame, upsertGoal } from "@/lib/client/actions";
@@ -58,15 +58,15 @@ export function Sky({
       {bg.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="var(--text)" opacity=".25" pointerEvents="none" />)}
       {state.links.map(([a, b], i) =>
         byId[a] && byId[b] ? (
-          <motion.line key={i} x1={byId[a].x} y1={byId[a].y} x2={byId[b].x} y2={byId[b].y} stroke="var(--lavender)" strokeOpacity=".55" strokeWidth="1.2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8 }} pointerEvents="none" />
+          <m.line key={i} x1={byId[a].x} y1={byId[a].y} x2={byId[b].x} y2={byId[b].y} stroke="var(--lavender)" strokeOpacity=".55" strokeWidth="1.2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8 }} pointerEvents="none" />
         ) : null,
       )}
       {state.stars.map((s, i) => {
         const big = s.cat === "values";
         return (
           <g key={s.id} onClick={(e) => { e.stopPropagation(); onStarClick?.(s.id); }} className={onStarClick ? "cursor-pointer" : undefined}>
-            <motion.circle cx={s.x} cy={s.y} r={big ? 14 : 11} fill={cats[s.cat].color} opacity={selected === s.id ? 0.35 : 0.13} initial={{ scale: 0 }} animate={{ scale: 1 }} />
-            <motion.circle cx={s.x} cy={s.y} r={big ? 4.5 : 3.2} fill={cats[s.cat].color} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 12 }} style={{ animation: `twinkle ${3 + (i % 4)}s ease-in-out infinite` }} />
+            <m.circle cx={s.x} cy={s.y} r={big ? 14 : 11} fill={cats[s.cat].color} opacity={selected === s.id ? 0.35 : 0.13} initial={{ scale: 0 }} animate={{ scale: 1 }} />
+            <m.circle cx={s.x} cy={s.y} r={big ? 4.5 : 3.2} fill={cats[s.cat].color} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 12 }} style={{ animation: `twinkle ${3 + (i % 4)}s ease-in-out infinite` }} />
             <text x={s.x} y={s.y + (big ? 24 : 20)} textAnchor="middle" fontSize={big ? 11 : 10} fontWeight={big ? 700 : 500} fill="var(--text)" opacity=".9" pointerEvents="none">{s.label}</text>
           </g>
         );

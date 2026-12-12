@@ -54,7 +54,7 @@ export default function UnlockPage() {
       await loadCheckout();
       const rzp = new window.Razorpay!({
         key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency, name: o.name, description: o.description,
-        prefill: { email: o.email }, theme: { color: "#6c4886" },
+        prefill: { email: o.email }, theme: { color: "#4a6a38" },
         handler: (r: RzpResponse) => void verify(r),
         modal: { ondismiss: () => setState("idle") },
       });

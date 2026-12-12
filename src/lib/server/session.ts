@@ -54,7 +54,7 @@ function encodeDev(p: DevPayload) {
   return `${body}.${hmacHex(sessionSecret(), body)}`;
 }
 
-export function decodeDev(token: string | undefined): DevPayload | null {
+function decodeDev(token: string | undefined): DevPayload | null {
   if (!token) return null;
   const [body, sig] = token.split(".");
   if (!body || !sig || !safeEqualHex(sig, hmacHex(sessionSecret(), body))) return null;

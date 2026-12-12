@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { pauseStruggles, type PauseStruggle } from "@/content/support";
@@ -26,8 +26,8 @@ function Breath() {
   return (
     <div className="flex flex-col items-center py-6">
       <div className="relative grid size-56 place-items-center">
-        <motion.div className="absolute inset-0 rounded-full bg-lavender/15" animate={{ scale: phase === "in" ? 1 : 0.55 }} transition={{ duration: phase === "in" ? 4 : 6, ease: "easeInOut" }} />
-        <motion.div className="absolute inset-8 rounded-full bg-lavender/20" animate={{ scale: phase === "in" ? 1 : 0.6 }} transition={{ duration: phase === "in" ? 4 : 6, ease: "easeInOut" }} />
+        <m.div className="absolute inset-0 rounded-full bg-lavender/15" animate={{ scale: phase === "in" ? 1 : 0.55 }} transition={{ duration: phase === "in" ? 4 : 6, ease: "easeInOut" }} />
+        <m.div className="absolute inset-8 rounded-full bg-lavender/20" animate={{ scale: phase === "in" ? 1 : 0.6 }} transition={{ duration: phase === "in" ? 4 : 6, ease: "easeInOut" }} />
         <p className="relative font-display text-2xl" aria-live="polite">{phase === "in" ? "Breathe in" : "Breathe out"}</p>
       </div>
       <p className="mt-4 text-[14px] text-muted">{count} {count === 1 ? "breath" : "breaths"} · In for 4, out for 6</p>
@@ -41,9 +41,9 @@ function Senses() {
   return (
     <div className="space-y-3 py-4">
       {steps.map((s, idx) => (
-        <motion.button key={s} onClick={() => setI(idx + 1)} animate={{ opacity: idx <= i ? 1 : 0.35 }} className={clsx("flex w-full items-center gap-3 rounded-md border p-4 text-left text-[16px]", idx < i ? "border-sage/40 bg-sage/10" : "border-line bg-surface")}>
+        <m.button key={s} onClick={() => setI(idx + 1)} animate={{ opacity: idx <= i ? 1 : 0.35 }} className={clsx("flex w-full items-center gap-3 rounded-md border p-4 text-left text-[16px]", idx < i ? "border-sage/40 bg-sage/10" : "border-line bg-surface")}>
           <span className="font-display text-2xl text-lavender">{5 - idx}</span>{s}
-        </motion.button>
+        </m.button>
       ))}
       <p className="text-center text-[13px] text-faint">Tap each one as you notice them.</p>
     </div>
@@ -91,7 +91,7 @@ export default function PausePage() {
 
       <AnimatePresence mode="wait">
         {!s ? (
-          <motion.div key="pick" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-5">
+          <m.div key="pick" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-5">
             <div>
               <p className="text-[13px] font-bold uppercase tracking-[0.16em] text-rose">Emergency Pause</p>
               <h1 className="mt-2 font-display text-[2.3rem] leading-[1.05]">You paused. That matters.</h1>
@@ -104,9 +104,9 @@ export default function PausePage() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div key={s.id + step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-5">
+          <m.div key={s.id + step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-5">
             {step === 0 && (
               <>
                 <p className="text-[13px] font-semibold text-faint">{s.label}</p>
@@ -156,7 +156,7 @@ export default function PausePage() {
                 <Link href={signedIn ? "/today" : "/"} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent font-semibold text-accent-ink">Done</Link>
               </>
             )}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

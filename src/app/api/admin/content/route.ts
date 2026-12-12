@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { CONTENT_VERSION } from "@/content/outline";
 import { HttpError, json, parseBody, requireAdmin, route } from "@/lib/server/api";
+import { clearPublishedContentCache } from "@/lib/server/content";
 import { repo } from "@/lib/server/repo";
 
 const dayOverride = z
@@ -40,6 +41,7 @@ export const POST = route(async (req: Request) => {
     return json({ ok: true, id });
   }
   await r.publishContentVersion(b.id);
+  clearPublishedContentCache();
   await r.audit({ actorId: admin.id, action: "content.published", targetUserId: null, meta: { id: b.id, reviewerConfirmed: true } });
   return json({ ok: true });
 });

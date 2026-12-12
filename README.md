@@ -47,7 +47,7 @@ A production build refuses to start in this mode (see `src/lib/env.ts`).
 ```
 src/
   config/brand.ts          working brand (rename here)
-  content/                 30-day journey (server-only), game decks, scenarios, Emergency Pause, crisis resources
+  content/                 30-day journey (server-only), game decks, scenarios, Emergency Pause, crisis resources (not shown in the UI)
   lib/journey.ts           pure progress/boundary/insight logic (tested)
   lib/client/              local-first store + sync queue
   lib/server/              session/auth, envelope encryption, repo (memory | Postgres), payments, API helpers

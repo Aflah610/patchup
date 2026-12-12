@@ -111,7 +111,7 @@ export default function MePage() {
       <section className="card space-y-4 p-5" aria-labelledby="look-h">
         <h2 id="look-h" className="font-display text-xl">Appearance</h2>
         <div className="flex flex-wrap gap-2">
-          {(["system", "dark", "light"] as const).map((t) => <Chip key={t} selected={(s.prefs.theme ?? "system") === t} onClick={() => setPrefs({ theme: t })}>{t === "system" ? "Match device" : t === "dark" ? "Midnight" : "Ivory"}</Chip>)}
+          {(["light", "dark", "system"] as const).map((t) => <Chip key={t} selected={(s.prefs.theme ?? "light") === t} onClick={() => setPrefs({ theme: t })}>{t === "system" ? "Match device" : t === "dark" ? "Forest" : "Paper"}</Chip>)}
         </div>
         <div className="flex items-center justify-between gap-3">
           <label htmlFor="rm" className="text-[15px]">Reduce motion</label>

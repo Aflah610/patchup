@@ -41,7 +41,7 @@ export type AppState = {
 const KEY = "patchup.state.v1";
 const OUTBOX = "patchup.outbox.v1";
 
-export const emptyState = (): AppState => ({
+const emptyState = (): AppState => ({
   v: 1,
   userId: null,
   prefs: {},
@@ -58,7 +58,6 @@ let outbox: SyncOp[] = [];
 let loaded = false;
 const listeners = new Set<() => void>();
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
-let syncStatus: "idle" | "syncing" | "offline" | "error" = "idle";
 
 function load() {
   if (loaded || typeof window === "undefined") return;
@@ -92,7 +91,7 @@ export function getState() {
   return state;
 }
 
-export function subscribe(l: () => void) {
+function subscribe(l: () => void) {
   load();
   listeners.add(l);
   return () => listeners.delete(l);
@@ -109,10 +108,6 @@ export function useAppState<T>(select: (s: AppState) => T): T {
     return val;
   };
   return useSyncExternalStore(subscribe, () => read(getState()), () => read(serverSnapshot));
-}
-
-export function getSyncStatus() {
-  return syncStatus;
 }
 
 /** Apply a local change and queue the corresponding server ops. */
@@ -137,25 +132,16 @@ function scheduleFlush(ms = 800) {
 
 export async function flush(): Promise<boolean> {
   if (!outbox.length || !state.userId) return true;
-  if (typeof navigator !== "undefined" && !navigator.onLine) {
-    syncStatus = "offline";
-    emit();
-    return false;
-  }
+  if (typeof navigator !== "undefined" && !navigator.onLine) return false;
   const batch = outbox.slice(0, 100);
-  syncStatus = "syncing";
   try {
     const res = await fetch("/api/sync", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ops: batch }) });
     if (!res.ok) throw new Error(String(res.status));
     outbox = outbox.slice(batch.length);
     save();
-    syncStatus = "idle";
-    emit();
     if (outbox.length) scheduleFlush(0);
     return true;
   } catch {
-    syncStatus = "error";
-    emit();
     scheduleFlush(10_000);
     return false;
   }
@@ -241,10 +227,6 @@ export function resetLocal() {
     localStorage.removeItem("patchup.drafts.v1");
   } catch {}
   emit();
-}
-
-export function pendingOps() {
-  return outbox.length;
 }
 
 export const uid = () =>

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
 import { Button, Chip, Notice, inputCls } from "@/components/ui";
 import { api, logSession } from "@/lib/client/actions";
@@ -19,12 +19,12 @@ function Envelope({ sealed }: { sealed: boolean }) {
   return (
     <svg viewBox="0 0 240 160" className="mx-auto w-full max-w-[260px]" aria-hidden>
       <rect x="10" y="30" width="220" height="120" rx="10" fill="var(--surface-3)" stroke="var(--line-strong)" />
-      <motion.rect x="34" y="40" width="172" height="90" rx="4" fill="var(--text)" opacity=".92" animate={{ y: sealed ? 70 : 10 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} />
+      <m.rect x="34" y="40" width="172" height="90" rx="4" fill="var(--text)" opacity=".92" animate={{ y: sealed ? 70 : 10 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} />
       {[0, 1, 2].map((i) => (
-        <motion.rect key={i} x="50" y={56 + i * 14} width={130 - i * 30} height="4" rx="2" fill="var(--bg)" opacity=".35" animate={{ y: (sealed ? 86 : 26) + i * 14 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} />
+        <m.rect key={i} x="50" y={56 + i * 14} width={130 - i * 30} height="4" rx="2" fill="var(--bg)" opacity=".35" animate={{ y: (sealed ? 86 : 26) + i * 14 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} />
       ))}
       <path d="M10 150 L120 85 L230 150" fill="var(--surface-2)" stroke="var(--line-strong)" />
-      <motion.path
+      <m.path
         d="M10 40 L120 105 L230 40 Z"
         fill="var(--surface-2)"
         stroke="var(--line-strong)"
@@ -35,11 +35,11 @@ function Envelope({ sealed }: { sealed: boolean }) {
       />
       <AnimatePresence>
         {sealed && (
-          <motion.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 1.1, type: "spring", stiffness: 260, damping: 14 }} style={{ originX: "120px", originY: "105px" }}>
+          <m.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 1.1, type: "spring", stiffness: 260, damping: 14 }} style={{ originX: "120px", originY: "105px" }}>
             <circle cx="120" cy="105" r="17" fill="var(--rose)" />
             <circle cx="120" cy="105" r="11" fill="none" stroke="var(--bg)" strokeOpacity=".35" strokeWidth="1.5" />
             <path d="M114 106c0-3 2.6-5.2 6-5.2s6 2.2 6 5.2M116.5 110h7" stroke="var(--bg)" strokeOpacity=".5" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-          </motion.g>
+          </m.g>
         )}
       </AnimatePresence>
     </svg>

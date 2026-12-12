@@ -26,5 +26,6 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|icon|apple-touch-icon|manifest.webmanifest|sw.js|api/webhooks).*)"],
+  // API routes refresh the session themselves (see supabaseServer), so they skip this extra auth round trip.
+  matcher: ["/((?!_next/static|_next/image|icon|apple-touch-icon|manifest.webmanifest|sw.js|api/).*)"],
 };

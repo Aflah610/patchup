@@ -1,10 +1,10 @@
 /** Pure journey/progress logic shared by client and tests. */
 
+import { brand } from "@/config/brand";
+
 export type DayStatus = "in_progress" | "completed";
 export type Progress = { status: DayStatus; step: number; oneMinute: boolean; completedAt: string | null; updatedAt: string };
 export type ProgressMap = Record<number, Progress>;
-
-export const TOTAL_DAYS = 30;
 
 export function completedDays(p: ProgressMap): number[] {
   return Object.entries(p)
@@ -20,8 +20,8 @@ export function currentDay(p: ProgressMap): number {
     .map(([k]) => Number(k))
     .sort((a, b) => a - b);
   if (inProgress.length) return inProgress[0];
-  for (let d = 1; d <= TOTAL_DAYS; d++) if (p[d]?.status !== "completed") return d;
-  return TOTAL_DAYS;
+  for (let d = 1; d <= brand.totalDays; d++) if (p[d]?.status !== "completed") return d;
+  return brand.totalDays;
 }
 
 export type DayAccess = "open" | "completed" | "upcoming" | "premium";
@@ -31,16 +31,16 @@ export type DayAccess = "open" | "completed" | "upcoming" | "premium";
  * days never locks or resets anything. Premium days need an entitlement
  * (enforced again on the server).
  */
-export function dayAccess(day: number, p: ProgressMap, premium: boolean, freeDays = 3): DayAccess {
-  if (p[day]?.status === "completed") return day > freeDays && !premium ? "premium" : "completed";
+export function dayAccess(day: number, p: ProgressMap, premium: boolean): DayAccess {
+  if (p[day]?.status === "completed") return day > brand.freeDays && !premium ? "premium" : "completed";
   const reachable = day === 1 || p[day - 1]?.status === "completed" || !!p[day];
   if (!reachable) return "upcoming";
-  if (day > freeDays && !premium) return "premium";
+  if (day > brand.freeDays && !premium) return "premium";
   return "open";
 }
 
 export function journeyComplete(p: ProgressMap) {
-  return completedDays(p).length >= TOTAL_DAYS;
+  return completedDays(p).length >= brand.totalDays;
 }
 
 /** Merge two progress maps: completion always wins; otherwise latest update wins. */

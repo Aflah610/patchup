@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { motion } from "motion/react";
+import { m } from "motion/react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { PostOffice } from "@/components/games/PostOffice";
@@ -83,7 +83,7 @@ export function Letters() {
                 </span>
               </button>
               {open === l.id && l.body && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 space-y-3">
+                <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 space-y-3">
                   <p className="whitespace-pre-wrap font-display text-[16.5px] leading-[1.7]">{l.body}</p>
                   <div className="flex justify-end gap-2 border-t border-line pt-3">
                     {confirm === l.id ? (
@@ -99,7 +99,7 @@ export function Letters() {
                       </>
                     )}
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </li>
           ))}
@@ -302,7 +302,7 @@ export function BoundaryTracker() {
           <Button variant="secondary" onClick={() => setLogging("necessary_contact")}>Practical contact</Button>
         </div>
         {logging && (
-          <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="card space-y-3 p-4">
+          <m.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} className="card space-y-3 p-4">
             {logging === "urge_managed" ? (
               <>
                 <p className="font-semibold">Well done. What helped?</p>
@@ -316,7 +316,7 @@ export function BoundaryTracker() {
             <label htmlFor="b-note" className="sr-only">Note</label>
             <textarea id="b-note" rows={2} value={note} maxLength={2000} onChange={(e) => setNote(e.target.value)} placeholder="A note for yourself (optional, encrypted)" className={inputCls} />
             <div className="flex gap-2"><Button variant="ghost" onClick={() => setLogging(null)}>Cancel</Button><Button block onClick={log}>Save</Button></div>
-          </motion.div>
+          </m.div>
         )}
       </section>
 
