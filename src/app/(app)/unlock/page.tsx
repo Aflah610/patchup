@@ -131,7 +131,7 @@ export default function UnlockPage() {
       </ul>
       <div className="card p-5">
         <p className="font-display text-4xl">{priceLabel} <span className="font-sans text-[15px] text-muted">{priceCurrency}, one time</span></p>
-        <p className="mt-1 text-[13px] text-faint">Taxes may apply depending on your location. Payments are processed securely by our payment partners. We never see or store your card number. Full refund within 14 days, see our <Link href="/refunds" className="underline">refund policy</Link>.</p>
+        <p className="mt-1 text-[13px] text-faint">The price includes any taxes, so you pay exactly what you see. Payments are processed securely by our payment partners. We never see or store your card number. Full refund within 14 days, see our <Link href="/refunds" className="underline">refund policy</Link>.</p>
         {needsAccount ? (
           <div className="mt-4 space-y-3">
             <Notice tone="warn">Please add an email to your account first, so your purchase is safely linked to you and can be restored.</Notice>

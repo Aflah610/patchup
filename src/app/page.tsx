@@ -50,9 +50,6 @@ export default function Landing() {
             <Link href="/onboarding" className="inline-flex min-h-14 items-center rounded-[8px] border border-forest bg-marigold px-7 text-[16px] font-bold text-marigold-ink shadow-[0_3px_0_0_var(--forest)] transition-transform active:translate-y-[2px] active:shadow-none">
               Begin Day 1
             </Link>
-            <Link href="/pause" className="text-[15px] font-semibold text-rose underline decoration-1 underline-offset-[6px]">
-              I need a moment right now
-            </Link>
           </div>
           <p className="mt-6 text-[13px] text-faint">{brand.product.priceLabel} once for all 30 days. No subscription. 14-day refund.</p>
         </div>
