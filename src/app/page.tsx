@@ -146,9 +146,11 @@ export default function Landing() {
       <footer className="border-t border-line-strong">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-8 text-[13px] text-faint md:px-8">
           <p>© {new Date().getFullYear()} {brand.company}. {brand.name} is a self-help product and does not provide medical advice.</p>
-          <nav className="flex gap-5">
+          <nav className="flex flex-wrap gap-5">
             <Link href="/privacy" className="hover:text-text">Privacy</Link>
             <Link href="/terms" className="hover:text-text">Terms</Link>
+            <Link href="/refunds" className="hover:text-text">Refunds</Link>
+            <Link href="/contact" className="hover:text-text">Contact</Link>
             <Link href="/safety" className="hover:text-text">Safety</Link>
           </nav>
         </div>

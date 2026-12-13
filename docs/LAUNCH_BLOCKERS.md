@@ -12,7 +12,7 @@ Nothing below is claimed as done. Status reflects what was actually built and te
 | 3 | **Name and trademark clearance** | "Patch Up Yourself" / "Patchup" availability was NOT checked (USPTO, app stores, domains, social handles). The brand lives in one file, `src/config/brand.ts`, so a rename is cheap. | Not verified |
 | 4 | **Razorpay live account** | Razorpay must approve the business, enable International Cards, and allow USD settlement. The live flow (order, checkout, verify, webhook, refund, dispute) was only tested against the built-in **sandbox** provider, which uses the same HMAC scheme. It has never run against Razorpay test or live keys. | Code ready, untested with Razorpay |
 | 5 | **Run against a real Supabase project** | Migrations and RLS were tested against plain Postgres 16 with a stub of Supabase's `auth` schema (10/10 pass). Real Supabase Auth (email confirm, password reset emails, anonymous sign-in upgrade) has not been run. | Untested on Supabase |
-| 6 | **Age gate (18+)** | Onboarding states the app is for adults but does not verify age. At minimum add an explicit 18+ confirmation and record it. | Not built |
+| 6 | **Age gate (18+)** | Onboarding states the app is for adults but does not verify age. At minimum add an explicit 18+ confirmation and record it. | Built 2026-12-13: required 18+ checkbox on onboarding, stored as `prefs.ageConfirmedAt`. Self-attested, not verified. |
 | 7 | **Production keys and secrets** | `JOURNAL_MASTER_KEY`, `SESSION_SECRET`, Razorpay keys and webhook secret must be generated and stored in the host's secret manager. The app refuses to boot in production without them (`assertProductionSafe`). | Ops task |
 | 7b | **Crisis resources removed from the UI (owner's decision, 2026-12-12)** | The 988/911 crisis card and links were removed from Pause, Support, Night Comfort, Safety and the home page. Only the Terms page mentions 988. Have the clinical and legal reviewers confirm this is acceptable for a US breakup-support product; the data is still in `src/content/support.ts` if it needs to come back. | Decision to review |
 | 8 | **Remove `ALLOW_SANDBOX_IN_PRODUCTION`** from any production env | It exists only so E2E tests can run `next start`. | Ops task |
@@ -26,7 +26,7 @@ Nothing below is claimed as done. Status reflects what was actually built and te
 | 11 | **Shared rate limiter** | Current limiter is in-memory per server instance. Use Upstash Redis or Supabase-backed limits when running more than one instance. |
 | 12 | **Penetration test / security review** | OWASP checklist in `docs/SECURITY.md` is self-assessed. |
 | 13 | **Apple Pay / Google Pay** | Not verified that Razorpay supports these for international USD cards on your account. Card checkout is the only path tested. |
-| 14 | **Refund policy text and support inbox** | Refunds are processed in the Razorpay dashboard; the webhook revokes access. Policy wording and a monitored support email are needed. |
+| 14 | **Refund policy text and support inbox** | Refunds are processed in the Razorpay dashboard; the webhook revokes access. Draft policy live at `/refunds` (14-day full refund) and `/contact`; needs legal review and a monitored `NEXT_PUBLIC_SUPPORT_EMAIL`. |
 | 15 | **Transactional email** | Supabase default emails must be replaced with branded SMTP (Resend/Postmark) and templates reviewed for privacy (no journal text, discreet subject lines). |
 | 16 | **Validate with ~10 paying US users** | Before spending on ads, check completion of days 1 to 3 and conversion. |
 

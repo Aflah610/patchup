@@ -57,6 +57,7 @@ export default function Onboarding() {
   const [name, setName] = useState(prefs.name ?? "");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [adult, setAdult] = useState(!!prefs.ageConfirmedAt);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
@@ -150,7 +151,30 @@ export default function Onboarding() {
               </p>
               <p className="mt-3 text-[13px] text-faint">A self-help companion, not a substitute for professional care.</p>
               <div className="mt-auto pt-8">
-                <Button size="lg" block onClick={() => go(1)}>Let&apos;s begin</Button>
+                <label htmlFor="age-confirm" className="mb-4 flex cursor-pointer items-start gap-3 text-[14.5px] leading-snug">
+                  <input
+                    id="age-confirm"
+                    type="checkbox"
+                    checked={adult}
+                    onChange={(e) => setAdult(e.target.checked)}
+                    className="mt-0.5 size-5 shrink-0 accent-[var(--color-accent,#4a6a38)]"
+                  />
+                  <span>
+                    I confirm I&apos;m 18 or older and agree to the <Link href="/terms" className="font-semibold underline">Terms</Link> and <Link href="/privacy" className="font-semibold underline">Privacy Notice</Link>.
+                  </span>
+                </label>
+                <Button
+                  size="lg"
+                  block
+                  disabled={!adult}
+                  onClick={() => {
+                    if (!prefs.ageConfirmedAt) setPrefs({ ageConfirmedAt: new Date().toISOString() });
+                    go(1);
+                  }}
+                >
+                  Let&apos;s begin
+                </Button>
+                {!adult && <p className="mt-2 text-center text-[12.5px] text-faint">{brand.shortName} is for adults only.</p>}
                 <p className="mt-4 text-center text-[14px] text-muted">
                   Already have an account? <Link href="/signin" className="font-semibold text-accent">Sign in</Link>
                 </p>

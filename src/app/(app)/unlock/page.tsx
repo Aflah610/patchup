@@ -96,7 +96,7 @@ export default function UnlockPage() {
       </ul>
       <div className="card p-5">
         <p className="font-display text-4xl">{brand.product.priceLabel} <span className="font-sans text-[15px] text-muted">USD, one time</span></p>
-        <p className="mt-1 text-[13px] text-faint">Taxes may apply depending on your location. Payments are processed securely by Razorpay. We never see or store your card number.</p>
+        <p className="mt-1 text-[13px] text-faint">Taxes may apply depending on your location. Payments are processed securely by Razorpay. We never see or store your card number. Full refund within 14 days, see our <Link href="/refunds" className="underline">refund policy</Link>.</p>
         {needsAccount ? (
           <div className="mt-4 space-y-3">
             <Notice tone="warn">Please add an email to your account first, so your purchase is safely linked to you and can be restored.</Notice>
@@ -106,7 +106,7 @@ export default function UnlockPage() {
           <Button size="lg" block className="mt-4" disabled={state === "busy"} onClick={buy}>{state === "busy" ? "Opening checkout…" : `Pay ${brand.product.priceLabel}`}</Button>
         )}
         {err && <p role="alert" className="mt-3 text-[14px] text-danger">{err}</p>}
-        {state === "pending" && <p className="mt-2 text-[13px] text-muted">If you were charged, access unlocks automatically once the payment is confirmed. <Link href="/me/account" className="underline">Contact support</Link> if it doesn&apos;t within an hour.</p>}
+        {state === "pending" && <p className="mt-2 text-[13px] text-muted">If you were charged, access unlocks automatically once the payment is confirmed. <Link href="/contact" className="underline">Contact support</Link> if it doesn&apos;t within an hour.</p>}
       </div>
       {state === "sandbox" && (
         <div className="space-y-3 rounded-lg border-2 border-dashed border-champagne/50 p-5">

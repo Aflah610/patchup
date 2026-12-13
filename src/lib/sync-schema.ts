@@ -53,6 +53,7 @@ export const syncOp = z.discriminatedUnion("op", [
         sessionLength: z.enum(["one_minute", "short", "standard"]),
         reminderTime: z.string().regex(/^[0-2]\d:[0-5]\d$/).nullable(),
         onboarded: z.boolean(),
+        ageConfirmedAt: iso,
         theme: z.enum(["dark", "light", "system"]),
         reducedMotion: z.enum(["system", "on"]),
         nightMode: z.boolean(),
