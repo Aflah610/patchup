@@ -13,7 +13,7 @@ export default function Privacy() {
         <li><strong>Account:</strong> your email address, or nothing if you use the app without an account.</li>
         <li><strong>Your journey:</strong> which days you&apos;ve completed, self-reported mood check-ins, boundary-tracker entries and your activity choices.</li>
         <li><strong>Private writing:</strong> journal entries, letters, reflections, goals and personal notes. These are encrypted with a key unique to you before they&apos;re stored.</li>
-        <li><strong>Purchases:</strong> order and payment status from Razorpay. We never receive or store your full card number.</li>
+        <li><strong>Purchases:</strong> order and payment status from our payment providers, Razorpay or Dodo Payments. We never receive or store your full card number.</li>
       </ul>
       <h2>What we don&apos;t do</h2>
       <ul>

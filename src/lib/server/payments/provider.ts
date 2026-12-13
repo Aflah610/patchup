@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { env, isProduction, paymentsMode } from "@/lib/env";
+import { env, isProduction, paymentsMode, razorpayConfigured } from "@/lib/env";
 import { hmacHex, safeEqualHex } from "../crypto";
 
 export type ProviderPayment = {
@@ -125,10 +125,19 @@ export class SandboxProvider implements PaymentProvider {
   }
 }
 
+/** Razorpay-style provider for Razorpay checkout/verify (or the sandbox when no provider is configured). */
 export function paymentProvider(): PaymentProvider {
   if (paymentsMode === "razorpay") {
     return new RazorpayProvider(env.razorpayKeyId, env.razorpayKeySecret, env.razorpayWebhookSecret);
   }
+  if (paymentsMode === "dodo") throw new Error("Checkout is handled by Dodo Payments");
+  if (isProduction && !env.allowSandboxInProduction) throw new Error("Payments are not configured");
+  return new SandboxProvider();
+}
+
+/** Provider for the Razorpay webhook: Razorpay whenever it is configured, even if Dodo takes new checkouts. */
+export function razorpayWebhookProvider(): PaymentProvider {
+  if (razorpayConfigured) return new RazorpayProvider(env.razorpayKeyId, env.razorpayKeySecret, env.razorpayWebhookSecret);
   if (isProduction && !env.allowSandboxInProduction) throw new Error("Payments are not configured");
   return new SandboxProvider();
 }
