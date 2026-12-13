@@ -84,7 +84,7 @@ describe("dodo payments", () => {
     expect((await handleDodoWebhook(repo, dodo, KEY, evt.body, evt.headers)).result).toBe("duplicate");
   });
 
-  it("accepts a total that includes sales tax, rejects an underpayment or wrong currency", async () => {
+  it("accepts a total that includes sales tax, rejects an underpayment or an unverified other currency", async () => {
     const a = await checkout();
     const e1 = signed("payment.succeeded", pay(a.sessionId, { total_amount: 1 }));
     await handleDodoWebhook(repo, dodo, KEY, e1.body, e1.headers);
@@ -96,6 +96,17 @@ describe("dodo payments", () => {
     const c = await checkout();
     const e3 = signed("payment.succeeded", pay(c.sessionId, { total_amount: brand.product.priceCents + 180 }));
     await handleDodoWebhook(repo, dodo, KEY, e3.body, e3.headers);
+    expect(await hasPremium(repo, user.id)).toBe(true);
+  });
+
+  it("accepts a local-currency charge (adaptive pricing) only when it carries this order's id", async () => {
+    const a = await checkout();
+    const other = signed("payment.succeeded", pay(a.sessionId, { currency: "INR", total_amount: 191978, metadata: { internal_order_id: "someone-elses-order" } }));
+    await handleDodoWebhook(repo, dodo, KEY, other.body, other.headers);
+    expect(await hasPremium(repo, user.id)).toBe(false);
+    const order = await repo.getOrderByProviderId(a.sessionId);
+    const ok = signed("payment.succeeded", pay(a.sessionId, { currency: "INR", total_amount: 191978, metadata: { internal_order_id: order!.id } }));
+    await handleDodoWebhook(repo, dodo, KEY, ok.body, ok.headers);
     expect(await hasPremium(repo, user.id)).toBe(true);
   });
 
