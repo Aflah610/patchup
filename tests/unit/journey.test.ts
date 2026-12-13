@@ -6,21 +6,23 @@ const done = (completedAt = "2026-12-01T10:00:00Z") => ({ status: "completed" as
 describe("journey access", () => {
   it("opens day 1 and gates later days on the previous day, not the calendar", () => {
     const p: ProgressMap = {};
-    expect(dayAccess(1, p, false)).toBe("open");
-    expect(dayAccess(2, p, false)).toBe("upcoming");
+    expect(dayAccess(1, p, true)).toBe("open");
+    expect(dayAccess(2, p, true)).toBe("upcoming");
     p[1] = done();
-    expect(dayAccess(2, p, false)).toBe("open");
+    expect(dayAccess(2, p, true)).toBe("open");
   });
 
   it("missed days never reset progress", () => {
     const p: ProgressMap = { 1: done("2026-01-01T00:00:00Z"), 2: done("2026-01-02T00:00:00Z") };
     // months pass...
     expect(currentDay(p)).toBe(3);
-    expect(dayAccess(1, p, false)).toBe("completed");
-    expect(dayAccess(3, p, false)).toBe("open");
+    expect(dayAccess(1, p, true)).toBe("completed");
+    expect(dayAccess(3, p, true)).toBe("open");
   });
 
-  it("days beyond the free tier require premium", () => {
+  it("every day, including Day 1, requires premium", () => {
+    expect(dayAccess(1, {}, false)).toBe("premium");
+    expect(dayAccess(1, {}, true)).toBe("open");
     const p: ProgressMap = { 1: done(), 2: done(), 3: done() };
     expect(dayAccess(4, p, false)).toBe("premium");
     expect(dayAccess(4, p, true)).toBe("open");

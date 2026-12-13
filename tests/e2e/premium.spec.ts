@@ -3,7 +3,6 @@ import { completeDayQuick, noHorizontalOverflow, onboard, uniqueEmail } from "./
 
 test("sandbox purchase unlocks premium days and games are interactive", async ({ page }) => {
   await onboard(page, uniqueEmail("buyer"));
-  for (const d of [1, 2, 3]) await completeDayQuick(page, d);
 
   // checkout (sandbox: real server-side signature verification)
   await page.goto("/unlock");
@@ -12,6 +11,7 @@ test("sandbox purchase unlocks premium days and games are interactive", async ({
   await page.getByRole("button", { name: "Simulate success" }).click();
   await expect(page.getByText("All 30 days are yours")).toBeVisible();
   expect((await page.request.get("/api/journey/4")).status()).toBe(200);
+  for (const d of [1, 2, 3]) await completeDayQuick(page, d);
 
   // Day 4: Fact or Fear? card sort
   await page.goto("/journey/4");

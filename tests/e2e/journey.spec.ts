@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { completeDayQuick, noHorizontalOverflow, onboard, uniqueEmail } from "./helpers";
+import { completeDayQuick, noHorizontalOverflow, onboard, onboardPaid, pay, uniqueEmail } from "./helpers";
 
 test("landing page renders, and has no overflow", async ({ page }) => {
   await page.goto("/");
@@ -7,7 +7,13 @@ test("landing page renders, and has no overflow", async ({ page }) => {
   await noHorizontalOverflow(page);
 });
 
-test("Emergency Pause works without an account", async ({ page }) => {
+test("Emergency Pause is not open without paying", async ({ page }) => {
+  await page.goto("/pause");
+  await expect(page).toHaveURL(/\/(unlock|onboarding)/);
+});
+
+test("Emergency Pause works for buyers", async ({ page }) => {
+  await onboardPaid(page);
   await page.goto("/pause");
   await page.getByRole("button", { name: "I feel lonely tonight" }).click();
   await page.getByRole("button", { name: "Let's steady things first" }).click();
@@ -22,7 +28,8 @@ test("Emergency Pause works without an account", async ({ page }) => {
 });
 
 test("onboarding → full Day 1 session → progress survives reload", async ({ page }) => {
-  await onboard(page);
+  await onboardPaid(page);
+  await page.goto("/journey/1");
   await noHorizontalOverflow(page);
   // 1. check-in
   await page.getByRole("radio", { name: "Low" }).click();
@@ -54,26 +61,21 @@ test("onboarding → full Day 1 session → progress survives reload", async ({ 
   await noHorizontalOverflow(page);
 });
 
-test("free tier: days 1-3 open, day 4 is gated on the server", async ({ page }) => {
+test("nothing is free: Day 1 and the tools need payment, enforced on the server", async ({ page }) => {
   await onboard(page);
-  for (const d of [1, 2, 3]) await completeDayQuick(page, d);
-  const res = await page.request.get("/api/journey/4");
+  const res = await page.request.get("/api/journey/1");
   expect(res.status()).toBe(402);
-  const body = await res.json();
-  expect(body.day).toBeUndefined();
-  await page.goto("/journey/4");
-  await expect(page.getByText(/You've finished the free days/)).toBeVisible();
-  // safety tools stay free
-  await page.goto("/support/journal");
-  await expect(page.getByRole("button", { name: "Write an entry" })).toBeVisible();
-  // missed days don't reset: Today still points at Day 4
-  await page.goto("/today");
-  await expect(page.getByText("3 of 30 explored")).toBeVisible();
+  expect((await res.json()).day).toBeUndefined();
+  for (const path of ["/today", "/journey/1", "/support/journal", "/guide"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/unlock/);
+  }
 });
 
 test("progress syncs to the server and survives sign-out / sign-in", async ({ page }) => {
   const email = uniqueEmail("sync");
   await onboard(page, email);
+  await pay(page);
   await completeDayQuick(page, 1);
   await page.waitForTimeout(1500); // let the sync queue flush
   await page.goto("/me/account");
@@ -88,7 +90,7 @@ test("progress syncs to the server and survives sign-out / sign-in", async ({ pa
 });
 
 test("Ride the Wave offers a grounding option without breathing", async ({ page }) => {
-  await onboard(page);
+  await onboardPaid(page);
   await page.goto("/support/wave");
   await page.getByRole("button", { name: "Grounding, no breathing" }).click();
   await page.getByRole("button", { name: "Start riding the wave" }).click();
@@ -100,7 +102,7 @@ test("Ride the Wave offers a grounding option without breathing", async ({ page 
 });
 
 test("scripted guide walks through today's lesson", async ({ page }) => {
-  await onboard(page);
+  await onboardPaid(page);
   await page.goto("/today");
   await page.getByRole("link", { name: /Talk it through with your guide/ }).click();
   await expect(page).toHaveURL(/\/guide/);

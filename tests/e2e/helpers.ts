@@ -26,7 +26,22 @@ export async function onboard(page: Page, email?: string) {
     await page.getByRole("button", { name: "Continue without an account for now" }).click();
   }
   await page.getByRole("button", { name: "Begin Day 1" }).click();
-  await expect(page).toHaveURL(/\/journey\/1/);
+  // Nothing is free: unpaid users land on checkout.
+  await expect(page).toHaveURL(/\/unlock/);
+}
+
+/** Buy through the sandbox checkout (needs an onboarded account with an email). */
+export async function pay(page: Page) {
+  await page.goto("/unlock");
+  await page.getByRole("button", { name: /Pay / }).click();
+  await page.getByRole("button", { name: "Simulate success" }).click();
+  await expect(page.getByText("All 30 days are yours")).toBeVisible();
+}
+
+/** Onboard with a new email account and buy, ready to use the app. */
+export async function onboardPaid(page: Page) {
+  await onboard(page, uniqueEmail("buyer"));
+  await pay(page);
 }
 
 export async function completeDayQuick(page: Page, day: number) {

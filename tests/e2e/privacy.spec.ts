@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
-import { onboard, uniqueEmail } from "./helpers";
+import { onboard, pay, uniqueEmail } from "./helpers";
 
 test("journal: write, persist, export decrypted, delete", async ({ page }) => {
   await onboard(page, uniqueEmail("journal"));
+  await pay(page);
   await page.goto("/support/journal");
   await page.getByRole("button", { name: "Write an entry" }).click();
   await page.getByLabel("Journal entry").fill("Tonight felt a little easier.");

@@ -13,7 +13,7 @@ export default function Refunds() {
       <h2>Refunds</h2>
       <p>If {brand.shortName} isn&apos;t right for you, email <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> within 14 days of your purchase with the email address you used, and we&apos;ll refund the full amount. You don&apos;t need to give a reason.</p>
       <p>Approved refunds go back to the original card or payment method through our payment provider (Razorpay in India, Dodo Payments elsewhere). Most banks show the refund within 5 to 10 business days.</p>
-      <p>When a payment is refunded or reversed, access to paid content ends. Your free days, the safety tools and your own writing stay available, and you can still export or delete your data.</p>
+      <p>When a payment is refunded or reversed, access to the app ends. Your own writing is kept, and you can still export or delete your data.</p>
       <h2>Failed or double payments</h2>
       <p>If you were charged but the app didn&apos;t unlock, or you were charged twice, email us and we&apos;ll fix it or refund the duplicate straight away.</p>
       <h2>Delivery</h2>

@@ -22,7 +22,7 @@ export const brand = {
     /** Price for buyers in India, charged in INR through Razorpay. */
     inr: { amountPaise: 49900, priceLabel: "₹499" },
   },
-  freeDays: 3,
+  freeDays: 0,
   totalDays: 30,
 } as const;
 
