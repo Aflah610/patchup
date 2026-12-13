@@ -8,6 +8,7 @@ export async function noHorizontalOverflow(page: Page) {
 /** Onboard via the UI. With an email, creates an account; otherwise continues anonymously. */
 export async function onboard(page: Page, email?: string) {
   await page.goto("/onboarding");
+  await page.getByLabel(/18 or older/).check();
   await page.getByRole("button", { name: "Let's begin" }).click();
   await page.getByRole("checkbox", { name: "I recently experienced a breakup." }).click();
   await page.getByRole("button", { name: "Continue", exact: true }).click();

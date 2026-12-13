@@ -18,6 +18,8 @@ export type Prefs = {
   sessionLength?: "one_minute" | "short" | "standard";
   reminderTime?: string | null;
   onboarded?: boolean;
+  /** When the user confirmed they are 18 or older (age gate). */
+  ageConfirmedAt?: string;
   theme?: "dark" | "light" | "system";
   reducedMotion?: "system" | "on";
   nightMode?: boolean;

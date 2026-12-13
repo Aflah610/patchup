@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { brand } from "@/config/brand";
 import { StaticPage } from "@/components/layout/StaticPage";
 
@@ -13,7 +14,7 @@ export default function Terms() {
       <h2>Not medical care</h2>
       <p>{brand.name} offers general self-help information and exercises. It is not therapy, medical advice, diagnosis or treatment, and it isn&apos;t an emergency service. If you are in crisis, call or text 988 (US) or call 911.</p>
       <h2>Purchases</h2>
-      <p>{brand.product.name} is a one-time purchase of {brand.product.priceLabel} USD. It isn&apos;t a subscription and doesn&apos;t renew. If a payment is refunded or reversed, access to paid content ends. The refund policy is to be confirmed before launch.</p>
+      <p>{brand.product.name} is a one-time purchase of {brand.product.priceLabel} USD. It isn&apos;t a subscription and doesn&apos;t renew. If a payment is refunded or reversed, access to paid content ends. Refunds are available within 14 days of purchase. See the <Link href="/refunds">refund policy</Link>.</p>
       <h2>Acceptable use</h2>
       <p>Don&apos;t use {brand.shortName} to harass, monitor or contact another person against their wishes.</p>
     </StaticPage>
