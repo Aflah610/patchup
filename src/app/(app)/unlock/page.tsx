@@ -31,6 +31,8 @@ export default function UnlockPage() {
   const [order, setOrder] = useState<Order | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const needsAccount = !me?.user || me.user.isAnonymous;
+  const priceLabel = me?.price?.label ?? brand.product.priceLabel;
+  const priceCurrency = me?.price?.currency ?? brand.product.currency;
   const returned = useRef(false);
 
   // Back from Dodo hosted checkout: confirm on the server (it re-checks with Dodo), then fall back to waiting for the webhook.
@@ -128,7 +130,7 @@ export default function UnlockPage() {
         {included.map((i) => <li key={i} className="flex gap-3 text-[15px]"><span className="text-sage"><IconCheck size={20} /></span>{i}</li>)}
       </ul>
       <div className="card p-5">
-        <p className="font-display text-4xl">{brand.product.priceLabel} <span className="font-sans text-[15px] text-muted">USD, one time</span></p>
+        <p className="font-display text-4xl">{priceLabel} <span className="font-sans text-[15px] text-muted">{priceCurrency}, one time</span></p>
         <p className="mt-1 text-[13px] text-faint">Taxes may apply depending on your location. Payments are processed securely by our payment partners. We never see or store your card number. Full refund within 14 days, see our <Link href="/refunds" className="underline">refund policy</Link>.</p>
         {needsAccount ? (
           <div className="mt-4 space-y-3">
@@ -136,7 +138,7 @@ export default function UnlockPage() {
             <ButtonLink href="/me/account" block>Add my email</ButtonLink>
           </div>
         ) : (
-          <Button size="lg" block className="mt-4" disabled={state === "busy"} onClick={buy}>{state === "busy" ? "Opening checkout…" : `Pay ${brand.product.priceLabel}`}</Button>
+          <Button size="lg" block className="mt-4" disabled={state === "busy"} onClick={buy}>{state === "busy" ? "Opening checkout…" : `Pay ${priceLabel}`}</Button>
         )}
         {err && <p role="alert" className="mt-3 text-[14px] text-danger">{err}</p>}
         {state === "pending" && <p className="mt-2 text-[13px] text-muted">If you were charged, access unlocks automatically once the payment is confirmed. <Link href="/contact" className="underline">Contact support</Link> if it doesn&apos;t within an hour.</p>}

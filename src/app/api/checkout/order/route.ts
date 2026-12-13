@@ -1,5 +1,6 @@
 import { brand } from "@/config/brand";
-import { env, paymentsMode } from "@/lib/env";
+import { env } from "@/lib/env";
+import { buyerCountry, checkoutPlan } from "@/lib/server/payments/routing";
 import { createDodoCheckout, dodoClient } from "@/lib/server/payments/dodo";
 import { HttpError, json, limit, requireUser, route } from "@/lib/server/api";
 import { paymentProvider } from "@/lib/server/payments/provider";
@@ -10,13 +11,14 @@ export const POST = route(async (req: Request) => {
   limit(req, "checkout", 10);
   const user = await requireUser();
   try {
-    if (paymentsMode === "dodo") {
+    const plan = checkoutPlan(buyerCountry(req.headers));
+    if (plan.provider === "dodo") {
       const res = await createDodoCheckout(repo(), dodoClient(), user, env.appUrl);
       if (res.alreadyOwned) return json({ alreadyOwned: true });
       return json({ alreadyOwned: false, provider: "dodo", checkoutUrl: res.checkoutUrl });
     }
     const p = paymentProvider();
-    const res = await createCheckoutOrder(repo(), p, user);
+    const res = await createCheckoutOrder(repo(), p, user, plan.price);
     if (res.alreadyOwned) return json({ alreadyOwned: true });
     return json({
       alreadyOwned: false,
