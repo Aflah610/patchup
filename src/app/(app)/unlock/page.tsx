@@ -153,7 +153,7 @@ export default function UnlockPage() {
           </div>
         </div>
       )}
-      <p className="text-center text-[13px] text-faint">Not sure yet? Emergency Pause, your journal and all safety tools stay free.</p>
+      <p className="text-center text-[13px] text-faint">One payment, no subscription. Ask for a refund within 14 days if it isn&apos;t right for you.</p>
     </div>
   );
 }

@@ -20,7 +20,7 @@ describe("sync + state", () => {
         { op: "prefs", patch: { name: "Sam", onboarded: true } },
       ],
     }).ops;
-    const res = await applyOps(r, uid, ops, false);
+    const res = await applyOps(r, uid, ops, true);
     expect(res.rejected).toEqual([]);
 
     const raw = JSON.stringify(await r.exportAll(uid));

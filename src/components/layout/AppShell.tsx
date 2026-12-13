@@ -10,6 +10,9 @@ import { IconJourney, IconMe, IconPause, IconSupport, IconToday } from "@/compon
 import { Spinner } from "@/components/ui";
 import { useSession } from "./Providers";
 
+/** Pages an unpaid user may open. */
+export const OPEN_UNPAID = ["/unlock", "/me"];
+
 const tabs = [
   { href: "/today", label: "Today", Icon: IconToday },
   { href: "/journey", label: "Journey", Icon: IconJourney },
@@ -24,19 +27,24 @@ export function AppShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const immersive = /^\/journey\/\d+/.test(pathname) || pathname.startsWith("/support/night");
 
+  // Everything needs the one-time payment. Unpaid users can only reach the
+  // checkout and their account page (sign in, export, delete).
+  const paywalled = !!me?.user && onboarded && !me.premium && !OPEN_UNPAID.some((p) => pathname === p || pathname.startsWith(p + "/"));
+
   useEffect(() => {
     if (loading) return;
     if (!me?.user) router.replace("/onboarding");
     else if (!onboarded) router.replace("/onboarding");
-  }, [loading, me, onboarded, router]);
+    else if (paywalled) router.replace("/unlock");
+  }, [loading, me, onboarded, paywalled, router]);
 
-  if (loading || !me?.user || !onboarded) {
+  if (loading || !me?.user || !onboarded || paywalled) {
     return (
       <div className="relative z-10 grid min-h-dvh place-items-center">
         {error ? (
           <div className="px-6 text-center">
             <p className="text-muted">We couldn&apos;t reach {brand.shortName}. Check your connection.</p>
-            <Link href="/pause" className="mt-4 inline-block font-semibold text-accent underline underline-offset-4">Open Emergency Pause (works offline)</Link>
+            {me?.premium && <Link href="/pause" className="mt-4 inline-block font-semibold text-accent underline underline-offset-4">Open Emergency Pause (works offline)</Link>}
           </div>
         ) : (
           <Spinner label="Opening your space" />

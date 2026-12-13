@@ -66,7 +66,7 @@ export default function SupportPage() {
         </section>
       )}
       <section>
-        <h2 className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.2em] text-sage">Always free</h2>
+        <h2 className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.2em] text-sage">For hard moments</h2>
         <ul className="border-t border-line-strong">{free.map((t) => <Row key={t.id} t={t} />)}</ul>
       </section>
       <section>

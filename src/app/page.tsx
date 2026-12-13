@@ -15,7 +15,7 @@ const games = [
 
 const faqs = [
   { q: "Is this therapy?", a: "No. Patchup is a self-help tool that draws on established approaches like CBT, ACT and behavioural activation. Our interactive versions haven't been clinically tested. If you're struggling a lot, a licensed professional can help in ways an app can't." },
-  { q: "What do I get for free?", a: "The first three days of the journey, Emergency Pause, a basic boundary tracker, a private journal and setback support. The tools for hard moments are never behind the paywall." },
+  { q: "Is anything free?", a: "No. One payment opens everything: all 30 days, Emergency Pause, every game and tool, and your private journal. If it isn't right for you, ask for a refund within 14 days." },
   { q: "Is it a subscription?", a: `No. ${brand.product.name} is a one-time ${brand.product.priceLabel} purchase with no recurring charges and no auto-renewal.` },
   { q: "Who can see my journal?", a: "Only you. Journal entries, letters and reflections are encrypted before they're stored, and our team has no routine access to them. We don't put analytics or trackers on the journal. You can export or permanently delete everything." },
   { q: "Do I have to go no contact?", a: "No. You choose your own boundary, including limited contact for children, housing or work. Patchup never resets your progress if you reach out." },
@@ -32,7 +32,7 @@ export default function Landing() {
         </Link>
         <nav className="flex items-center gap-5 text-[14px] font-semibold">
           <Link href="/signin" className="text-muted underline-offset-4 hover:text-text hover:underline">Sign in</Link>
-          <Link href="/onboarding" className="rounded-[8px] border border-forest bg-accent px-4 py-2.5 text-accent-ink shadow-[0_3px_0_0_var(--marigold)]">Start free</Link>
+          <Link href="/onboarding" className="rounded-[8px] border border-forest bg-accent px-4 py-2.5 text-accent-ink shadow-[0_3px_0_0_var(--marigold)]">Get started</Link>
         </nav>
       </header>
 
@@ -48,13 +48,13 @@ export default function Landing() {
           </p>
           <div className="rise-3 mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link href="/onboarding" className="inline-flex min-h-14 items-center rounded-[8px] border border-forest bg-marigold px-7 text-[16px] font-bold text-marigold-ink shadow-[0_3px_0_0_var(--forest)] transition-transform active:translate-y-[2px] active:shadow-none">
-              Begin Day 1, free
+              Begin Day 1
             </Link>
             <Link href="/pause" className="text-[15px] font-semibold text-rose underline decoration-1 underline-offset-[6px]">
               I need a moment right now
             </Link>
           </div>
-          <p className="mt-6 text-[13px] text-faint">First 3 days free. {brand.product.priceLabel} once for all 30. No subscription.</p>
+          <p className="mt-6 text-[13px] text-faint">{brand.product.priceLabel} once for all 30 days. No subscription. 14-day refund.</p>
         </div>
         <div className="relative -mr-5 md:-mr-[max(2rem,calc((100vw-72rem)/2+2rem))]">
           <div className="bg-forest px-6 pb-4 pt-8 md:pl-10">
@@ -112,7 +112,7 @@ export default function Landing() {
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1fr_1fr] md:px-8 md:py-24">
           <div>
             <h2 id="price-h" className="font-display text-[2.5rem] leading-[1.02] md:text-[3.2rem]">Pay once.<br /><em className="text-marigold">Keep it.</em></h2>
-            <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-[#cbc8b6]">Try three days and every tool for hard moments for free. If it helps, unlock the rest with one payment. Nothing renews.</p>
+            <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-[#cbc8b6]">One payment opens all 30 days and every tool. Nothing renews, and you have 14 days to ask for a refund.</p>
           </div>
           <div className="md:border-l md:border-[#f3eee2]/20 md:pl-10">
             <p className="font-display text-[4.5rem] leading-none">{brand.product.priceLabel}</p>
@@ -122,7 +122,7 @@ export default function Landing() {
                 <li key={f} className="py-3">{f}</li>
               ))}
             </ul>
-            <Link href="/onboarding" className="mt-8 inline-flex min-h-14 items-center rounded-[8px] border border-[#0b0f07] bg-marigold px-7 font-bold text-marigold-ink shadow-[0_3px_0_0_#0b0f07]">Start with 3 free days</Link>
+            <Link href="/onboarding" className="mt-8 inline-flex min-h-14 items-center rounded-[8px] border border-[#0b0f07] bg-marigold px-7 font-bold text-marigold-ink shadow-[0_3px_0_0_#0b0f07]">Start your 30 days</Link>
           </div>
         </div>
       </section>

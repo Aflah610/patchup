@@ -270,7 +270,7 @@ export default function Onboarding() {
               {info && <div className="mt-4"><Notice tone="safe">{info}</Notice></div>}
               <ul className="mt-6 space-y-3 text-[15px]">
                 <li className="flex gap-3"><span className="text-sage">●</span> Skip anything that doesn&apos;t feel right.</li>
-                <li className="flex gap-3"><span className="text-lavender">●</span> Emergency Pause is always one tap away, and always free.</li>
+                <li className="flex gap-3"><span className="text-lavender">●</span> Emergency Pause is always one tap away.</li>
                 <li className="flex gap-3"><span className="text-rose">●</span> Missing a day never resets anything.</li>
               </ul>
               <div className="mt-auto pt-8">

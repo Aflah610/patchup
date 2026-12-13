@@ -49,7 +49,7 @@ export default function SignIn() {
       <button onClick={() => { setMode(mode === "signin" ? "reset" : "signin"); setErr(null); setMsg(null); }} className="mt-4 text-[14px] font-semibold text-accent">
         {mode === "signin" ? "Forgot your password?" : "Back to sign in"}
       </button>
-      <p className="mt-8 text-[14px] text-muted">New here? <Link href="/onboarding" className="font-semibold text-accent">Start free</Link></p>
+      <p className="mt-8 text-[14px] text-muted">New here? <Link href="/onboarding" className="font-semibold text-accent">Get started</Link></p>
     </div>
   );
 }

@@ -86,7 +86,7 @@ export default function MePage() {
           <Notice tone="safe">Unlocked. Thank you for supporting {brand.shortName}. It&apos;s a one-time purchase, so you&apos;ll never be charged again.</Notice>
         ) : (
           <>
-            <p className="text-[14.5px] text-muted">Free plan: Days 1–3 and all safety tools.</p>
+            <p className="text-[14.5px] text-muted">Not unlocked yet. One payment opens all 30 days and every tool.</p>
             <ButtonLink href="/unlock" block>Unlock all 30 days · {me?.price?.label ?? brand.product.priceLabel}</ButtonLink>
           </>
         )}
