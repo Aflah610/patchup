@@ -12,7 +12,7 @@ Results below were actually executed on 2026-12-12 in a Linux container (after t
 | Dependency audit | `npm audit` | 0 vulnerabilities |
 
 ## What the E2E suite covers
-Onboarding, free days 1 to 3, server-side gate on day 4 (HTTP 402), progress sync across sign-out/sign-in,
+Onboarding, paywall from Day 1 (HTTP 402 and redirect to checkout), progress sync across sign-out/sign-in,
 sandbox purchase unlocking premium days and games, journal write/persist/export/delete,
 cross-user and admin API isolation, admin dashboard showing no journal text, account deletion,
 and no horizontal overflow on mobile widths.
