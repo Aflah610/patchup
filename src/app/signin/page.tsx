@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Logo } from "@/components/layout/Art";
 import { useSession } from "@/components/layout/Providers";
 import { Button, Field, Notice, inputCls } from "@/components/ui";
+import { GoogleButton, OrDivider } from "@/components/ui/GoogleButton";
 import { api, setPrefs } from "@/lib/client/actions";
+import { flush } from "@/lib/client/store";
 
 export default function SignIn() {
   const router = useRouter();
@@ -17,6 +19,10 @@ export default function SignIn() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("error") === "google") setErr("Google sign-in didn't work. Please try again, or use your email.");
+  }, []);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -38,6 +44,12 @@ export default function SignIn() {
     <div className="relative z-10 mx-auto flex min-h-dvh max-w-[420px] flex-col justify-center px-5 py-10">
       <Link href="/" className="mb-8 flex items-center gap-2"><Logo className="size-9" /></Link>
       <h1 className="font-display text-[2.3rem] leading-tight">{mode === "signin" ? "Welcome back" : "Reset your password"}</h1>
+      {mode === "signin" && me?.modes.auth === "supabase" && (
+        <div className="mt-6 space-y-4">
+          <GoogleButton next="/today" before={async () => { setPrefs({ onboarded: true }); await flush(); }} />
+          <OrDivider />
+        </div>
+      )}
       <form onSubmit={submit} className="mt-6 space-y-4">
         <Field id="email" label="Email"><input id="email" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} /></Field>
         {mode === "signin" && <Field id="pw" label="Password"><input id="pw" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} /></Field>}

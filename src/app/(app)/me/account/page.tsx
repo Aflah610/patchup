@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSession } from "@/components/layout/Providers";
 import { Button, Field, Notice, Title, TopBar, inputCls } from "@/components/ui";
+import { GoogleButton, OrDivider } from "@/components/ui/GoogleButton";
 import { api } from "@/lib/client/actions";
 import { flush, resetLocal } from "@/lib/client/store";
 
@@ -58,6 +59,12 @@ export default function AccountPage() {
         <form onSubmit={upgrade} className="card space-y-4 p-5">
           <h2 className="font-display text-xl">Save your progress with an email</h2>
           <p className="text-[14px] text-muted">Right now, your journey is tied to this device. Adding an email lets you recover it and sign in elsewhere. Your progress is kept.</p>
+          {me?.modes.auth === "supabase" && (
+            <>
+              <GoogleButton label="Save with Google" next="/me/account" before={() => flush()} disabled={busy} />
+              <OrDivider />
+            </>
+          )}
           <Field id="em" label="Email"><input id="em" type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} /></Field>
           <Field id="pw" label="Password" hint="At least 8 characters."><input id="pw" type="password" required minLength={8} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} /></Field>
           <Button type="submit" block disabled={busy}>Save my account</Button>
