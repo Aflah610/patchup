@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { brand } from "@/config/brand";
 import type { Repo } from "../repo/types";
 import type { PaymentProvider } from "./provider";
+import { USD_PRICE, type CheckoutPrice } from "./routing";
 
 const PRODUCT = brand.product.id;
 const now = () => new Date().toISOString();
@@ -18,14 +19,19 @@ export async function hasPremium(r: Repo, userId: string) {
 }
 
 /** Step 2: backend creates (or reuses) a payment order. */
-export async function createCheckoutOrder(r: Repo, p: PaymentProvider, user: { id: string; email: string | null; isAnonymous: boolean }) {
+export async function createCheckoutOrder(
+  r: Repo,
+  p: PaymentProvider,
+  user: { id: string; email: string | null; isAnonymous: boolean },
+  price: CheckoutPrice = USD_PRICE,
+) {
   if (user.isAnonymous || !user.email) {
     throw new PaymentError("auth", "Please create an account before purchasing, so your purchase is safely linked to you.");
   }
   if (await hasPremium(r, user.id)) return { alreadyOwned: true as const };
 
   const open = await r.findOpenOrder(user.id);
-  if (open && open.provider === p.name) {
+  if (open && open.provider === p.name && open.amountCents === price.amountCents && open.currency === price.currency) {
     return { alreadyOwned: false as const, order: open, keyId: p.publicKeyId };
   }
 
@@ -33,8 +39,8 @@ export async function createCheckoutOrder(r: Repo, p: PaymentProvider, user: { i
   let providerOrder: { id: string };
   try {
     providerOrder = await p.createOrder({
-      amountCents: brand.product.priceCents,
-      currency: brand.product.currency,
+      amountCents: price.amountCents,
+      currency: price.currency,
       receipt: id.slice(0, 32),
       notes: { product: PRODUCT, internal_order_id: id },
     });
@@ -42,8 +48,8 @@ export async function createCheckoutOrder(r: Repo, p: PaymentProvider, user: { i
     throw new PaymentError("provider", "We couldn't start checkout right now. You haven't been charged. Please try again shortly.");
   }
   const order = {
-    id, userId: user.id, provider: p.name, providerOrderId: providerOrder.id, amountCents: brand.product.priceCents,
-    currency: brand.product.currency, status: "created" as const, createdAt: now(), updatedAt: now(),
+    id, userId: user.id, provider: p.name, providerOrderId: providerOrder.id, amountCents: price.amountCents,
+    currency: price.currency, status: "created" as const, createdAt: now(), updatedAt: now(),
   };
   await r.createOrder(order);
   await r.audit({ actorId: user.id, action: "payment.order_created", targetUserId: user.id, meta: { orderId: id } });

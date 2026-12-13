@@ -16,7 +16,7 @@ export const env = {
   dodoProductId: process.env.DODO_PRODUCT_ID ?? "",
   /** "test_mode" or "live_mode" (default). */
   dodoEnvironment: process.env.DODO_ENVIRONMENT === "test_mode" ? ("test_mode" as const) : ("live_mode" as const),
-  /** Which provider takes new checkouts when both are configured: "dodo" or "razorpay". */
+  /** Optional override: "razorpay" or "dodo" forces that provider for every country. */
   preferredPaymentProvider: process.env.PAYMENTS_PROVIDER ?? "",
   journalMasterKey: process.env.JOURNAL_MASTER_KEY ?? "",
   sessionSecret: process.env.SESSION_SECRET ?? "",
@@ -31,12 +31,11 @@ export const dbMode: "postgres" | "memory" = env.databaseUrl ? "postgres" : "mem
 export const razorpayConfigured = !!(env.razorpayKeyId && env.razorpayKeySecret);
 export const dodoConfigured = !!(env.dodoApiKey && env.dodoProductId);
 /**
- * Provider used for NEW checkouts. Webhooks for every configured provider stay
- * active, so orders started on one provider still settle after switching.
- * Default: Dodo when configured (it accepts international cards), else Razorpay.
+ * "sandbox" when no real provider is configured. Otherwise checkout picks a
+ * provider per buyer country (see lib/server/payments/routing.ts).
  */
 export const paymentsMode: "razorpay" | "dodo" | "sandbox" =
-  env.preferredPaymentProvider === "razorpay" && razorpayConfigured ? "razorpay"
+  dodoConfigured && razorpayConfigured ? (env.preferredPaymentProvider === "razorpay" ? "razorpay" : "dodo")
   : dodoConfigured ? "dodo"
   : razorpayConfigured ? "razorpay"
   : "sandbox";

@@ -7,7 +7,7 @@ import { brand } from "@/config/brand";
 import { outline, stages } from "@/content/outline";
 import type { JourneyDay } from "@/content/types";
 import { ActivityRenderer } from "@/components/games";
-import { useSession } from "@/components/layout/Providers";
+import { usePriceLabel, useSession } from "@/components/layout/Providers";
 import { CheckIn } from "@/components/session/CheckIn";
 import { Button, ButtonLink, ErrorState, Eyebrow, Notice, ProgressDots, Spinner, TopBar, inputCls } from "@/components/ui";
 import { IconCheck, IconLock } from "@/components/ui/icons";
@@ -295,6 +295,7 @@ function OneMinute({ day, onDone, onFull }: { day: JourneyDay; onDone: () => voi
 }
 
 function Paywall({ day, title }: { day: number; title: string }) {
+  const price = usePriceLabel(brand.product.priceLabel);
   return (
     <div className="pt-2">
       <TopBar back="/journey" />
@@ -303,7 +304,7 @@ function Paywall({ day, title }: { day: number; title: string }) {
         <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">Day {day}</p>
         <h1 className="mt-1 font-display text-[2rem] leading-[1.1]">{title}</h1>
         <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
-          You&apos;ve finished the free days. {brand.product.name} unlocks the remaining {brand.totalDays - brand.freeDays} days, all eight mini-games, Night Comfort and unsent letters, for a single {brand.product.priceLabel} payment. There&apos;s no subscription.
+          You&apos;ve finished the free days. {brand.product.name} unlocks the remaining {brand.totalDays - brand.freeDays} days, all eight mini-games, Night Comfort and unsent letters, for a single {price} payment. There&apos;s no subscription.
         </p>
         <ButtonLink href="/unlock" size="lg" block className="mt-6">See what&apos;s included</ButtonLink>
         <div className="mt-4">

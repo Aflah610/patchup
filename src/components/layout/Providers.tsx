@@ -6,6 +6,8 @@ import { hydrateForUser, useAppState } from "@/lib/client/store";
 export type Me = {
   user: { id: string; email: string | null; isAnonymous: boolean; isAdmin: boolean } | null;
   premium: boolean;
+  /** Price for this buyer's region (INR in India, USD elsewhere). */
+  price?: { label: string; currency: "USD" | "INR" };
   modes: { auth: "supabase" | "dev"; db: "postgres" | "memory"; payments: "razorpay" | "sandbox" };
 };
 
@@ -65,4 +67,9 @@ export function Providers({ children }: { children: ReactNode }) {
       {children}
     </SessionCtx.Provider>
   );
+}
+
+/** The price label to show this buyer, e.g. "$19.99" or "₹499". */
+export function usePriceLabel(fallback: string) {
+  return useSession().me?.price?.label ?? fallback;
 }

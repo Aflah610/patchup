@@ -87,7 +87,7 @@ export default function MePage() {
         ) : (
           <>
             <p className="text-[14.5px] text-muted">Free plan: Days 1–3 and all safety tools.</p>
-            <ButtonLink href="/unlock" block>Unlock all 30 days · {brand.product.priceLabel}</ButtonLink>
+            <ButtonLink href="/unlock" block>Unlock all 30 days · {me?.price?.label ?? brand.product.priceLabel}</ButtonLink>
           </>
         )}
       </section>
