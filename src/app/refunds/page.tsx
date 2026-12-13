@@ -9,7 +9,7 @@ export default function Refunds() {
   return (
     <StaticPage title="Refunds and cancellation" updated="December 2026 (draft, pending legal review)">
       <h2>What you&apos;re buying</h2>
-      <p>{brand.product.name} is a one-time digital purchase ({brand.product.priceLabel} USD, or {brand.product.inr.priceLabel} in India) that unlocks days 4 to 30 and the premium tools in {brand.name}. It is not a subscription, so there is nothing to cancel and you will never be charged again.</p>
+      <p>{brand.product.name} is a one-time digital purchase ({brand.product.priceLabel} USD, or the local price shown for your country) that unlocks days 4 to 30 and the premium tools in {brand.name}. It is not a subscription, so there is nothing to cancel and you will never be charged again.</p>
       <h2>Refunds</h2>
       <p>If {brand.shortName} isn&apos;t right for you, email <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a> within 14 days of your purchase with the email address you used, and we&apos;ll refund the full amount. You don&apos;t need to give a reason.</p>
       <p>Approved refunds go back to the original card or payment method through our payment provider, Dodo Payments. Most banks show the refund within 5 to 10 business days.</p>

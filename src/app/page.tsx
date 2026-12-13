@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { headers } from "next/headers";
+import { buyerCountry, checkoutPlan } from "@/lib/server/payments/routing";
 import { brand } from "@/config/brand";
 import { HeroArt, Logo } from "@/components/layout/Art";
 
@@ -13,15 +15,16 @@ const games = [
   { name: "Choose Your Next Step", body: "Explore realistic moments, like a late-night text, and the paths you could take." },
 ];
 
-const faqs = [
+const faqs = (price: string) => [
   { q: "Is this therapy?", a: "No. Patchup is a self-help tool that draws on established approaches like CBT, ACT and behavioural activation. Our interactive versions haven't been clinically tested. If you're struggling a lot, a licensed professional can help in ways an app can't." },
   { q: "Is anything free?", a: "No. One payment opens everything: all 30 days, Emergency Pause, every game and tool, and your private journal. If it isn't right for you, ask for a refund within 14 days." },
-  { q: "Is it a subscription?", a: `No. ${brand.product.name} is a one-time ${brand.product.priceLabel} purchase with no recurring charges and no auto-renewal.` },
+  { q: "Is it a subscription?", a: `No. ${brand.product.name} is a one-time ${price} purchase with no recurring charges and no auto-renewal.` },
   { q: "Who can see my journal?", a: "Only you. Journal entries, letters and reflections are encrypted before they're stored, and our team has no routine access to them. We don't put analytics or trackers on the journal. You can export or permanently delete everything." },
   { q: "Do I have to go no contact?", a: "No. You choose your own boundary, including limited contact for children, housing or work. Patchup never resets your progress if you reach out." },
 ];
 
-export default function Landing() {
+export default async function Landing() {
+  const price = checkoutPlan(buyerCountry(await headers())).price.label;
   const tilt = ["tilt-l", "tilt-r", "", "tilt-r", "tilt-l", "", "tilt-r", "tilt-l"];
   return (
     <div className="relative z-10">
@@ -51,7 +54,7 @@ export default function Landing() {
               Begin Day 1
             </Link>
           </div>
-          <p className="mt-6 text-[13px] text-faint">{brand.product.priceLabel} once for all 30 days. No subscription. 14-day refund.</p>
+          <p className="mt-6 text-[13px] text-faint">{price} once for all 30 days. No subscription. 14-day refund.</p>
         </div>
         <div className="relative -mr-5 md:-mr-[max(2rem,calc((100vw-72rem)/2+2rem))]">
           <div className="bg-forest px-6 pb-4 pt-8 md:pl-10">
@@ -112,7 +115,7 @@ export default function Landing() {
             <p className="mt-5 max-w-md text-[15.5px] leading-relaxed text-[#cbc8b6]">One payment opens all 30 days and every tool. Nothing renews, and you have 14 days to ask for a refund.</p>
           </div>
           <div className="md:border-l md:border-[#f3eee2]/20 md:pl-10">
-            <p className="font-display text-[4.5rem] leading-none">{brand.product.priceLabel}</p>
+            <p className="font-display text-[4.5rem] leading-none">{price}</p>
             <p className="mt-2 text-[13px] uppercase tracking-[0.2em] text-[#cbc8b6]">One time</p>
             <ul className="mt-7 divide-y divide-[#f3eee2]/15 border-y border-[#f3eee2]/15 text-[15px]">
               {["All 30 days and every game", "Night Comfort and unsent letters", "Deeper journaling tools", "Export or delete your data any time"].map((f) => (
@@ -128,7 +131,7 @@ export default function Landing() {
       <section className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-[0.7fr_1.3fr] md:px-8 md:py-24" aria-labelledby="faq-h">
         <h2 id="faq-h" className="font-display text-[2.5rem] leading-[1.02] md:sticky md:top-8 md:self-start md:text-[3.2rem]">Fair questions</h2>
         <div className="border-t border-line-strong">
-          {faqs.map((f) => (
+          {faqs(price).map((f) => (
             <details key={f.q} className="group border-b border-line-strong py-5">
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold">
                 {f.q}

@@ -110,6 +110,17 @@ describe("dodo payments", () => {
     expect(await hasPremium(repo, user.id)).toBe(true);
   });
 
+  it("accepts a lower USD country price (e.g. $5.99 in Pakistan) only when it carries this order's id", async () => {
+    const a = await checkout();
+    const stranger = signed("payment.succeeded", pay(a.sessionId, { total_amount: 599 }));
+    await handleDodoWebhook(repo, dodo, KEY, stranger.body, stranger.headers);
+    expect(await hasPremium(repo, user.id)).toBe(false);
+    const order = await repo.getOrderByProviderId(a.sessionId);
+    const ok = signed("payment.succeeded", pay(a.sessionId, { total_amount: 599, metadata: { internal_order_id: order!.id } }));
+    await handleDodoWebhook(repo, dodo, KEY, ok.body, ok.headers);
+    expect(await hasPremium(repo, user.id)).toBe(true);
+  });
+
   it("return confirmation re-checks with Dodo and only for the buyer's own order", async () => {
     const { sessionId } = await checkout();
     const pending = pay(sessionId, { status: "processing" });
