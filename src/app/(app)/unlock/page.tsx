@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { brand } from "@/config/brand";
 import { useSession } from "@/components/layout/Providers";
 import { Button, ButtonLink, Notice, Title, TopBar } from "@/components/ui";
 import { IconCheck } from "@/components/ui/icons";
 import { api } from "@/lib/client/actions";
 
-type Order = { alreadyOwned: boolean; provider?: "razorpay" | "sandbox"; keyId?: string; orderId?: string; amount?: number; currency?: string; name?: string; description?: string; email?: string };
+type Order = { alreadyOwned: boolean; checkoutUrl?: string; provider?: "razorpay" | "sandbox" | "dodo"; keyId?: string; orderId?: string; amount?: number; currency?: string; name?: string; description?: string; email?: string };
 type RzpResponse = { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string };
 declare global { interface Window { Razorpay?: new (o: Record<string, unknown>) => { open: () => void; on: (e: string, cb: () => void) => void } } }
 
@@ -31,6 +31,38 @@ export default function UnlockPage() {
   const [order, setOrder] = useState<Order | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const needsAccount = !me?.user || me.user.isAnonymous;
+  const returned = useRef(false);
+
+  // Back from Dodo hosted checkout: confirm on the server (it re-checks with Dodo), then fall back to waiting for the webhook.
+  useEffect(() => {
+    if (returned.current) return;
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("checkout") !== "dodo") return;
+    returned.current = true;
+    window.history.replaceState(null, "", "/unlock");
+    const paymentId = q.get("payment_id");
+    const status = q.get("status");
+    if (!paymentId || (status && status !== "succeeded")) {
+      if (status && status !== "succeeded") setErr("The payment didn't go through. You haven't been charged. Please try again or use another card.");
+      return;
+    }
+    setState("busy");
+    void (async () => {
+      for (let i = 0; i < 5; i++) {
+        try {
+          await api("/api/checkout/dodo/confirm", { body: { paymentId } });
+          await refresh();
+          setState("done");
+          return;
+        } catch {
+          await new Promise((r) => setTimeout(r, 2000));
+        }
+      }
+      const fresh = await refresh();
+      if (fresh?.premium) { setState("done"); return; }
+      setState("pending");
+    })();
+  }, [refresh]);
 
   async function verify(r: RzpResponse) {
     try {
@@ -49,6 +81,7 @@ export default function UnlockPage() {
     try {
       const o = await api<Order>("/api/checkout/order", { body: {} });
       if (o.alreadyOwned) { await refresh(); setState("done"); return; }
+      if (o.provider === "dodo" && o.checkoutUrl) { window.location.assign(o.checkoutUrl); return; }
       setOrder(o);
       if (o.provider === "sandbox") { setState("sandbox"); return; }
       await loadCheckout();
@@ -96,7 +129,7 @@ export default function UnlockPage() {
       </ul>
       <div className="card p-5">
         <p className="font-display text-4xl">{brand.product.priceLabel} <span className="font-sans text-[15px] text-muted">USD, one time</span></p>
-        <p className="mt-1 text-[13px] text-faint">Taxes may apply depending on your location. Payments are processed securely by Razorpay. We never see or store your card number. Full refund within 14 days, see our <Link href="/refunds" className="underline">refund policy</Link>.</p>
+        <p className="mt-1 text-[13px] text-faint">Taxes may apply depending on your location. Payments are processed securely by our payment partners. We never see or store your card number. Full refund within 14 days, see our <Link href="/refunds" className="underline">refund policy</Link>.</p>
         {needsAccount ? (
           <div className="mt-4 space-y-3">
             <Notice tone="warn">Please add an email to your account first, so your purchase is safely linked to you and can be restored.</Notice>

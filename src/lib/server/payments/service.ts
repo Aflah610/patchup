@@ -50,7 +50,7 @@ export async function createCheckoutOrder(r: Repo, p: PaymentProvider, user: { i
   return { alreadyOwned: false as const, order, keyId: p.publicKeyId };
 }
 
-async function settleCapturedPayment(r: Repo, orderId: string, userId: string, paymentId: string, amountCents: number, source: string) {
+export async function settleCapturedPayment(r: Repo, orderId: string, userId: string, paymentId: string, amountCents: number, source: string) {
   await r.recordTransaction({
     id: randomUUID(), orderId, providerPaymentId: paymentId, kind: "payment", status: "captured", amountCents, createdAt: now(),
   });

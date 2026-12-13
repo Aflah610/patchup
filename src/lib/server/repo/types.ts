@@ -102,7 +102,7 @@ export type OrderStatus = "created" | "attempted" | "paid" | "failed";
 export interface PaymentOrderRow {
   id: string;
   userId: string;
-  provider: "razorpay" | "sandbox";
+  provider: "razorpay" | "sandbox" | "dodo";
   providerOrderId: string;
   amountCents: number;
   currency: string;

@@ -29,8 +29,12 @@ A production build refuses to start in this mode (see `src/lib/env.ts`).
 2. **Razorpay** (requires an approved account):
    - Activate International Payments (cards), and request Apple Pay and Google Pay if eligible. *None of these are verified for this account yet.*
    - Create a webhook to `https://YOUR_DOMAIN/api/webhooks/razorpay` with these events: `payment.captured`, `order.paid`, `payment.failed`, `refund.processed`, `payment.dispute.created`, `payment.dispute.won`.
-3. Copy `.env.example`, fill in every value, and store them in your host's secret manager.
-4. Deploy. Step-by-step Vercel guide: [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md). Any Node 22 host also works: `npm run build && npm start`.
+3. **Dodo Payments** (merchant of record for international cards; takes checkouts when configured):
+   - Create a one-time product "Patchup Complete" at $19.99 USD and copy its `pdt_...` id to `DODO_PRODUCT_ID`.
+   - Create an API key (`DODO_PAYMENTS_API_KEY`) and a webhook to `https://YOUR_DOMAIN/api/webhooks/dodo` with events `payment.succeeded`, `payment.failed`, `payment.cancelled`, `refund.succeeded`, `dispute.opened`, `dispute.won`, `dispute.cancelled`; copy its signing secret to `DODO_PAYMENTS_WEBHOOK_KEY`.
+   - Set `DODO_ENVIRONMENT=test_mode` with test keys first, then `live_mode`. `PAYMENTS_PROVIDER=razorpay` switches new checkouts back to Razorpay; both webhooks stay active.
+4. Copy `.env.example`, fill in every value, and store them in your host's secret manager.
+5. Deploy. Step-by-step Vercel guide: [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md). Any Node 22 host also works: `npm run build && npm start`.
 
 ## Scripts
 
