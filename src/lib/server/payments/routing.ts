@@ -15,7 +15,8 @@ export function buyerCountry(h: Headers): string | null {
 
 /**
  * Who takes the payment:
- *  - India: Razorpay in INR (domestic cards, UPI, netbanking). Falls back to Dodo in USD.
+ *  - India: Razorpay in INR (domestic cards, UPI, netbanking). Falls back to Dodo,
+ *    whose product has an India price override of the same INR amount, so the label is INR too.
  *  - Everyone else: Dodo Payments in USD (merchant of record, international cards).
  *    Falls back to Razorpay in USD, which only works once Razorpay enables international cards.
  *  - PAYMENTS_PROVIDER=razorpay|dodo forces one provider for every country.
@@ -24,7 +25,7 @@ export function checkoutPlan(country: string | null, cfg = { razorpay: razorpayC
   const india = country === "IN";
   const pick = (provider: "razorpay" | "dodo"): CheckoutPlan => ({
     provider,
-    price: provider === "razorpay" && india ? INR_PRICE : USD_PRICE,
+    price: india ? INR_PRICE : USD_PRICE,
     country,
   });
   if (cfg.force === "razorpay" && cfg.razorpay) return pick("razorpay");

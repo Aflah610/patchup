@@ -9,7 +9,7 @@ describe("checkout routing", () => {
     for (const c of ["US", "GB", "AE", null]) expect(checkoutPlan(c, both)).toMatchObject({ provider: "dodo", price: USD_PRICE });
   });
   it("falls back when only one provider is configured", () => {
-    expect(checkoutPlan("IN", { razorpay: false, dodo: true, force: "" })).toMatchObject({ provider: "dodo", price: USD_PRICE });
+    expect(checkoutPlan("IN", { razorpay: false, dodo: true, force: "" })).toMatchObject({ provider: "dodo", price: INR_PRICE });
     expect(checkoutPlan("US", { razorpay: true, dodo: false, force: "" })).toMatchObject({ provider: "razorpay", price: USD_PRICE });
     expect(checkoutPlan("US", { razorpay: false, dodo: false, force: "" }).provider).toBe("sandbox");
   });
