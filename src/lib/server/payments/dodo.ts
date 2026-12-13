@@ -107,8 +107,13 @@ async function orderForPayment(r: Repo, dodo: DodoClient, p: DodoPayment) {
 /** Grants access for a succeeded payment after checking it matches our order. Idempotent. */
 async function settle(r: Repo, order: { id: string; userId: string; amountCents: number; currency: string }, p: DodoPayment, source: string) {
   if (p.status !== "succeeded") return false;
-  // Dodo is the merchant of record and may add sales tax on top, so the total can exceed the list price but never be below it.
-  if (p.currency.toUpperCase() !== order.currency.toUpperCase() || p.total_amount < order.amountCents) {
+  // Same currency: the total (tax may be on top) must be at least the list price.
+  // Other currency: Dodo's adaptive pricing charged the buyer in their local
+  // currency for the product in our server-created session, so the amounts
+  // can't be compared; the payment must carry this order's id instead.
+  const sameCurrency = p.currency.toUpperCase() === order.currency.toUpperCase();
+  const ok = sameCurrency ? p.total_amount >= order.amountCents : p.metadata?.internal_order_id === order.id;
+  if (!ok) {
     await r.audit({ actorId: null, action: "payment.webhook_mismatch", targetUserId: order.userId, meta: { orderId: order.id, provider: "dodo" } });
     return false;
   }
