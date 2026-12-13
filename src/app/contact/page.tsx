@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Contact" };
 export default function Contact() {
   return (
     <StaticPage title="Contact us">
-      <p>{brand.name} is made by {brand.company}.</p>
+      <p>{brand.name} is made by {brand.company}, based in India.</p>
       <h2>Support, billing and refunds</h2>
       <p>Email <a href={`mailto:${brand.supportEmail}`}>{brand.supportEmail}</a>. We reply within two business days. For refunds, see our <Link href="/refunds">refund policy</Link>.</p>
       <h2>Privacy requests</h2>

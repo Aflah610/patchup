@@ -5,7 +5,7 @@
  * touching the rest of the codebase.
  */
 export const brand = {
-  company: "Stretford Labs",
+  company: "Patchup",
   name: "Patch Up Yourself",
   shortName: "Patchup",
   tagline: "Not every patch-up needs two people.",

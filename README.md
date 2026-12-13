@@ -2,7 +2,7 @@
 
 *Not every patch-up needs two people.*
 
-A mobile-first PWA from Stretford Labs: an interactive, psychology-informed 30-day self-help journey for adults (18+) after a breakup. Pricing is $19.99 one-time. The first 3 days and all safety tools are free.
+A mobile-first PWA from Patchup: an interactive, psychology-informed 30-day self-help journey for adults (18+) after a breakup. Pricing is $19.99 one-time. The first 3 days and all safety tools are free.
 
 > **Status: working beta, not launch-ready.** Read [`docs/LAUNCH_BLOCKERS.md`](docs/LAUNCH_BLOCKERS.md) before putting this in front of real users.
 

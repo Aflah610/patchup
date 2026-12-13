@@ -257,7 +257,7 @@ export default function AdminPage() {
   }
   return (
     <div className="relative z-10 mx-auto max-w-6xl px-5 pb-16">
-      <header className="flex min-h-16 items-center gap-3"><Logo className="size-8" /><p className="font-display text-xl">Stretford Labs · Admin</p></header>
+      <header className="flex min-h-16 items-center gap-3"><Logo className="size-8" /><p className="font-display text-xl">Patchup · Admin</p></header>
       <nav className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 py-3">{TABS.map((t) => <Chip key={t} selected={tab === t} onClick={() => setTab(t)}>{t}</Chip>)}</nav>
       <div className="mt-4">
         {tab === "Overview" && <Overview />}
