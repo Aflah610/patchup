@@ -92,14 +92,19 @@ export default function Onboarding() {
     setError(null);
     try {
       saveAnswers();
+      let res: { ok: boolean; message?: string } | undefined;
       if (!me?.user || (kind === "signup" && me.user.isAnonymous)) {
-        const res = await api<{ ok: boolean; message?: string }>("/api/auth", {
+        res = await api<{ ok: boolean; message?: string }>("/api/auth", {
           body: kind === "signup" ? { action: "signup", email, password } : { action: "anonymous" },
         });
         if (res.message) setInfo(res.message);
       }
       const fresh = await refresh();
-      if (!fresh?.user) throw new Error("We couldn't start your session. Please try again.");
+      if (!fresh?.user) {
+        // Account created but no session yet (email confirmation pending): say so instead of failing.
+        if (kind === "signup" && res?.message) return;
+        throw new Error("We couldn't start your session. Please try again.");
+      }
       go(6);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong.");
@@ -249,6 +254,7 @@ export default function Onboarding() {
                   </Field>
                   {me?.modes.auth === "dev" && <Notice tone="warn">Development mode: accounts are stored locally and passwords aren&apos;t checked. Connect Supabase for real authentication.</Notice>}
                   {error && <p role="alert" className="text-[14px] text-danger">{error}</p>}
+                  {info && <Notice tone="safe">{info} <Link href="/signin" className="underline">Sign in</Link></Notice>}
                   <Button type="submit" size="lg" block disabled={busy}>{busy ? "Creating…" : "Create account"}</Button>
                 </form>
               )}
