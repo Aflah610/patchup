@@ -8,9 +8,10 @@ import { brand } from "@/config/brand";
 import { Logo, HeroArt } from "@/components/layout/Art";
 import { useSession } from "@/components/layout/Providers";
 import { Button, Field, OptionCard, ProgressDots, inputCls, Notice } from "@/components/ui";
+import { GoogleButton, OrDivider } from "@/components/ui/GoogleButton";
 import { IconBack } from "@/components/ui/icons";
 import { api, setBoundarySettings, setPrefs } from "@/lib/client/actions";
-import { useAppState } from "@/lib/client/store";
+import { flush, useAppState } from "@/lib/client/store";
 
 const reasons = [
   "I recently experienced a breakup.",
@@ -111,6 +112,17 @@ export default function Onboarding() {
     } finally {
       setBusy(false);
     }
+  }
+
+  /** Keeps answers: starts a guest session first if needed, so Google can be linked to it. */
+  async function beforeGoogle() {
+    saveAnswers();
+    setPrefs({ onboarded: true });
+    if (!me?.user) {
+      await api("/api/auth", { body: { action: "anonymous" } });
+      await refresh();
+    }
+    await flush();
   }
 
   function begin() {
@@ -236,6 +248,13 @@ export default function Onboarding() {
               {me?.user && !me.user.isAnonymous ? (
                 <Notice tone="safe">You&apos;re signed in as {me.user.email}.</Notice>
               ) : (
+                <>
+                {me?.modes.auth === "supabase" && (
+                  <>
+                    <GoogleButton next="/unlock" before={beforeGoogle} disabled={busy} />
+                    <OrDivider />
+                  </>
+                )}
                 <form
                   className="space-y-4"
                   onSubmit={(e) => {
@@ -257,6 +276,7 @@ export default function Onboarding() {
                   {info && <Notice tone="safe">{info} <Link href="/signin" className="underline">Sign in</Link></Notice>}
                   <Button type="submit" size="lg" block disabled={busy}>{busy ? "Creating…" : "Create account"}</Button>
                 </form>
+                </>
               )}
               <div className="space-y-2 text-center">
                 {me?.user ? (
