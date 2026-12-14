@@ -117,15 +117,26 @@ export async function startAnonymous(): Promise<AuthResult> {
 export async function signUp(email: string, password: string): Promise<AuthResult> {
   if (authMode === "supabase") {
     const sb = await supabaseServer();
-    const current = (await sb.auth.getUser()).data.user;
+    const emailRedirectTo = `${env.appUrl}/auth/callback`;
+    let current = (await sb.auth.getUser()).data.user;
+    // With "confirm email" on, a plain signUp returns no session until the link is clicked, so the
+    // onboarding flow had nobody signed in and failed. Start a guest session first and attach the
+    // email and password to it: the person is signed in right away, and the link confirms the email.
+    if (!current) {
+      const { data } = await sb.auth.signInAnonymously();
+      if (data.user) {
+        await repo().upsertProfile({ id: data.user.id, email: null });
+        current = data.user;
+      }
+    }
     if (current?.is_anonymous) {
-      const { error } = await sb.auth.updateUser({ email, password });
+      const { error } = await sb.auth.updateUser({ email, password }, { emailRedirectTo });
       if (error) return { ok: false, error: friendlyAuthError(error.message) };
       return { ok: true, message: "Check your email to confirm your address. Your progress is kept." };
     }
-    const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: `${env.appUrl}/auth/callback` } });
+    const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo } });
     if (error) return { ok: false, error: friendlyAuthError(error.message) };
-    return { ok: true, message: "Check your email to confirm your account." };
+    return { ok: true, message: "Check your email to confirm your account, then sign in." };
   }
   // Dev: attach the email to the current guest profile, or create one.
   const store = await cookies();
