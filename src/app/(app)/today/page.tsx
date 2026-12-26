@@ -6,10 +6,12 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
 import { brand } from "@/config/brand";
 import { outline, stages } from "@/content/outline";
+import { Pip } from "@/components/layout/Art";
+import { Patch, patchCloth, Quilt } from "@/components/layout/Quilt";
 import { useSession } from "@/components/layout/Providers";
 import { CheckIn } from "@/components/session/CheckIn";
 import { ButtonLink, Eyebrow, Notice } from "@/components/ui";
-import { IconArrow, IconLock, IconMoon, IconPause, IconWave, IconSearch, IconPen } from "@/components/ui/icons";
+import { IconArrow, IconLock, IconMoon, IconWave, IconSearch, IconPen } from "@/components/ui/icons";
 import { addMood } from "@/lib/client/actions";
 import { useAppState } from "@/lib/client/store";
 import { completedDays, currentDay, dayAccess, journeyComplete } from "@/lib/journey";
@@ -41,7 +43,8 @@ function TodayInner() {
   const meta = outline.find((o) => o.day === cur)!;
   const access = dayAccess(cur, s.progress, !!me?.premium);
   const inProgress = s.progress[cur]?.status === "in_progress";
-  const done = completedDays(s.progress).length;
+  const doneDays = completedDays(s.progress);
+  const done = doneDays.length;
   const finished = journeyComplete(s.progress);
   const justCompleted = params.get("completed");
   const goal = s.goals.find((g) => g.status === "active");
@@ -49,15 +52,15 @@ function TodayInner() {
   const completedToday = completedDays(s.progress).some((d) => s.progress[d].completedAt && new Date(s.progress[d].completedAt!).toDateString() === today);
 
   return (
-    <div className="space-y-5 pt-8">
-      <header>
-        <p className="text-[14px] font-medium text-muted">{new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</p>
-        <h1 className="mt-1 font-display text-[2.4rem] leading-[1.05]">
-          {greeting()}{s.prefs.name ? `, ${s.prefs.name}` : ""}.
-        </h1>
-        <Link href="/guide" className="mt-3 inline-flex items-center gap-2 text-[14.5px] font-semibold text-moss underline decoration-1 underline-offset-[5px]">
-          Talk it through with your guide <IconArrow size={15} />
-        </Link>
+    <div className="space-y-4 pt-9">
+      <header className="flex items-end justify-between gap-2">
+        <div>
+          <p className="text-[15px] font-semibold text-muted">{new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</p>
+          <h1 className="mt-1.5 font-display text-[2.9rem] leading-[0.94]">
+            {greeting()}{s.prefs.name ? `, ${s.prefs.name}` : ""}.
+          </h1>
+        </div>
+        <Pip mood={new Date().getHours() < 5 || new Date().getHours() >= 21 ? "asleep" : "smile"} className="-mb-1 size-[5.5rem] shrink-0" />
       </header>
 
       <AnimatePresence>
@@ -67,6 +70,31 @@ function TodayInner() {
           </m.div>
         )}
       </AnimatePresence>
+
+      {/* Today's session: the patch being sewn today, as large as the screen allows. */}
+      <section aria-label="Today's session">
+        <Link href={access === "premium" ? "/unlock" : `/journey/${cur}`} className="card relative block overflow-hidden transition-transform active:scale-[0.985]">
+          <div className="p-2.5 pb-0">
+            <div className="grid place-items-center overflow-hidden rounded-[1.1rem]" style={{ background: patchCloth(cur) }}>
+              <Patch day={cur} stitched={false} className="size-48" />
+            </div>
+          </div>
+          <div className="p-5 pt-4">
+            <p className="text-[14.5px] font-semibold text-muted">{finished ? "Journey complete" : `Day ${cur} of ${brand.totalDays}. ${stages[meta.week - 1].name}`}</p>
+            <h2 className="mt-1 font-display text-[2.1rem] leading-[1]">{finished ? "You've walked all 30 days" : meta.title}</h2>
+            <p className="mt-2 text-[15px] text-muted">
+              {finished ? "Revisit any day, or lean on your toolkit whenever you need it." : `${meta.activityLabel}, about ${meta.minutes} minutes`}
+            </p>
+            <span className="mt-5 flex min-h-14 items-center justify-between rounded-md bg-button px-5 text-[16.5px] font-bold text-button-ink">
+              <span className="inline-flex items-center gap-2">{access === "premium" ? <><IconLock size={18} /> Unlock Day {cur}</> : finished ? "Open journey" : inProgress ? "Resume session" : completedToday ? "Continue when ready" : `Begin Day ${cur}`}</span>
+              <IconArrow size={20} />
+            </span>
+          </div>
+        </Link>
+        {completedToday && !finished && access !== "premium" && (
+          <p className="mt-2 px-2 text-[13px] text-muted">You&apos;ve already done a day today. It&apos;s fine to continue, or to rest and come back tomorrow.</p>
+        )}
+      </section>
 
       {!hasCheckedInToday ? (
         <section className="card p-5" aria-label="Daily check-in">
@@ -82,35 +110,34 @@ function TodayInner() {
         </section>
       ) : null}
 
-      {/* Today's session */}
-      <section aria-label="Today's session">
-        <Link href={access === "premium" ? "/unlock" : `/journey/${cur}`} className="card group relative block overflow-hidden p-6 transition-transform active:scale-[0.99]">
-          <div className="pointer-events-none absolute -right-10 -top-10 size-44 rounded-full opacity-30 blur-2xl" style={{ background: `var(--${stages[meta.week - 1].tone})` }} />
-          <Eyebrow>{finished ? "Journey complete" : `Day ${cur} of ${brand.totalDays} · ${stages[meta.week - 1].name}`}</Eyebrow>
-          <h2 className="mt-2 font-display text-[1.9rem] leading-[1.1]">{finished ? "You've walked all 30 days" : meta.title}</h2>
-          <p className="mt-2 text-[14.5px] text-muted">
-            {finished ? "Revisit any day, or lean on your toolkit whenever you need it." : `${meta.activityLabel} · about ${meta.minutes} min`}
-          </p>
-          <div className="mt-5 flex items-center justify-between">
-            <span className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 text-[15px] font-semibold text-accent-ink">
-              {access === "premium" ? <><IconLock size={18} /> Unlock Day {cur}</> : finished ? "Open journey" : inProgress ? "Resume session" : completedToday ? "Continue when ready" : "Begin"}
-              <IconArrow size={18} />
-            </span>
-            <span className="text-[13px] font-semibold text-faint">{done} of 30 explored</span>
-          </div>
-        </Link>
-        {completedToday && !finished && access !== "premium" && (
-          <p className="mt-2 px-2 text-[13px] text-faint">You&apos;ve already done a day today. It&apos;s fine to continue, or to rest and come back tomorrow.</p>
-        )}
-      </section>
-
-      <Link href="/pause" className="card flex items-center gap-4 border-rose/30 p-5">
-        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-rose/15 text-rose"><IconPause /></span>
+      <Link href="/journey" className="card flex items-center gap-4 p-4 transition-transform active:scale-[0.985]" aria-label={`Your quilt, ${done} of 30 explored`}>
+        <Quilt done={doneDays} current={cur} animate={false} className="mini w-[6.2rem] shrink-0 !rounded-[0.7rem]" />
         <span className="flex-1">
-          <span className="block text-[16px] font-semibold">Emergency Pause</span>
-          <span className="block text-[13.5px] text-muted">Struggling right now? Take two minutes.</span>
+          <span className="block font-display text-[1.5rem] leading-none">Your quilt</span>
+          <span className="mt-1.5 block text-[14.5px] text-muted">{done} of 30 explored</span>
         </span>
-        <IconArrow size={18} className="text-faint" />
+        <IconArrow size={20} />
+      </Link>
+
+      <div className="grid grid-cols-2 gap-3">
+        <Link href="/pause" className="flex min-h-44 flex-col justify-between rounded-[1.5rem] bg-[#21144f] p-4 text-[#fff6ec] transition-transform active:scale-[0.97]">
+          <Pip mood="tender" className="size-16" />
+          <span>
+            <span className="block font-display text-[1.45rem] leading-none">Emergency Pause</span>
+            <span className="mt-1.5 block text-[14px] leading-snug text-[#d9cff0]">Struggling right now? Take two minutes.</span>
+          </span>
+        </Link>
+        <Link href={suggestion.href} className="flex min-h-44 flex-col justify-between rounded-[1.5rem] bg-[#ff9cc2] p-4 text-[#21123a] transition-transform active:scale-[0.97]">
+          <suggestion.Icon size={40} />
+          <span>
+            <span className="block font-display text-[1.45rem] leading-none">{suggestion.title}</span>
+            <span className="mt-1.5 block text-[14px] leading-snug">{suggestion.body}</span>
+          </span>
+        </Link>
+      </div>
+
+      <Link href="/guide" className="flex min-h-14 items-center justify-between rounded-[1.2rem] border-2 border-line-strong px-5 text-[15.5px] font-bold">
+        Talk it through with your guide <IconArrow size={20} />
       </Link>
 
       {goal && (
@@ -120,15 +147,6 @@ function TodayInner() {
           <Link href="/me/goals" className="mt-2 inline-block text-[13.5px] font-semibold text-accent">See all goals</Link>
         </section>
       )}
-
-      <Link href={suggestion.href} className="card flex items-center gap-4 p-5">
-        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-lavender/15 text-lavender"><suggestion.Icon /></span>
-        <span className="flex-1">
-          <Eyebrow>Suggested for you</Eyebrow>
-          <span className="mt-1 block text-[16px] font-semibold">{suggestion.title}</span>
-          <span className="block text-[13.5px] text-muted">{suggestion.body}</span>
-        </span>
-      </Link>
 
       {me?.user?.isAnonymous && (
         <Notice tone="warn">

@@ -16,7 +16,7 @@ export function GoogleButton({ next = "/today", before, label = "Continue with G
       onClick={() => void go()}
       disabled={disabled}
       className={clsx(
-        "inline-flex min-h-12 w-full select-none items-center justify-center gap-3 rounded-[8px] border border-line-strong bg-surface px-6 text-[15px] font-semibold text-text shadow-[0_2px_0_0_var(--line-strong)] transition active:translate-y-[2px] active:shadow-none hover:bg-surface-2 disabled:pointer-events-none disabled:opacity-45",
+        "inline-flex min-h-12 w-full select-none items-center justify-center gap-3 rounded-md border-2 border-line-strong bg-surface px-6 text-[15px] font-semibold text-text transition active:scale-[0.97] hover:bg-surface-2 disabled:pointer-events-none disabled:opacity-45",
         className,
       )}
     >

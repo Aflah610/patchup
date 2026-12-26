@@ -1,6 +1,6 @@
 // Patchup service worker: offline app shell + Emergency Pause.
 // Never caches API responses (they contain private data).
-const CACHE = "patchup-v2";
+const CACHE = "patchup-v3";
 const PRECACHE = ["/pause", "/safety", "/icon.svg", "/manifest.webmanifest"];
 const MAX_ENTRIES = 80; // old build chunks would otherwise pile up after every deploy
 

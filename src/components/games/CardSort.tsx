@@ -91,7 +91,7 @@ export function CardSort({ deck, day, onComplete }: GameProps & { deck: CardSort
               className="w-full space-y-3 rounded-lg border border-line bg-surface-2 p-5"
               role="status"
             >
-              <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-faint">&ldquo;{fb.text}&rdquo;</p>
+              <p className="text-[13px] font-bold text-faint">&ldquo;{fb.text}&rdquo;</p>
               <p className={clsx("font-semibold", fb.accepted.includes(feedback.bin) ? "text-sage" : "text-champagne")}>
                 {fb.accepted.includes(feedback.bin)
                   ? "That fits."

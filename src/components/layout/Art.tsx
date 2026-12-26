@@ -1,58 +1,68 @@
-/** Hand-built SVG illustrations (no external assets). Palette: moss, sage, marigold, terracotta on paper. */
+import { cloth } from "./cloth";
 
-function Leaf({ d, fill, vein = true }: { d: string; fill: string; vein?: boolean }) {
+const HEART = "M100 176 C34 131 14 96 24 62 C35 26 80 24 100 60 C120 24 165 26 176 62 C186 96 166 131 100 176Z";
+
+export type PipMood = "smile" | "tender" | "asleep";
+
+/** Pip: a heart that has been mended with an odd piece of cloth. The Patchup character. */
+export function Pip({ mood = "smile", className, label }: { mood?: PipMood; className?: string; label?: string }) {
   return (
-    <g>
-      <path d={d} fill={fill} />
-      {vein && <path d={d} fill="none" stroke="rgb(31 42 23 / .18)" strokeWidth="1" />}
-    </g>
+    <svg viewBox="0 0 200 200" className={className} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
+      <path d={HEART} fill={cloth.tomato} />
+      <path d="M24 62 C14 96 34 131 100 176 C60 138 38 104 47 48 C36 48 28 50 24 62Z" fill="#cf2f1c" />
+      {/* the mend */}
+      <g transform="rotate(11 140 72)">
+        <path d="M117 47 H166 V95 H117Z" fill={cloth.yellow} />
+        <path d="M117 59 h49 M117 83 h49 M129 47 v48 M153 47 v48" stroke="#f09a00" strokeWidth="5" opacity=".55" />
+        <path d="M112 54 h10 M112 70 h10 M112 86 h10 M124 42 v10 M140 42 v10 M156 42 v10 M124 90 v10 M140 90 v10 M156 90 v10 M161 54 h10 M161 70 h10 M161 86 h10" stroke={cloth.ink} strokeWidth="3.4" strokeLinecap="round" />
+      </g>
+      <g fill="none" stroke={cloth.ink} strokeWidth="5.5" strokeLinecap="round">
+        {mood === "smile" && <><path d="M66 92 v7 M102 97 v7" strokeWidth="9" /><path d="M71 117 q13 13 27 2" /></>}
+        {mood === "tender" && <><path d="M66 93 v7 M102 98 v7" strokeWidth="9" /><path d="M76 123 q8 -6 16 0" /></>}
+        {mood === "asleep" && <><path d="M58 95 q8 8 16 0 M94 100 q8 8 16 0" /><path d="M78 120 q6 5 12 0" /></>}
+      </g>
+      <ellipse cx="54" cy="112" rx="8" ry="5" fill={cloth.pink} />
+      <ellipse cx="112" cy="118" rx="8" ry="5" fill={cloth.pink} />
+    </svg>
   );
 }
 
-/** A mended sprig: leaves growing out of a stitched patch, under a low sun. */
+/** Pip on a hill of cloth, for the landing page and the first onboarding screen. */
 export function HeroArt({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 360 420" className={className} role="img" aria-label="Leaves growing from a stitched patch under a low sun">
-      {/* sun */}
-      <circle cx="250" cy="110" r="64" fill="var(--marigold)" />
-      {[...Array(24)].map((_, i) => {
-        const a = (i / 24) * Math.PI * 2;
-        return <line key={i} x1={250 + Math.cos(a) * 74} y1={110 + Math.sin(a) * 74} x2={250 + Math.cos(a) * 86} y2={110 + Math.sin(a) * 86} stroke="var(--champagne)" strokeWidth="2" strokeLinecap="round" />;
-      })}
-      {/* stems */}
-      <g style={{ transformOrigin: "180px 360px", animation: "sway 9s ease-in-out infinite" }}>
-        <path d="M180 360 C176 300 150 240 112 186" stroke="var(--moss)" strokeWidth="3" fill="none" />
-        <path d="M180 360 C186 290 214 230 262 196" stroke="var(--moss)" strokeWidth="3" fill="none" />
-        <path d="M180 360 C180 280 184 200 178 120" stroke="var(--moss)" strokeWidth="3" fill="none" />
-        <Leaf d="M112 186 C86 170 70 136 76 104 C104 118 122 150 112 186Z" fill="var(--sage)" />
-        <Leaf d="M140 232 C110 236 84 222 70 200 C100 192 128 204 140 232Z" fill="var(--moss)" />
-        <Leaf d="M262 196 C290 186 312 160 314 130 C284 138 262 164 262 196Z" fill="var(--sage)" />
-        <Leaf d="M224 244 C254 250 282 240 298 220 C270 210 240 220 224 244Z" fill="var(--moss)" />
-        <Leaf d="M178 120 C164 96 166 66 180 44 C194 66 194 96 178 120Z" fill="var(--moss)" />
-        <Leaf d="M181 200 C160 188 150 166 152 146 C172 156 184 176 181 200Z" fill="var(--sage)" />
-        {/* terracotta bloom */}
-        {[0, 60, 120, 180, 240, 300].map((r) => (
-          <ellipse key={r} cx="112" cy="172" rx="7" ry="15" fill="var(--rose)" transform={`rotate(${r} 112 186) translate(0 0)`} opacity=".92" />
-        ))}
-        <circle cx="112" cy="186" r="6" fill="var(--marigold)" />
+    <svg viewBox="0 0 400 380" className={className} role="img" aria-label="A mended heart, patched with yellow cloth, resting on a patchwork hill">
+      <circle cx="312" cy="92" r="56" fill={cloth.yellow} />
+      <path d="M0 262 Q110 188 220 236 T400 214 V380 H0Z" fill={cloth.sky} />
+      <path d="M0 300 Q120 228 236 276 T400 262 V380 H0Z" fill={cloth.cobalt} />
+      <path d="M0 338 Q130 276 250 316 T400 308 V380 H0Z" fill={cloth.green} />
+      <g fill="none" stroke={cloth.milk} strokeWidth="2.6" strokeDasharray="9 7" strokeLinecap="round">
+        <path d="M0 272 Q110 198 220 246 T400 224" />
+        <path d="M0 310 Q120 238 236 286 T400 272" />
+        <path d="M0 348 Q130 286 250 326 T400 318" />
       </g>
-      {/* the patch */}
-      <rect x="110" y="336" width="140" height="64" fill="var(--surface)" stroke="var(--forest)" strokeWidth="1.5" transform="rotate(-3 180 368)" />
-      <rect x="120" y="345" width="120" height="46" fill="none" stroke="var(--rose)" strokeWidth="1.6" strokeDasharray="6 5" transform="rotate(-3 180 368)" />
-      {[132, 156, 180, 204, 228].map((x) => (
-        <path key={x} d={`M${x} 330 l6 12`} stroke="var(--forest)" strokeWidth="1.6" strokeLinecap="round" />
+      <svg x="62" y="38" width="250" height="250" viewBox="0 0 200 200" style={{ overflow: "visible" }}>
+        <g className="pip-breathe"><Pip /></g>
+      </svg>
+      {[[42, 306, cloth.pink], [348, 292, cloth.tomato], [310, 330, cloth.yellow]].map(([x, y, c]) => (
+        <g key={x} transform={`translate(${x} ${y})`}>
+          <path d="M-2 0 h4 v34 h-4Z" fill={cloth.ink} />
+          {[0, 72, 144, 216, 288].map((r) => <ellipse key={r} cx="0" cy="-9" rx="7" ry="10" fill={c as string} transform={`rotate(${r})`} />)}
+          <circle r="5" fill={cloth.milk} />
+        </g>
       ))}
     </svg>
   );
 }
 
-/** Small mark: a stitched square patch with a sun in the corner. */
+/** Small mark: the patched heart without its face. */
 export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect x="2" y="2" width="28" height="28" rx="4" fill="var(--moss)" />
-      <rect x="7" y="7" width="18" height="18" fill="none" stroke="#fbf8f1" strokeWidth="1.6" strokeDasharray="3 2.4" />
-      <circle cx="23.5" cy="8.5" r="3.2" fill="var(--marigold)" />
+    <svg viewBox="0 0 200 200" className={className} aria-hidden>
+      <path d={HEART} fill={cloth.tomato} />
+      <g transform="rotate(11 134 78)">
+        <path d="M104 48 H166 V108 H104Z" fill={cloth.yellow} />
+        <path d="M97 62 h15 M97 94 h15 M119 41 v15 M151 41 v15 M119 100 v15 M151 100 v15 M158 62 h15 M158 94 h15" stroke={cloth.ink} strokeWidth="7" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }

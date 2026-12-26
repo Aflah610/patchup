@@ -1,6 +1,7 @@
 "use client";
 
-import { m, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
+import { cloth } from "@/components/layout/cloth";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Chip } from "@/components/ui";
 import { addBoundaryEvent, logSession } from "@/lib/client/actions";
@@ -41,13 +42,41 @@ function useBreath(running: boolean) {
   return { t, phase, p, breaths: Math.floor(t / cycle) };
 }
 
-function wavePath(amp: number, offset: number, w = 340, h = 200, base = 120) {
-  const pts: string[] = [];
-  for (let x = 0; x <= w; x += 6) {
-    const y = base - amp * Math.sin((x / w) * Math.PI * 2 + offset) * Math.exp(-(((x - w / 2) / (w / 2.2)) ** 2));
-    pts.push(`${x},${y.toFixed(1)}`);
-  }
-  return `M0,${h} L${pts.join(" L")} L${w},${h} Z`;
+const W = 340;
+const H = 300;
+/** Height of the sea surface at x. `size` 0..1 follows the user's own rating. */
+const seaY = (x: number, t: number, size: number, base: number) =>
+  base - (8 + size * 34) * Math.sin(x / 54 + t) - (2 + size * 9) * Math.sin(x / 23 - t * 1.4);
+
+function wavePath(t: number, size: number, base: number) {
+  let d = `M0,${H} `;
+  for (let x = 0; x <= W; x += 5) d += `L${x},${seaY(x, t, size, base).toFixed(1)} `;
+  return `${d}L${W},${H} Z`;
+}
+
+/** The sea, with a patched little boat that rides whatever comes. */
+function Sea({ t, size, lift }: { t: number; size: number; lift: number }) {
+  const bx = W / 2;
+  const by = seaY(bx, t, size, 206);
+  const slope = (seaY(bx + 14, t, size, 206) - seaY(bx - 14, t, size, 206)) / 28;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden>
+      <rect width={W} height={H} fill="#170d3a" />
+      {[[34, 40], [82, 82], [262, 34], [308, 92], [226, 74], [128, 26]].map(([x, y], i) => <path key={x} d={`M${x} ${y - 6} l1.7 4.3 4.3 1.7 -4.3 1.7 -1.7 4.3 -1.7 -4.3 -4.3 -1.7 4.3 -1.7Z`} fill={cloth.yellow} style={{ animation: `twinkle ${2.6 + (i % 3)}s ease-in-out infinite` }} />)}
+      <circle cx={bx} cy="92" r={40 + lift * 30} fill={cloth.pink} />
+      <circle cx={bx} cy="92" r={30 + lift * 22} fill={cloth.yellow} />
+      <path d={wavePath(t * 0.7 + 2, size * 0.8, 184)} fill={cloth.lilac} />
+      <g transform={`translate(${bx} ${by}) rotate(${(Math.atan(slope) * 180) / Math.PI * 0.8})`}>
+        <path d="M-3 -10 V-76 L-38 -18 H-3Z" fill={cloth.milk} />
+        <path d="M3 -10 V-66 L34 -18 H3Z" fill={cloth.yellow} />
+        <path d="M-24 -30 l11 -3 3 11 -11 3Z" fill={cloth.tomato} />
+        <path d="M-46 -12 H46 L34 12 H-34Z" fill={cloth.tomato} />
+        <path d="M-37 -3 H37" stroke={cloth.milk} strokeWidth="2" strokeDasharray="6 5" strokeLinecap="round" />
+      </g>
+      <path d={wavePath(t, size, 212)} fill={cloth.cobalt} />
+      <path d={wavePath(t * 1.25 + 1, size * 0.7, 252)} fill={cloth.sky} />
+    </svg>
+  );
 }
 
 /**
@@ -70,7 +99,6 @@ export function RideTheWave({
   const [mode, setMode] = useState<"breathe" | "ground">("breathe");
   const [groundStep, setGroundStep] = useState(0);
   const breath = useBreath(phase === "ride" && mode === "breathe");
-  const amp = 14 + intensity * 7.5;
   const offset = useRef(0);
   const [, force] = useState(0);
 
@@ -78,8 +106,11 @@ export function RideTheWave({
   useEffect(() => {
     if (reduce || phase === "done") return;
     let raf = 0;
+    let last = performance.now();
     const tick = () => {
-      offset.current += phase === "ride" ? 0.012 : 0.004;
+      const now = performance.now();
+      offset.current += (Math.min(100, now - last) / 1000) * (phase === "ride" ? 1.25 : 0.8);
+      last = now;
       force((x) => x + 1);
       raf = requestAnimationFrame(tick);
     };
@@ -123,23 +154,12 @@ export function RideTheWave({
 
   return (
     <Stage className="p-0">
-      <div className="relative h-[220px] w-full overflow-hidden bg-surface-2">
-        <svg viewBox="0 0 340 200" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          <path d={wavePath(amp * 0.6, offset.current * 1.3 + 1)} fill="var(--lavender)" opacity=".14" />
-          <path d={wavePath(amp, offset.current)} fill="var(--lavender)" opacity=".28" />
-          <path d={wavePath(amp * 0.8, offset.current + 2, 340, 200, 140)} fill="var(--rose)" opacity=".18" />
-        </svg>
-        <div className="absolute inset-0 grid place-items-center">
-          <m.div
-            animate={{ scale }}
-            transition={{ duration: 0.3, ease: "linear" }}
-            className="grid size-24 place-items-center rounded-full border border-line-strong bg-bg/60"
-            aria-hidden
-          >
-            <span className="text-[13px] font-semibold text-text">
-              {phase === "ride" && mode === "ground" ? `${5 - groundStep}` : phase === "ride" ? (breath.phase === "in" ? "Breathe in" : "Breathe out") : `${intensity}/10`}
-            </span>
-          </m.div>
+      <div className="relative h-[21rem] w-full overflow-hidden">
+        <Sea t={offset.current} size={intensity / 10} lift={(scale - 0.7) / 0.3} />
+        <div className="absolute inset-x-0 top-0 grid h-[13.1rem] place-items-center" aria-hidden>
+          <span className="max-w-[5.5rem] text-center font-display text-[1.35rem] leading-[1] text-[#21123a]">
+            {phase === "ride" && mode === "ground" ? `${5 - groundStep}` : phase === "ride" ? (breath.phase === "in" ? "Breathe in" : "Breathe out") : `${intensity}/10`}
+          </span>
         </div>
         <p className="sr-only" aria-live="polite">
           {phase === "ride" && mode === "breathe" ? (breath.phase === "in" ? "Breathe in for four" : "Breathe out for six") : ""}
@@ -189,7 +209,7 @@ export function RideTheWave({
 
         {phase === "ride" && mode === "ground" && (
           <div className="space-y-4 text-center">
-            <p className="font-display text-xl">{GROUND_STEPS[groundStep]}</p>
+            <p className="font-display text-[1.7rem] leading-[1.05]">{GROUND_STEPS[groundStep]}</p>
             <p className="text-[13px] text-faint">Step {groundStep + 1} of {GROUND_STEPS.length}. Take as long as you need.</p>
             <div className="flex justify-center gap-2">
               <Button variant="secondary" size="sm" onClick={() => (groundStep < GROUND_STEPS.length - 1 ? setGroundStep(groundStep + 1) : setPhase("check"))}>
@@ -202,7 +222,7 @@ export function RideTheWave({
 
         {phase === "ride" && mode === "breathe" && (
           <div className="space-y-4 text-center">
-            <p className="font-display text-xl">{guidance}</p>
+            <p className="font-display text-[1.7rem] leading-[1.05]">{guidance}</p>
             <p className="text-[13px] text-faint">In for {IN}, out for {OUT}. Breath {Math.min(breath.breaths + 1, 3)} of 3</p>
             <Button variant="secondary" size="sm" onClick={() => setPhase("check")}>I&apos;m ready to check in</Button>
           </div>
@@ -210,7 +230,7 @@ export function RideTheWave({
 
         {phase === "check" && (
           <div className="space-y-4">
-            <p className="font-display text-xl">How does the wave feel now?</p>
+            <p className="font-display text-[1.7rem] leading-[1.05]">How does the wave feel now?</p>
             <p className="text-[14px] text-muted">It&apos;s okay if it hasn&apos;t changed. Sometimes waves take a while.</p>
             <div className="grid grid-cols-3 gap-2">
               <Button variant="secondary" onClick={() => { rate(Math.max(1, intensity - 2)); setGroundStep(0); setPhase(rounds >= 2 ? "choose" : "ride"); }}>Smaller</Button>
@@ -223,7 +243,7 @@ export function RideTheWave({
 
         {(phase === "choose" || phase === "done") && (
           <div className="space-y-4">
-            <p className="font-display text-xl">You stayed with it. What would help next?</p>
+            <p className="font-display text-[1.7rem] leading-[1.05]">You stayed with it. What would help next?</p>
             {history.length > 0 && (
               <p className="text-[13.5px] text-muted">
                 You started at {history[0]}/10 and you&apos;re at {intensity}/10 now.{" "}

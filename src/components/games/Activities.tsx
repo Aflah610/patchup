@@ -53,7 +53,7 @@ export function FeelingsNeed({ day, onComplete }: GameProps) {
       <AnimatePresence>
         {need && (
           <m.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} className="rounded-lg border border-accent/40 bg-accent/10 p-5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-accent">Your small plan</p>
+            <p className="text-[12px] font-bold text-accent">Your small plan</p>
             <p className="mt-2 font-display text-xl leading-snug">{needActions[need]}</p>
           </m.div>
         )}
@@ -84,7 +84,7 @@ export function UrgeMap({ day, onComplete }: GameProps) {
           <li key={c.key} className="flex items-center gap-3">
             <span className={clsx("grid size-9 shrink-0 place-items-center rounded-full text-[13px] font-bold transition-colors", vals[c.key] ? "bg-accent text-accent-ink" : i === step ? "border-2 border-accent text-accent" : "bg-surface-3 text-faint")}>{i + 1}</span>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-faint">{["Trigger", "Feeling", "Urge", "Instead"][i]}</p>
+              <p className="text-[11px] font-bold text-faint">{["Trigger", "Feeling", "Urge", "Instead"][i]}</p>
               <p className={clsx("truncate text-[15px]", vals[c.key] ? "text-text" : "text-faint")}>{vals[c.key] ?? "…"}</p>
             </div>
             {vals[c.key] && <button className="ml-auto text-[12px] font-semibold text-muted" onClick={() => setVals((v) => Object.fromEntries(Object.entries(v).filter(([k]) => chain.findIndex((x) => x.key === k) < i)))}>Change</button>}
@@ -131,7 +131,7 @@ export function ThoughtDetective({ day, onComplete }: GameProps) {
 
   return (
     <Stage className="space-y-5">
-      <div className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-faint">
+      <div className="flex items-center gap-2 text-[12px] font-bold text-faint">
         <span className="grid size-6 place-items-center rounded-full bg-accent/15 text-accent">{step + 1}</span>{titles[step]}
       </div>
       {step === 0 && (
@@ -177,9 +177,9 @@ export function ThoughtDetective({ day, onComplete }: GameProps) {
       {step === 5 && (
         <div className="space-y-3">
           <div className="rounded-lg border border-line bg-surface-2 p-5">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-faint">Original</p>
+            <p className="text-[12px] font-bold text-faint">Original</p>
             <p className="mt-1 text-muted line-through decoration-faint/60">{thought}</p>
-            <p className="mt-4 text-[12px] font-bold uppercase tracking-[0.14em] text-sage">Balanced</p>
+            <p className="mt-4 text-[12px] font-bold text-sage">Balanced</p>
             <p className="mt-1 font-display text-xl leading-snug">{balanced}</p>
             <p className="mt-4 text-[13px] text-muted">Belief: {before}% → {after}%. {after < before ? "A little looser." : "Still strong, and that's okay. Practising this tends to help over time."}</p>
           </div>
@@ -304,7 +304,7 @@ export function CompassionBuilder({ day, onComplete }: GameProps) {
   return (
     <Stage className="space-y-5">
       <div className="min-h-[120px] rounded-lg border border-line bg-surface-2 p-5">
-        <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-faint">My message to me</p>
+        <p className="text-[12px] font-bold text-faint">My message to me</p>
         {stage < 4 ? (
           <p className="mt-2 font-display text-xl leading-snug">{picks.join(" ") || <span className="text-faint">Choose a sentence below…</span>}</p>
         ) : (
@@ -388,9 +388,9 @@ export function Defusion({ day, onComplete }: GameProps) {
   }
   return (
     <Stage className="space-y-5 p-0">
-      <div className="relative h-[220px] overflow-hidden rounded-t-[var(--radius-card)] bg-gradient-to-b from-surface-2 to-[color-mix(in_oklab,var(--sage)_18%,var(--surface))]">
+      <div className="relative h-[220px] overflow-hidden rounded-t-[var(--radius-card)] bg-[#8fd0ff] text-[#21123a]">
         <svg viewBox="0 0 340 220" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
-          {[60, 110, 160].map((y, i) => <path key={y} d={`M0 ${y} C 80 ${y - 10} 160 ${y + 12} 340 ${y - 4}`} stroke="var(--sage)" strokeOpacity={0.25 - i * 0.05} strokeWidth="1.5" fill="none" strokeDasharray="8 10" style={{ animation: `drift ${18 + i * 4}s linear infinite` }} />)}
+          {[60, 110, 160].map((y, i) => <path key={y} d={`M0 ${y} C 80 ${y - 10} 160 ${y + 12} 340 ${y - 4}`} stroke="#2a47e8" strokeOpacity={0.6 - i * 0.1} strokeWidth="2.5" fill="none" strokeDasharray="8 10" style={{ animation: `drift ${18 + i * 4}s linear infinite` }} />)}
         </svg>
         <AnimatePresence>
           {leaves.map((l, i) => (
@@ -399,14 +399,14 @@ export function Defusion({ day, onComplete }: GameProps) {
               initial={{ x: -40, opacity: 0, rotate: -8 }}
               animate={{ x: 380, opacity: [0, 1, 1, 0], rotate: [-8, 4, -4, 6] }}
               transition={{ duration: 14, ease: "linear" }}
-              className="absolute left-0 flex max-w-[230px] items-center gap-2 rounded-[60%_10%_60%_10%] bg-[color-mix(in_oklab,var(--sage)_55%,var(--surface))] px-4 py-2.5 text-[12.5px] leading-snug text-text shadow"
+              className="absolute left-0 flex max-w-[230px] items-center gap-2 rounded-[60%_10%_60%_10%] bg-[#14805e] px-4 py-2.5 text-[12.5px] leading-snug text-white"
               style={{ top: 30 + (i % 3) * 55 }}
             >
               {l.t}
             </m.div>
           ))}
         </AnimatePresence>
-        {leaves.length === 0 && <p className="absolute inset-0 grid place-items-center px-8 text-center text-[14px] text-muted">The stream is quiet. Place a thought on a leaf below.</p>}
+        {leaves.length === 0 && <p className="absolute inset-0 grid place-items-center px-8 text-center text-[15px] font-semibold">The stream is quiet. Place a thought on a leaf below.</p>}
         <p className="sr-only" aria-live="polite">{count ? `${count} thoughts placed on leaves` : ""}</p>
       </div>
       <div className="space-y-4 px-5 pb-5">

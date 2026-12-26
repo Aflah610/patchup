@@ -7,7 +7,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { JourneyDay } from "@/content/types";
 import { outline } from "@/content/outline";
 import { useSession } from "@/components/layout/Providers";
-import { Eyebrow, Title } from "@/components/ui";
+import { Pip } from "@/components/layout/Art";
+import { Title } from "@/components/ui";
 import { IconArrow } from "@/components/ui/icons";
 import { api } from "@/lib/client/actions";
 import { useAppState } from "@/lib/client/store";
@@ -90,9 +91,11 @@ export default function GuidePage() {
 
   return (
     <div className="flex min-h-[calc(100dvh-8rem)] flex-col pt-8">
-      <header className="border-b border-line-strong pb-4">
-        <Eyebrow>Guide</Eyebrow>
-        <Title className="mt-1">Talk it through</Title>
+      <header className="pb-2">
+        <div className="flex items-end justify-between gap-3">
+          <Title>Talk it through</Title>
+          <Pip className="size-20 shrink-0" />
+        </div>
         <p className="mt-2 text-[13px] leading-relaxed text-faint">A scripted guide with pre-written replies. Nothing you type here is saved or sent anywhere.</p>
       </header>
 
@@ -105,8 +108,8 @@ export default function GuidePage() {
                   key={l.href + i}
                   href={l.href}
                   className={clsx(
-                    "flex min-h-12 items-center justify-between gap-3 rounded-[8px] border px-4 text-[14.5px] font-semibold",
-                    i === 0 ? "border-forest bg-marigold text-marigold-ink shadow-[0_3px_0_0_var(--forest)]" : "border-line-strong bg-surface text-text",
+                    "flex min-h-12 items-center justify-between gap-3 rounded-md border px-4 text-[14.5px] font-semibold",
+                    i === 0 ? "border-transparent bg-marigold text-marigold-ink" : "border-line-strong bg-surface text-text",
                   )}
                 >
                   {l.label} <IconArrow size={16} />
@@ -125,8 +128,8 @@ export default function GuidePage() {
                 className={clsx(
                   "max-w-[85%] px-4 py-3 text-[15px] leading-relaxed",
                   e.from === "you"
-                    ? "rounded-[10px] rounded-br-[2px] bg-moss text-[#fbf8f1]"
-                    : "rounded-[10px] rounded-tl-[2px] border border-line bg-surface text-text",
+                    ? "rounded-[1.2rem] rounded-br-[0.3rem] bg-button text-button-ink"
+                    : "rounded-[1.2rem] rounded-tl-[0.3rem] bg-surface text-text",
                 )}
               >
                 {e.text}
@@ -136,7 +139,7 @@ export default function GuidePage() {
         )}
         {typing && (
           <div className="flex justify-start" aria-label="Guide is typing">
-            <span className="inline-flex gap-1 rounded-[10px] rounded-tl-[2px] border border-line bg-surface px-4 py-3.5">
+            <span className="inline-flex gap-1 rounded-[1.2rem] rounded-tl-[0.3rem] bg-surface px-4 py-3.5">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="size-1.5 rounded-full bg-faint" style={{ animation: `twinkle 1.2s ease-in-out ${i * 0.2}s infinite` }} />
               ))}
@@ -153,7 +156,7 @@ export default function GuidePage() {
               key={opt.id}
               type="button"
               onClick={() => pick(opt)}
-              className="min-h-12 rounded-[8px] border border-line-strong bg-bg px-4 text-left text-[14.5px] font-semibold text-text transition-colors hover:border-forest hover:bg-surface"
+              className="min-h-12 rounded-md border-2 border-line-strong px-4 text-left text-[14.5px] font-semibold text-text transition-colors hover:border-forest hover:bg-surface"
             >
               {opt.label}
             </button>
@@ -169,9 +172,9 @@ export default function GuidePage() {
           onChange={(e) => setText(e.target.value)}
           placeholder="Or type a few words…"
           autoComplete="off"
-          className="min-h-12 flex-1 rounded-[8px] border border-line-strong bg-surface px-4 text-text placeholder:text-faint focus:border-forest focus:outline-none"
+          className="min-h-12 flex-1 rounded-md border border-line-strong bg-surface px-4 text-text placeholder:text-faint focus:border-forest focus:outline-none"
         />
-        <button type="submit" disabled={!text.trim()} className="min-h-12 rounded-[8px] border border-forest bg-accent px-4 font-semibold text-accent-ink disabled:opacity-45">
+        <button type="submit" disabled={!text.trim()} className="min-h-12 rounded-md bg-button px-4 font-bold text-button-ink disabled:opacity-45">
           Send
         </button>
       </form>

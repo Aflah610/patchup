@@ -38,7 +38,7 @@ export function NextStep({ set, day, onComplete }: GameProps & { set: ScenarioSe
       <AnimatePresence mode="wait">
         {!done ? (
           <m.div key={sc.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-4">
-            <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-faint">Scenario {idx + 1} of {set.scenarios.length} · {sc.title}</p>
+            <p className="text-[12px] font-bold text-faint">Scenario {idx + 1} of {set.scenarios.length} · {sc.title}</p>
             <div className="rounded-lg bg-surface-2 p-5">
               <p className="font-display text-[1.35rem] leading-snug">{sc.situation}</p>
               <p className="mt-3 text-[14px] text-muted"><span className="font-semibold text-text">You might feel:</span> {sc.feeling}</p>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Logo } from "@/components/layout/Art";
+import { Pip } from "@/components/layout/Art";
 import { useSession } from "@/components/layout/Providers";
 import { Button, Field, Notice, inputCls } from "@/components/ui";
 import { GoogleButton, OrDivider } from "@/components/ui/GoogleButton";
@@ -41,9 +41,9 @@ export default function SignIn() {
   }
 
   return (
-    <div className="relative z-10 mx-auto flex min-h-dvh max-w-[420px] flex-col justify-center px-5 py-10">
-      <Link href="/" className="mb-8 flex items-center gap-2"><Logo className="size-9" /></Link>
-      <h1 className="font-display text-[2.3rem] leading-tight">{mode === "signin" ? "Welcome back" : "Reset your password"}</h1>
+    <div data-ground="sky" className="relative z-10 mx-auto flex min-h-dvh max-w-[420px] flex-col justify-center px-5 py-10">
+      <Link href="/" className="mb-8 flex items-center gap-2"><Pip className="size-28" /></Link>
+      <h1 className="font-display text-[2.9rem] leading-[0.95]">{mode === "signin" ? "Welcome back" : "Reset your password"}</h1>
       {mode === "signin" && me?.modes.auth === "supabase" && (
         <div className="mt-6 space-y-4">
           <GoogleButton next="/today" before={async () => { setPrefs({ onboarded: true }); await flush(); }} />
@@ -58,10 +58,10 @@ export default function SignIn() {
         {msg && <Notice tone="safe">{msg}</Notice>}
         <Button type="submit" size="lg" block disabled={busy}>{mode === "signin" ? "Sign in" : "Send reset link"}</Button>
       </form>
-      <button onClick={() => { setMode(mode === "signin" ? "reset" : "signin"); setErr(null); setMsg(null); }} className="mt-4 text-[14px] font-semibold text-accent">
+      <button onClick={() => { setMode(mode === "signin" ? "reset" : "signin"); setErr(null); setMsg(null); }} className="mt-4 text-[14px] font-semibold text-text underline underline-offset-4">
         {mode === "signin" ? "Forgot your password?" : "Back to sign in"}
       </button>
-      <p className="mt-8 text-[14px] text-muted">New here? <Link href="/onboarding" className="font-semibold text-accent">Get started</Link></p>
+      <p className="mt-8 text-[14px] text-muted">New here? <Link href="/onboarding" className="font-semibold text-text underline underline-offset-4">Get started</Link></p>
     </div>
   );
 }

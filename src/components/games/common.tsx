@@ -7,7 +7,7 @@ import { Button } from "@/components/ui";
 export type GameProps = { day: number | null; onComplete: () => void };
 
 export function Stage({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={clsx("card overflow-hidden p-5", className)}>{children}</div>;
+  return <div className={clsx("card overflow-hidden", !/(^| )p-0( |$)/.test(className ?? "") && "p-5", className)}>{children}</div>;
 }
 
 export function DoneBar({ label = "Continue", onClick, disabled, note }: { label?: string; onClick: () => void; disabled?: boolean; note?: string }) {

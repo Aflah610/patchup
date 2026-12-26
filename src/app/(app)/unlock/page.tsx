@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { brand } from "@/config/brand";
+import { Pip } from "@/components/layout/Art";
+import { Quilt } from "@/components/layout/Quilt";
 import { useSession } from "@/components/layout/Providers";
 import { Button, ButtonLink, Notice, Title, TopBar } from "@/components/ui";
 import { IconCheck } from "@/components/ui/icons";
@@ -89,7 +91,7 @@ export default function UnlockPage() {
       await loadCheckout();
       const rzp = new window.Razorpay!({
         key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency, name: o.name, description: o.description,
-        prefill: { email: o.email }, theme: { color: "#4a6a38" },
+        prefill: { email: o.email }, theme: { color: "#2a47e8" },
         handler: (r: RzpResponse) => void verify(r),
         modal: { ondismiss: () => setState("idle") },
       });
@@ -112,7 +114,7 @@ export default function UnlockPage() {
       <div className="pt-2">
         <TopBar back="/today" />
         <div className="card mt-4 p-6 text-center">
-          <span className="mx-auto grid size-14 place-items-center rounded-full bg-sage/20 text-sage"><IconCheck size={28} /></span>
+          <Pip className="mx-auto size-32" />
           <Title className="mt-4">All 30 days are yours</Title>
           <p className="mt-2 text-muted">Thank you. This was a one-time purchase, so there&apos;s nothing to cancel and nothing will renew.</p>
           <ButtonLink href="/today" block className="mt-6">Continue your journey</ButtonLink>
@@ -126,12 +128,13 @@ export default function UnlockPage() {
       <TopBar back="/today" />
       <Title>{brand.product.name}</Title>
       <p className="text-[15.5px] leading-relaxed text-muted">One payment unlocks the full 30-day programme and every tool. No subscription. No auto-renewal.</p>
+      <Quilt done={Array.from({ length: 30 }, (_, i) => i + 1)} className="w-56" />
       <ul className="card space-y-3 p-5">
         {included.map((i) => <li key={i} className="flex gap-3 text-[15px]"><span className="text-sage"><IconCheck size={20} /></span>{i}</li>)}
       </ul>
       <div className="card p-5">
-        <p className="font-display text-4xl">{priceLabel} <span className="font-sans text-[15px] text-muted">{priceCurrency}, one time</span></p>
-        <p className="mt-1 text-[13px] text-faint">The price includes any taxes, so you pay exactly what you see. Payments are processed securely by our payment partners. We never see or store your card number. Full refund within 14 days, see our <Link href="/refunds" className="underline">refund policy</Link>.</p>
+        <p className="font-display text-[3.4rem] leading-none">{priceLabel} <span className="font-sans text-[15px] text-muted">{priceCurrency}, one time</span></p>
+        <p className="mt-3 text-[13.5px] text-muted">The price includes any taxes, so you pay exactly what you see. Payments are processed securely by our payment partners. We never see or store your card number. Full refund within 14 days, see our <Link href="/refunds" className="underline">refund policy</Link>.</p>
         {needsAccount ? (
           <div className="mt-4 space-y-3">
             <Notice tone="warn">Please add an email to your account first, so your purchase is safely linked to you and can be restored.</Notice>

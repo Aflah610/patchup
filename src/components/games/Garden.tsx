@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import { AnimatePresence, m } from "motion/react";
 import { useState } from "react";
+import { cloth } from "@/components/layout/cloth";
 import { Button, Chip, inputCls } from "@/components/ui";
 import { logSession, saveGame } from "@/lib/client/actions";
 import { uid, useAppState } from "@/lib/client/store";
@@ -20,38 +21,38 @@ type Category = "connection" | "movement" | "mastery" | "pleasure" | "rest";
 export type GardenState = { plants: Plant[] };
 
 const categories: Record<Category, { label: string; color: string; ideas: string[]; stretch: string[] }> = {
-  connection: { label: "Connection", color: "var(--rose)", ideas: ["Text a friend hello", "Call a family member", "Have coffee with someone"], stretch: ["Invite someone to a plan", "Join a class or group", "Say yes to an invitation"] },
-  movement: { label: "Movement", color: "var(--sage)", ideas: ["Short walk outside", "Stretch for five minutes", "Dance to one song"], stretch: ["Try a new workout", "Walk somewhere new for 30 minutes", "Go to a fitness class"] },
-  mastery: { label: "Something done", color: "var(--champagne)", ideas: ["Tidy one small area", "Answer one email", "Do one chore you've avoided"], stretch: ["Finish a task you've put off", "Learn something new for 30 minutes", "Cook a new recipe"] },
-  pleasure: { label: "Enjoyment", color: "var(--lavender)", ideas: ["Make a favourite meal", "Listen to an album you love", "Spend time on a hobby"], stretch: ["Visit somewhere you've wanted to go", "Start a creative project", "Plan a small solo adventure"] },
-  rest: { label: "Rest", color: "color-mix(in oklab, var(--lavender) 50%, var(--sage))", ideas: ["Take a warm shower", "Go to bed 30 minutes earlier", "Ten minutes with no screens"], stretch: ["A full evening off your phone", "A slow morning routine", "A day trip somewhere calm"] },
+  connection: { label: "Connection", color: cloth.tomato, ideas: ["Text a friend hello", "Call a family member", "Have coffee with someone"], stretch: ["Invite someone to a plan", "Join a class or group", "Say yes to an invitation"] },
+  movement: { label: "Movement", color: cloth.pink, ideas: ["Short walk outside", "Stretch for five minutes", "Dance to one song"], stretch: ["Try a new workout", "Walk somewhere new for 30 minutes", "Go to a fitness class"] },
+  mastery: { label: "Something done", color: cloth.yellow, ideas: ["Tidy one small area", "Answer one email", "Do one chore you've avoided"], stretch: ["Finish a task you've put off", "Learn something new for 30 minutes", "Cook a new recipe"] },
+  pleasure: { label: "Enjoyment", color: cloth.lilac, ideas: ["Make a favourite meal", "Listen to an album you love", "Spend time on a hobby"], stretch: ["Visit somewhere you've wanted to go", "Start a creative project", "Plan a small solo adventure"] },
+  rest: { label: "Rest", color: "#ffffff", ideas: ["Take a warm shower", "Go to bed 30 minutes earlier", "Ten minutes with no screens"], stretch: ["A full evening off your phone", "A slow morning routine", "A day trip somewhere calm"] },
 };
 
 function Flower({ plant, x, i }: { plant: Plant; x: number; i: number }) {
   const bloomed = !!plant.bloomedAt;
   const color = categories[plant.category].color;
-  const h = 46 + (i % 3) * 10;
+  const h = 62 + (i % 3) * 18;
   return (
     <g transform={`translate(${x} 0)`}>
       <m.path
         d={`M0 160 C-3 ${160 - h / 2} 3 ${160 - h * 0.8} 0 ${160 - h}`}
-        stroke="var(--sage)"
-        strokeWidth="2.5"
+        stroke={cloth.green}
+        strokeWidth="4"
         fill="none"
         initial={{ pathLength: 0 }}
         animate={{ pathLength: bloomed ? 1 : 0.45 }}
         transition={{ duration: 1.1, ease: "easeOut" }}
       />
-      <m.ellipse cx="-7" cy={160 - h * 0.35} rx="7" ry="3.2" fill="var(--sage)" transform={`rotate(-30 -7 ${160 - h * 0.35})`} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4 }} />
+      <m.ellipse cx="-7" cy={160 - h * 0.35} rx="9" ry="4.5" fill={cloth.green} transform={`rotate(-30 -7 ${160 - h * 0.35})`} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.4 }} />
       {bloomed ? (
         <m.g initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 140, damping: 11, delay: 0.6 }} style={{ originX: "0px", originY: `${160 - h}px` }}>
           {[0, 60, 120, 180, 240, 300].map((a) => (
-            <ellipse key={a} cx="0" cy={160 - h - 8} rx="5" ry="9" fill={color} opacity=".95" transform={`rotate(${a} 0 ${160 - h})`} />
+            <ellipse key={a} cx="0" cy={160 - h - 8} rx="7.5" ry="11" fill={color} transform={`rotate(${a} 0 ${160 - h})`} />
           ))}
-          <circle cx="0" cy={160 - h} r="4.5" fill="var(--champagne)" />
+          <circle cx="0" cy={160 - h} r="6" fill={cloth.ink} />
         </m.g>
       ) : (
-        <m.circle cx="0" cy={160 - h * 0.45} r="4" fill={color} opacity=".7" initial={{ scale: 0 }} animate={{ scale: 1 }} />
+        <m.circle cx="0" cy={160 - h * 0.45} r="6" fill={color} initial={{ scale: 0 }} animate={{ scale: 1 }} />
       )}
     </g>
   );
@@ -61,14 +62,12 @@ export function GardenScene({ plants }: { plants: Plant[] }) {
   const shown = plants.slice(-12);
   return (
     <svg viewBox="0 0 340 180" className="w-full" role="img" aria-label={`Your garden: ${plants.filter((p) => p.bloomedAt).length} flowers in bloom, ${plants.filter((p) => !p.bloomedAt).length} growing`}>
-      <defs>
-        <linearGradient id="soil" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="var(--sage)" stopOpacity=".35" />
-          <stop offset="1" stopColor="var(--sage)" stopOpacity=".05" />
-        </linearGradient>
-      </defs>
-      <path d="M0 160 C80 148 250 150 340 158 V180 H0Z" fill="url(#soil)" />
-      {shown.length === 0 && <text x="170" y="120" textAnchor="middle" fill="var(--faint)" fontSize="12">Your garden is ready for its first flower</text>}
+      <rect width="340" height="180" fill={cloth.sky} />
+      <circle cx="290" cy="38" r="20" fill={cloth.yellow} />
+      <path d="M0 128 Q90 92 190 120 T340 108 V180 H0Z" fill={cloth.lilac} />
+      <path d="M0 152 Q100 132 200 148 T340 142 V180 H0Z" fill={cloth.cobalt} />
+      <path d="M0 160 Q100 141 200 157 T340 151" stroke={cloth.milk} strokeWidth="2" strokeDasharray="7 6" strokeLinecap="round" fill="none" />
+      {shown.length === 0 && <text x="170" y="120" textAnchor="middle" fill={cloth.ink} fontWeight="600" fontSize="13">Your garden is ready for its first flower</text>}
       {shown.map((p, i) => (
         <Flower key={p.id} plant={p} i={i} x={shown.length === 1 ? 170 : 24 + (i * 292) / (shown.length - 1)} />
       ))}
@@ -106,7 +105,7 @@ export function Garden({ day, onComplete, mode }: GameProps & { mode: "plant" | 
 
   return (
     <Stage className="space-y-5">
-      <div className="rounded-md bg-gradient-to-b from-surface-2 to-surface p-2">
+      <div className="-mx-5 -mt-5">
         <GardenScene plants={garden.plants} />
       </div>
 
@@ -128,7 +127,7 @@ export function Garden({ day, onComplete, mode }: GameProps & { mode: "plant" | 
         <div className="flex flex-wrap gap-2">
           {(Object.keys(categories) as Category[]).map((c) => (
             <Chip key={c} selected={cat === c} onClick={() => setCat(c)}>
-              <span className="mr-1.5 inline-block size-2 rounded-full" style={{ background: categories[c].color }} />
+              <span className="mr-1.5 inline-block size-3 rounded-full border border-[#21123a]/40" style={{ background: categories[c].color }} />
               {categories[c].label}
             </Chip>
           ))}
@@ -138,7 +137,7 @@ export function Garden({ day, onComplete, mode }: GameProps & { mode: "plant" | 
       <div className="space-y-2">
         <p className="text-[14px] font-semibold">{mode === "grow" ? "Something slightly stretching" : "Something small and realistic"}</p>
         {ideas.map((idea) => (
-          <button key={idea} onClick={() => plant(idea)} className="flex min-h-12 w-full items-center justify-between rounded-md border border-line bg-surface-2 px-4 text-left text-[15px] hover:border-accent/50">
+          <button key={idea} onClick={() => plant(idea)} className="flex min-h-12 w-full items-center justify-between rounded-md bg-surface-2 px-4 text-left text-[15.5px] font-medium hover:bg-surface-3">
             {idea} <span className="text-[13px] font-semibold text-accent">Plant</span>
           </button>
         ))}

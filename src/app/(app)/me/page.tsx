@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { brand } from "@/config/brand";
 import { useSession } from "@/components/layout/Providers";
 import { MoodFace } from "@/components/session/CheckIn";
-import { ButtonLink, Chip, Eyebrow, Notice, Title, Toggle, inputCls } from "@/components/ui";
+import { ButtonLink, Chip, Notice, Title, Toggle, inputCls } from "@/components/ui";
 import { IconArrow } from "@/components/ui/icons";
 import { api, setPrefs } from "@/lib/client/actions";
 import { useAppState } from "@/lib/client/store";
@@ -45,8 +45,7 @@ export default function MePage() {
   return (
     <div className="space-y-6 pt-8">
       <div>
-        <Eyebrow>Me</Eyebrow>
-        <Title className="mt-1">{s.prefs.name ? `${s.prefs.name}'s space` : "Your space"}</Title>
+        <Title>{s.prefs.name ? `${s.prefs.name}'s space` : "Your space"}</Title>
       </div>
 
       <section className="card p-5" aria-labelledby="ins-h">
@@ -111,7 +110,7 @@ export default function MePage() {
       <section className="card space-y-4 p-5" aria-labelledby="look-h">
         <h2 id="look-h" className="font-display text-xl">Appearance</h2>
         <div className="flex flex-wrap gap-2">
-          {(["light", "dark", "system"] as const).map((t) => <Chip key={t} selected={(s.prefs.theme ?? "light") === t} onClick={() => setPrefs({ theme: t })}>{t === "system" ? "Match device" : t === "dark" ? "Forest" : "Paper"}</Chip>)}
+          {(["light", "dark", "system"] as const).map((t) => <Chip key={t} selected={(s.prefs.theme ?? "light") === t} onClick={() => setPrefs({ theme: t })}>{t === "system" ? "Match device" : t === "dark" ? "Dark" : "Light"}</Chip>)}
         </div>
         <div className="flex items-center justify-between gap-3">
           <label htmlFor="rm" className="text-[15px]">Reduce motion</label>

@@ -7,6 +7,8 @@ import { brand } from "@/config/brand";
 import { outline, stages } from "@/content/outline";
 import type { JourneyDay } from "@/content/types";
 import { ActivityRenderer } from "@/components/games";
+import { Pip } from "@/components/layout/Art";
+import { Patch } from "@/components/layout/Quilt";
 import { usePriceLabel, useSession } from "@/components/layout/Providers";
 import { CheckIn } from "@/components/session/CheckIn";
 import { Button, ButtonLink, ErrorState, Eyebrow, ProgressDots, Spinner, TopBar, inputCls } from "@/components/ui";
@@ -102,7 +104,7 @@ export default function SessionPage() {
       <div className="mb-6 flex items-center justify-between gap-3">
         <ProgressDots total={6} current={step} label={`Step ${step + 1} of 6`} />
         {step === 0 && progress[n]?.status !== "completed" && (
-          <button onClick={() => setOneMinute(true)} className="text-[13px] font-semibold text-accent underline-offset-4 hover:underline">
+          <button onClick={() => setOneMinute(true)} className="text-[14px] font-bold underline underline-offset-4">
             Hard day? 1-minute version
           </button>
         )}
@@ -119,26 +121,26 @@ export default function SessionPage() {
           {step === 0 && (
             <div>
               <Eyebrow className="mb-2" >{`Week ${day.week} · ${stage.name}`}</Eyebrow>
-              <h1 className="mb-6 font-display text-[2.3rem] leading-[1.05]">{day.title}</h1>
-              <CheckIn
+              <h1 className="mb-6 font-display text-[2.9rem] leading-[0.95]">{day.title}</h1>
+              <div className="card p-5"><CheckIn
                 prompt={day.checkInPrompt}
                 onSkip={() => goto(1)}
                 onSubmit={(mood, feelings) => {
                   addMood(mood, feelings, "day", n);
                   goto(1);
                 }}
-              />
+              /></div>
             </div>
           )}
 
           {step === 1 && (
             <article className="space-y-5">
               <Eyebrow>Today&apos;s idea</Eyebrow>
-              <h2 className="font-display text-[2rem] leading-[1.1]">{day.learn.heading}</h2>
+              <h2 className="font-display text-[2.4rem] leading-[1]">{day.learn.heading}</h2>
               <div className="space-y-4 text-[16.5px] leading-[1.7] text-text/90">
                 {day.learn.body.map((p, i) => <p key={i}>{p}</p>)}
               </div>
-              <p className="rounded-md border border-line bg-surface-2 px-4 py-3 text-[13px] text-muted">
+              <p className="rounded-md bg-surface px-4 py-3 text-[14px] text-muted">
                 <span className="font-semibold text-text">Draws on:</span> {day.learn.basedOn}. This is general self-help information, not personal medical advice.
               </p>
               <Button size="lg" block onClick={() => goto(2)}>Start the activity</Button>
@@ -161,7 +163,7 @@ export default function SessionPage() {
           {step === 3 && (
             <div className="space-y-5">
               <Eyebrow>In real life</Eyebrow>
-              <h2 className="font-display text-[2rem] leading-[1.1]">{day.realWorld.title}</h2>
+              <h2 className="font-display text-[2.4rem] leading-[1]">{day.realWorld.title}</h2>
               <p className="text-[16.5px] leading-[1.7] text-text/90">{day.realWorld.body}</p>
               <div className="card flex items-center gap-4 p-5">
                 <span className="grid size-12 shrink-0 place-items-center rounded-full bg-sage/15 text-sage"><IconCheck /></span>
@@ -187,7 +189,7 @@ function Reflection({ day, onDone }: { day: JourneyDay; onDone: () => void }) {
   return (
     <div className="space-y-5">
       <Eyebrow>Optional reflection</Eyebrow>
-      <h2 className="font-display text-[2rem] leading-[1.1]">A moment to notice</h2>
+      <h2 className="font-display text-[2.4rem] leading-[1]">A moment to notice</h2>
       <p className="text-[15px] text-muted">Write as much or as little as you like. Reflections are encrypted and only you can read them.</p>
       {day.reflection.prompts.map((p, i) => (
         <div key={i} className="space-y-2">
@@ -225,30 +227,16 @@ function Completion({ day }: { day: JourneyDay }) {
   }, [day.day]);
   return (
     <div className="flex flex-col items-center pt-6 text-center">
-      <m.svg width="150" height="150" viewBox="0 0 150 150" aria-hidden initial="h" animate="s">
-        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-          <m.circle
-            key={i}
-            cx={75 + Math.cos((i / 8) * Math.PI * 2) * 52}
-            cy={75 + Math.sin((i / 8) * Math.PI * 2) * 52}
-            r="3"
-            fill="var(--champagne)"
-            variants={{ h: { opacity: 0, scale: 0 }, s: { opacity: [0, 1, 0.5], scale: 1, transition: { delay: 0.3 + i * 0.06, duration: 0.8 } } }}
-          />
-        ))}
-        <m.circle cx="75" cy="75" r="38" fill="var(--accent)" opacity=".15" variants={{ h: { scale: 0 }, s: { scale: 1, transition: { type: "spring", stiffness: 120, damping: 12 } } }} />
-        <m.path
-          d="M58 76l11 11 23-24"
-          stroke="var(--accent)"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          fill="none"
-          variants={{ h: { pathLength: 0 }, s: { pathLength: 1, transition: { delay: 0.25, duration: 0.6 } } }}
-        />
-      </m.svg>
-      <p className="mt-2 text-[13px] font-bold uppercase tracking-[0.16em] text-faint">Day {day.day} complete</p>
-      <h2 className="mt-3 font-display text-[2.1rem] leading-[1.1]">{day.completion}</h2>
+      <div className="relative">
+        <m.div initial={{ scale: 1.7, rotate: -14, opacity: 0 }} animate={{ scale: 1, rotate: -4, opacity: 1 }} transition={{ type: "spring", stiffness: 190, damping: 15, delay: 0.15 }}>
+          <Patch day={day.day} className="size-56 rounded-[1.4rem]" />
+        </m.div>
+        <m.div className="absolute -bottom-6 -right-10" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.7 }}>
+          <Pip className="size-24" />
+        </m.div>
+      </div>
+      <p className="mt-10 text-[15.5px] font-bold">Day {day.day} complete</p>
+      <h2 className="mt-2 font-display text-[2.4rem] leading-[1]">{day.completion}</h2>
       <p className="mt-4 max-w-sm text-[15px] text-muted">
         {day.day < brand.totalDays ? "The next day is open whenever you feel ready, whether that's tomorrow or later. Resting counts too." : "Your journey continues beyond these 30 days, at your own pace."}
       </p>
@@ -301,8 +289,8 @@ function Paywall({ day, title }: { day: number; title: string }) {
       <TopBar back="/journey" />
       <div className="card mt-4 overflow-hidden p-6">
         <span className="grid size-12 place-items-center rounded-full bg-accent/15 text-accent"><IconLock /></span>
-        <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">Day {day}</p>
-        <h1 className="mt-1 font-display text-[2rem] leading-[1.1]">{title}</h1>
+        <p className="mt-4 text-[13px] font-bold text-faint">Day {day}</p>
+        <h1 className="mt-1 font-display text-[2.4rem] leading-[1]">{title}</h1>
         <p className="mt-3 text-[15.5px] leading-relaxed text-muted">
           {brand.freeDays > 0 ? <>You&apos;ve finished the free days. {brand.product.name} unlocks the remaining {brand.totalDays - brand.freeDays} days,</> : <>{brand.product.name} opens all {brand.totalDays} days,</>} all eight mini-games, Night Comfort and unsent letters, for a single {price} payment. There&apos;s no subscription.
         </p>

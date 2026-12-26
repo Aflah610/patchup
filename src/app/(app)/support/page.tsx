@@ -1,14 +1,22 @@
 "use client";
 
-import clsx from "clsx";
 import Link from "next/link";
 import type { ComponentType } from "react";
+import { cloth } from "@/components/layout/cloth";
 import { useSession } from "@/components/layout/Providers";
-import { Eyebrow, Title } from "@/components/ui";
+import { Title } from "@/components/ui";
 import { IconArrow, IconEnvelope, IconLeaf, IconLock, IconMoon, IconPause, IconPen, IconRefresh, IconSearch, IconShield, IconSparkle, IconStar, IconWave } from "@/components/ui/icons";
 import { useAppState } from "@/lib/client/store";
 
 type Tool = { id: string; href: string; title: string; body: string; Icon: ComponentType<{ size?: number }>; free?: boolean; tone: string };
+
+/** Tile cloth and thread per tone. */
+const tiles: Record<string, [string, string]> = {
+  rose: [cloth.tomato, cloth.ink],
+  lavender: ["#21144f", cloth.milk],
+  sage: [cloth.green, "#ffffff"],
+  champagne: [cloth.yellow, cloth.ink],
+};
 
 const supportTools: Tool[] = [
   { id: "guide", href: "/guide", title: "Talk it through", body: "A scripted guide for today's lesson, urges and hard moments.", Icon: IconSparkle, free: true, tone: "champagne" },
@@ -37,42 +45,34 @@ export default function SupportPage() {
   const free = supportTools.filter((t) => t.free && !pinned.includes(t.id));
   const more = supportTools.filter((t) => !t.free && !pinned.includes(t.id));
 
-  const Row = ({ t }: { t: Tool }) => {
+  const Tile = ({ t }: { t: Tool }) => {
     const locked = !t.free && !me?.premium;
+    const look = tiles[t.tone] ?? tiles.rose;
     return (
       <li>
-        <Link href={t.href} className="group flex items-start gap-4 border-b border-line py-4">
-          <span aria-hidden className="mt-1.5 h-2.5 w-2.5 shrink-0" style={{ background: `var(--${t.tone})` }} />
-          <span className="min-w-0 flex-1">
-            <span className="block font-display text-[1.2rem] leading-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{t.title}</span>
-            <span className="mt-0.5 block text-[13.5px] leading-snug text-muted">{t.body}</span>
+        <Link href={t.href} className="flex h-full min-h-[10.5rem] flex-col justify-between gap-4 rounded-[1.5rem] p-4 transition-transform active:scale-[0.97]" style={{ background: look[0], color: look[1] }}>
+          <span className="flex items-start justify-between"><t.Icon size={34} />{locked && <IconLock size={18} />}</span>
+          <span>
+            <span className="block font-display text-[1.4rem] leading-none">{t.title}</span>
+            <span className="mt-1.5 block text-[14px] leading-snug">{t.body}</span>
           </span>
-          <span className="mt-1 text-faint">{locked ? <IconLock size={16} /> : <IconArrow size={16} />}</span>
         </Link>
       </li>
     );
   };
+  const group = (title: string, list: Tool[]) => (
+    <section>
+      <h2 className="mb-3 text-[16px] font-bold">{title}</h2>
+      <ul className="grid grid-cols-2 gap-3">{list.map((t) => <Tile key={t.id} t={t} />)}</ul>
+    </section>
+  );
 
   return (
-    <div className="space-y-7 pt-8">
-      <div>
-        <Eyebrow>Support</Eyebrow>
-        <Title className="mt-1">Tools for hard moments</Title>
-      </div>
-      {pinnedTools.length > 0 && (
-        <section>
-          <h2 className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.2em] text-sage">Your pinned tools</h2>
-          <ul className="border-t border-line-strong">{pinnedTools.map((t) => <Row key={t.id} t={t} />)}</ul>
-        </section>
-      )}
-      <section>
-        <h2 className="mb-3 text-[11.5px] font-bold uppercase tracking-[0.2em] text-sage">For hard moments</h2>
-        <ul className="border-t border-line-strong">{free.map((t) => <Row key={t.id} t={t} />)}</ul>
-      </section>
-      <section>
-        <h2 className={clsx("mb-3 text-[11.5px] font-bold uppercase tracking-[0.2em] text-sage")}>More tools</h2>
-        <ul className="border-t border-line-strong">{more.map((t) => <Row key={t.id} t={t} />)}</ul>
-      </section>
+    <div className="space-y-8 pt-9">
+      <Title>Tools for hard moments</Title>
+      {pinnedTools.length > 0 && group("Your pinned tools", pinnedTools)}
+      {group("When it hurts right now", free)}
+      {group("When you have a little time", more)}
     </div>
   );
 }

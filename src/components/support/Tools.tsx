@@ -84,7 +84,7 @@ export function Letters() {
               </button>
               {open === l.id && l.body && (
                 <m.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-4 space-y-3">
-                  <p className="whitespace-pre-wrap font-display text-[16.5px] leading-[1.7]">{l.body}</p>
+                  <p className="whitespace-pre-wrap font-hand text-[1.7rem] leading-[1.2] text-accent">{l.body}</p>
                   <div className="flex justify-end gap-2 border-t border-line pt-3">
                     {confirm === l.id ? (
                       <>
@@ -188,7 +188,7 @@ export function NightComfort() {
 
       {track ? (
         <section className="rounded-lg border border-line p-6" aria-live="polite">
-          <p className="text-[12px] uppercase tracking-[0.16em] text-faint">{track.title}</p>
+          <p className="text-[12px] text-faint">{track.title}</p>
           <p key={step} className="mt-6 min-h-[96px] font-display text-[1.6rem] leading-snug transition-opacity duration-[2000ms]">{track.steps[step]}</p>
           <div className="mt-6 flex justify-between">
             <Button variant="quiet" size="sm" onClick={() => { setTrack(null); setStep(0); }}>Stop</Button>
@@ -277,7 +277,7 @@ export function BoundaryTracker() {
         <section className="card p-5">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-faint">{b.mode === "no_contact" ? "No contact" : b.mode === "limited" ? "Limited contact" : "Still deciding"}</p>
+              <p className="text-[12px] font-bold text-faint">{b.mode === "no_contact" ? "No contact" : b.mode === "limited" ? "Limited contact" : "Still deciding"}</p>
               <p className="mt-1 font-display text-[2.6rem] leading-none">{sum.totalDays ?? 0}<span className="ml-2 font-sans text-[15px] text-muted">days since you began</span></p>
             </div>
             <Button variant="quiet" size="sm" onClick={() => setEditing(true)}>Edit</Button>
@@ -294,7 +294,7 @@ export function BoundaryTracker() {
       )}
 
       <section className="space-y-2.5">
-        <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-faint">Log a moment</p>
+        <p className="text-[13px] font-bold text-faint">Log a moment</p>
         <div className="grid grid-cols-2 gap-2.5">
           <Button variant="secondary" onClick={() => setLogging("urge_managed")}>I managed an urge</Button>
           <Button variant="secondary" onClick={() => setLogging("contact")}>I reached out</Button>
@@ -322,7 +322,7 @@ export function BoundaryTracker() {
 
       {b.events.length > 0 && (
         <section>
-          <p className="mb-2 text-[13px] font-bold uppercase tracking-[0.14em] text-faint">History</p>
+          <p className="mb-2 text-[13px] font-bold text-faint">History</p>
           <ul className="space-y-2">
             {[...b.events].reverse().slice(0, 30).map((e) => (
               <li key={e.id} className="flex items-start gap-3 rounded-md bg-surface p-3 text-[14px]">

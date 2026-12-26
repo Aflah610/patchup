@@ -5,11 +5,11 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { brand } from "@/config/brand";
-import { Logo, HeroArt } from "@/components/layout/Art";
+import { HeroArt, Logo, Pip } from "@/components/layout/Art";
 import { useSession } from "@/components/layout/Providers";
 import { Button, Field, OptionCard, ProgressDots, inputCls, Notice } from "@/components/ui";
 import { GoogleButton, OrDivider } from "@/components/ui/GoogleButton";
-import { IconBack } from "@/components/ui/icons";
+import { IconBack, IconCheck } from "@/components/ui/icons";
 import { api, setBoundarySettings, setPrefs } from "@/lib/client/actions";
 import { flush, useAppState } from "@/lib/client/store";
 
@@ -134,7 +134,7 @@ export default function Onboarding() {
   const canNext = [true, selReasons.length > 0, true, !!boundary, true, true, true][step];
 
   return (
-    <div className="relative z-10 mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pb-8">
+    <div data-ground={(["pink", "yellow", "sky", "mint", "lilac", "coral", "yellow"] as const)[step]} className="relative z-10 mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pb-8">
       <div className="flex min-h-16 items-center gap-3">
         {step > 0 && step < 6 ? (
           <button onClick={() => go(step - 1)} aria-label="Back" className="grid size-11 place-items-center rounded-full text-muted hover:bg-surface-2">
@@ -146,7 +146,7 @@ export default function Onboarding() {
           </Link>
         )}
         <div className="flex-1">{step > 0 && <ProgressDots total={STEPS} current={step} label="Onboarding progress" />}</div>
-        <Link href="/pause" className="text-[13px] font-semibold text-rose">Pause</Link>
+        <Link href="/pause" className="text-[14px] font-bold">Pause</Link>
       </div>
 
       <AnimatePresence mode="wait" custom={dir}>
@@ -161,8 +161,8 @@ export default function Onboarding() {
         >
           {step === 0 && (
             <div className="flex flex-1 flex-col">
-              <HeroArt className="mx-auto mt-2 w-full max-w-[340px]" />
-              <h1 className="mt-4 font-display text-[2.4rem] leading-[1.05]">{brand.tagline}</h1>
+              <HeroArt className="-mx-5 mt-1 w-[calc(100%+2.5rem)] max-w-none" />
+              <h1 className="mt-6 font-display text-[2.9rem] leading-[0.95]">{brand.tagline}</h1>
               <p className="mt-4 text-[16px] leading-relaxed text-muted">
                 {brand.shortName} is a private 30-day journey for the days after a breakup. Each day has a short idea, an interactive exercise and one small real-world step. Go at your own pace. Nothing resets.
               </p>
@@ -174,7 +174,7 @@ export default function Onboarding() {
                     type="checkbox"
                     checked={adult}
                     onChange={(e) => setAdult(e.target.checked)}
-                    className="mt-0.5 size-5 shrink-0 accent-[var(--color-accent,#4a6a38)]"
+                    className="mt-0.5 size-5 shrink-0 accent-[var(--color-accent,#2a47e8)]"
                   />
                   <span>
                     I confirm I&apos;m 18 or older and agree to the <Link href="/terms" className="font-semibold underline">Terms</Link> and <Link href="/privacy" className="font-semibold underline">Privacy Notice</Link>.
@@ -291,13 +291,14 @@ export default function Onboarding() {
 
           {step === 6 && (
             <div className="flex flex-1 flex-col">
-              <h1 className="mt-6 font-display text-[2.4rem] leading-[1.05]">{name ? `Welcome, ${name}.` : "Welcome."} Let&apos;s start gently.</h1>
+              <Pip className="mt-4 size-36" />
+              <h1 className="mt-3 font-display text-[2.9rem] leading-[0.95]">{name ? `Welcome, ${name}.` : "Welcome."} Let&apos;s start gently.</h1>
               <p className="mt-4 text-[16px] leading-relaxed text-muted">Day 1 takes about eight minutes. You&apos;ll check in, name what you feel, and choose one thing you need today.</p>
               {info && <div className="mt-4"><Notice tone="safe">{info}</Notice></div>}
               <ul className="mt-6 space-y-3 text-[15px]">
-                <li className="flex gap-3"><span className="text-sage">●</span> Skip anything that doesn&apos;t feel right.</li>
-                <li className="flex gap-3"><span className="text-lavender">●</span> Emergency Pause is always one tap away.</li>
-                <li className="flex gap-3"><span className="text-rose">●</span> Missing a day never resets anything.</li>
+                <li className="flex gap-3"><IconCheck size={20} className="shrink-0" /> Skip anything that doesn&apos;t feel right.</li>
+                <li className="flex gap-3"><IconCheck size={20} className="shrink-0" /> Emergency Pause is always one tap away.</li>
+                <li className="flex gap-3"><IconCheck size={20} className="shrink-0" /> Missing a day never resets anything.</li>
               </ul>
               <div className="mt-auto pt-8">
                 <Button size="lg" block onClick={begin}>Begin Day 1</Button>
@@ -321,7 +322,7 @@ function Section({ title, sub, children }: { title: string; sub: string; childre
   return (
     <div className="space-y-5 pt-2">
       <div>
-        <h1 className="font-display text-[2rem] leading-[1.1]">{title}</h1>
+        <h1 className="font-display text-[2.6rem] leading-[0.98]">{title}</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-muted">{sub}</p>
       </div>
       {children}

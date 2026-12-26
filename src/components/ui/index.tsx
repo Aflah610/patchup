@@ -3,15 +3,16 @@
 import clsx from "clsx";
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { Pip } from "@/components/layout/Art";
 import { IconBack, IconRefresh } from "./icons";
 
 type BtnVariant = "primary" | "secondary" | "ghost" | "quiet" | "danger";
 
 const btnBase =
-  "inline-flex select-none items-center justify-center gap-2 rounded-[8px] font-semibold tracking-[-0.005em] transition-[transform,background,color,opacity,box-shadow] duration-150 ease-[var(--ease-soft)] active:translate-y-[2px] active:shadow-none disabled:pointer-events-none disabled:opacity-45";
+  "inline-flex select-none items-center justify-center gap-2 rounded-md font-bold transition-[transform,background,color,opacity] duration-150 ease-[var(--ease-soft)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-45";
 const btnVariants: Record<BtnVariant, string> = {
-  primary: "bg-accent text-accent-ink border border-forest shadow-[0_3px_0_0_var(--marigold)] hover:brightness-110",
-  secondary: "bg-surface text-text border border-line-strong shadow-[0_2px_0_0_var(--line-strong)] hover:bg-surface-2",
+  primary: "bg-button text-button-ink hover:opacity-90",
+  secondary: "bg-surface text-text border-2 border-line-strong hover:bg-surface-2",
   ghost: "text-text underline-offset-4 hover:underline",
   quiet: "text-muted hover:text-text",
   danger: "bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25",
@@ -45,11 +46,11 @@ export function ButtonLink({
 }
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
-  return <p className={clsx("text-[11px] font-bold uppercase tracking-[0.2em] text-sage", className)}>{children}</p>;
+  return <p className={clsx("text-[14.5px] font-semibold text-muted", className)}>{children}</p>;
 }
 
 export function Title({ children, className, as: As = "h1" }: { children: ReactNode; className?: string; as?: "h1" | "h2" | "h3" }) {
-  return <As className={clsx("font-display text-[2.1rem] leading-[1.05] text-text", className)}>{children}</As>;
+  return <As className={clsx("font-display text-[2.6rem] leading-[0.98] text-text", className)}>{children}</As>;
 }
 
 export function Chip({
@@ -66,8 +67,8 @@ export function Chip({
       onClick={onClick}
       {...rest}
       className={clsx(
-        "min-h-11 rounded-[6px] border px-3.5 text-[14px] font-medium transition-all duration-200",
-        selected ? "border-forest bg-marigold text-marigold-ink" : "border-line bg-surface text-muted hover:text-text hover:border-line-strong",
+        "min-h-11 rounded-md border-2 px-3.5 text-[14.5px] font-semibold transition-all duration-200",
+        selected ? "border-forest bg-marigold text-marigold-ink" : "border-transparent bg-surface-2 text-text hover:border-line-strong",
         className,
       )}
     >
@@ -91,23 +92,23 @@ export function OptionCard({
       aria-checked={!!selected}
       onClick={onClick}
       className={clsx(
-        "flex w-full items-start gap-3 rounded-md border p-4 text-left transition-all duration-200",
-        selected ? "border-accent bg-accent/10" : "border-line bg-surface hover:border-line-strong",
+        "flex w-full items-start gap-3 rounded-md border-2 p-4 text-left transition-all duration-200",
+        selected ? "border-forest bg-marigold text-marigold-ink" : "border-transparent bg-surface hover:border-line-strong",
       )}
     >
       {icon && <span className="mt-0.5 text-accent">{icon}</span>}
       <span className="flex-1">
-        <span className="block text-[15px] font-semibold text-text">{title}</span>
-        {detail && <span className="mt-0.5 block text-[13.5px] leading-snug text-muted">{detail}</span>}
+        <span className="block text-[16px] font-semibold">{title}</span>
+        {detail && <span className="mt-0.5 block text-[13.5px] leading-snug opacity-80">{detail}</span>}
       </span>
       <span
         aria-hidden
         className={clsx(
-          "mt-1 grid size-5 shrink-0 place-items-center rounded-full border transition-colors",
-          selected ? "border-accent bg-accent" : "border-line-strong",
+          "mt-1 grid size-5 shrink-0 place-items-center rounded-full border-2 transition-colors",
+          selected ? "border-forest bg-forest" : "border-line-strong",
         )}
       >
-        {selected && <span className="size-2 rounded-full bg-accent-ink" />}
+        {selected && <span className="size-2 rounded-full bg-marigold" />}
       </span>
     </button>
   );
@@ -131,11 +132,11 @@ export function Field({
 }
 
 export const inputCls =
-  "w-full rounded-md border border-line bg-surface-2 px-4 py-3 text-text placeholder:text-faint focus:border-accent focus:outline-none transition-colors";
+  "w-full rounded-md border-2 border-line-strong bg-surface px-4 py-3 text-text placeholder:text-faint focus:border-accent focus:outline-none transition-colors";
 
 export function TopBar({ back, title, right }: { back?: string | (() => void); title?: string; right?: ReactNode }) {
   return (
-    <div className="sticky top-0 z-20 -mx-5 mb-2 flex min-h-14 items-center gap-2 bg-bg/80 px-3">
+    <div className="sticky top-0 z-20 -mx-5 mb-2 flex min-h-14 items-center gap-2 bg-bg px-3">
       {back &&
         (typeof back === "string" ? (
           <Link href={back} aria-label="Back" className="grid size-11 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-text">
@@ -169,15 +170,7 @@ export function Skeleton({ className }: { className?: string }) {
 export function EmptyState({ title, body, action, art }: { title: string; body: string; action?: ReactNode; art?: ReactNode }) {
   return (
     <div className="flex flex-col items-center px-6 py-10 text-center">
-      {art ?? (
-        <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden className="mb-4 text-lavender">
-          <circle cx="44" cy="44" r="30" fill="currentColor" opacity=".08" />
-          <circle cx="44" cy="44" r="18" fill="currentColor" opacity=".12" />
-          <path d="M34 48c4 5 16 5 20 0" stroke="currentColor" strokeWidth="2" strokeLinecap="round" fill="none" />
-          <circle cx="37" cy="39" r="2" fill="currentColor" />
-          <circle cx="51" cy="39" r="2" fill="currentColor" />
-        </svg>
-      )}
+      {art ?? <Pip mood="tender" className="mb-4 size-24" />}
       <p className="font-display text-xl text-text">{title}</p>
       <p className="mt-1.5 max-w-xs text-[14.5px] leading-relaxed text-muted">{body}</p>
       {action && <div className="mt-5">{action}</div>}
@@ -204,7 +197,7 @@ export function ProgressDots({ total, current, label }: { total: number; current
       {Array.from({ length: total }, (_, i) => (
         <span
           key={i}
-          className={clsx("h-1 transition-all duration-500", i < current ? "w-5 bg-accent/60" : i === current ? "w-8 bg-accent" : "w-5 bg-line-strong")}
+          className={clsx("h-2 rounded-full transition-all duration-500", i < current ? "w-4 bg-text" : i === current ? "w-9 bg-text" : "w-4 bg-line-strong")}
         />
       ))}
     </div>
@@ -232,9 +225,9 @@ export function Notice({ children, tone = "info" }: { children: ReactNode; tone?
     <div
       className={clsx(
         "rounded-md border px-4 py-3 text-[13.5px] leading-relaxed",
-        tone === "warn" && "border-champagne/30 bg-champagne/10 text-text",
-        tone === "info" && "border-line bg-surface-2 text-muted",
-        tone === "safe" && "border-sage/30 bg-sage/10 text-text",
+        tone === "warn" && "border-transparent bg-surface text-text",
+        tone === "info" && "border-transparent bg-surface text-muted",
+        tone === "safe" && "border-transparent bg-surface text-text",
       )}
     >
       {children}

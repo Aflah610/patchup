@@ -24,7 +24,7 @@ const TABS = ["Overview", "Payments", "Customers", "Content", "Support", "Safety
 function Stat({ label, value, note }: { label: string; value: string | number; note?: string }) {
   return (
     <div className="card p-5">
-      <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-faint">{label}</p>
+      <p className="text-[12px] font-bold text-faint">{label}</p>
       <p className="mt-2 font-display text-3xl">{value}</p>
       {note && <p className="mt-1 text-[12.5px] text-muted">{note}</p>}
     </div>
@@ -84,7 +84,7 @@ function Payments() {
       <div className="flex flex-wrap gap-2">{["all", "payment", "failed", "refund", "dispute"].map((f) => <Chip key={f} selected={filter === f} onClick={() => setFilter(f)}>{f}</Chip>)}</div>
       <div className="card overflow-x-auto p-0">
         <table className="w-full text-left text-[13.5px]">
-          <thead className="text-[12px] uppercase tracking-wider text-faint"><tr>{["When", "Type", "Status", "Amount", "Provider ID", "User"].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
+          <thead className="text-[12px] text-faint"><tr>{["When", "Type", "Status", "Amount", "Provider ID", "User"].map((h) => <th key={h} className="px-4 py-3">{h}</th>)}</tr></thead>
           <tbody>
             {shown.length === 0 && <tr><td colSpan={6} className="px-4 py-6 text-center text-muted">No transactions yet.</td></tr>}
             {shown.map((t) => (

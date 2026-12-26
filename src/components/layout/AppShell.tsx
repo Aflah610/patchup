@@ -13,6 +13,21 @@ import { useSession } from "./Providers";
 /** Pages an unpaid user may open. */
 export const OPEN_UNPAID = ["/unlock", "/me"];
 
+/** The cloth colour behind each area. Matches the "Grounds" in globals.css. */
+export function groundFor(pathname: string) {
+  const day = Number(pathname.match(/^\/journey\/(\d+)/)?.[1] ?? 0);
+  if (day) return (["pink", "sky", "mint", "yellow"] as const)[Math.min(3, Math.floor((day - 1) / 7))];
+  if (pathname.startsWith("/journey")) return "pink";
+  if (/^\/support\/(wave|universe|night)/.test(pathname)) return "night";
+  if (pathname.startsWith("/support/letters")) return "coral";
+  if (pathname.startsWith("/support/garden")) return "mint";
+  if (pathname.startsWith("/support")) return "sky";
+  if (pathname.startsWith("/guide")) return "lilac";
+  if (pathname.startsWith("/me")) return "lilac";
+  if (pathname.startsWith("/unlock")) return "pink";
+  return "yellow";
+}
+
 const tabs = [
   { href: "/today", label: "Today", Icon: IconToday },
   { href: "/journey", label: "Journey", Icon: IconJourney },
@@ -40,7 +55,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   if (loading || !me?.user || !onboarded || paywalled) {
     return (
-      <div className="relative z-10 grid min-h-dvh place-items-center">
+      <div data-ground={groundFor(pathname)} className="relative z-10 grid min-h-dvh place-items-center">
         {error ? (
           <div className="px-6 text-center">
             <p className="text-muted">We couldn&apos;t reach {brand.shortName}. Check your connection.</p>
@@ -54,7 +69,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col">
+    <div data-ground={groundFor(pathname)} className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[480px] flex-col">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-ink">
         Skip to content
       </a>
@@ -62,8 +77,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
       {!immersive && (
-        <nav aria-label="Main" className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line-strong bg-bg">
-          <ul className="mx-auto grid max-w-[480px] grid-cols-[repeat(4,1fr)_auto] items-stretch">
+        <nav aria-label="Main" className="safe-bottom fixed inset-x-0 bottom-0 z-30 rounded-t-[1.6rem] bg-nav">
+          <ul className="mx-auto grid max-w-[480px] grid-cols-5 items-stretch px-2 pt-1.5">
             {tabs.map(({ href, label, Icon }) => {
               const active = pathname === href || pathname.startsWith(href + "/");
               return (
@@ -71,21 +86,17 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <Link
                     href={href}
                     aria-current={active ? "page" : undefined}
-                    className={clsx(
-                      "relative flex min-h-[3.75rem] flex-col items-center justify-center gap-1 text-[11.5px] tracking-[0.02em] transition-colors",
-                      active ? "font-bold text-text" : "font-medium text-faint hover:text-text",
-                    )}
+                    className={clsx("flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 text-[12px] font-semibold transition-colors", active ? "text-text" : "text-faint hover:text-text")}
                   >
-                    <span aria-hidden className={clsx("absolute inset-x-4 top-0 h-[3px] transition-opacity", active ? "bg-marigold opacity-100" : "opacity-0")} />
-                    <Icon size={20} />
+                    <span className={clsx("grid h-8 w-12 place-items-center rounded-[0.8rem] transition-colors", active && "bg-marigold text-marigold-ink")}><Icon size={21} /></span>
                     {label}
                   </Link>
                 </li>
               );
             })}
-            <li className="border-l border-line">
-              <Link href="/pause" className="flex h-full min-h-[3.75rem] flex-col items-center justify-center gap-1 px-4 text-[11.5px] font-bold tracking-[0.02em] text-rose">
-                <IconPause size={20} />
+            <li>
+              <Link href="/pause" className="flex min-h-[3.75rem] flex-col items-center justify-center gap-0.5 text-[12px] font-semibold text-rose">
+                <span className="grid h-8 w-12 place-items-center rounded-[0.8rem] bg-[#f4442e] text-white"><IconPause size={21} /></span>
                 Pause
               </Link>
             </li>

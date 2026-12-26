@@ -41,7 +41,7 @@ function GardenManager() {
   if (adding) return <Garden day={null} mode="plant" onComplete={() => setAdding(false)} />;
   return (
     <div className="space-y-5">
-      <div className="card p-3"><GardenScene plants={garden.plants} /></div>
+      <div className="card overflow-hidden"><GardenScene plants={garden.plants} /></div>
       <p className="text-[14px] text-muted">{garden.plants.filter((p) => p.bloomedAt).length} in bloom · {growing.length} growing. Nothing here ever wilts.</p>
       {growing.length > 0 && (
         <ul className="space-y-2">
@@ -103,7 +103,7 @@ export default function ToolPage() {
   return (
     <div className="pt-2">
       <TopBar back="/support" />
-      <Title className="mb-5">{t.title}</Title>
+      <Title className="mb-5 mt-1">{t.title}</Title>
       {t.free ? t.render() : <PremiumGate feature={t.title}>{t.render()}</PremiumGate>}
       {tool === "wave" && <div className="mt-5"><Notice>This exercise may not make an urge disappear, and it doesn&apos;t have to. It helps you choose what to do next. <Link href="/pause" className="underline">Emergency Pause</Link></Notice></div>}
     </div>

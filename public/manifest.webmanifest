@@ -6,8 +6,8 @@
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#1c1b29",
-  "theme_color": "#1c1b29",
+  "background_color": "#ffb9d3",
+  "theme_color": "#ffb9d3",
   "categories": ["health", "lifestyle"],
   "icons": [
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },

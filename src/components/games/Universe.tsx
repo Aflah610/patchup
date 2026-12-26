@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import { m } from "motion/react";
 import { useRef, useState } from "react";
+import { cloth } from "@/components/layout/cloth";
 import { Button, Chip, inputCls } from "@/components/ui";
 import { logSession, saveGame, upsertGoal } from "@/lib/client/actions";
 import { uid, useAppState } from "@/lib/client/store";
@@ -13,16 +14,22 @@ export type Star = { id: string; x: number; y: number; label: string; cat: StarC
 export type UniverseState = { stars: Star[]; links: [string, string][] };
 
 const cats: Record<StarCat, { label: string; color: string; ideas: string[] }> = {
-  people: { label: "Friends & family", color: "var(--rose)", ideas: ["My sister", "College friends", "My grandma", "Work friend"] },
-  interests: { label: "Hobbies & creativity", color: "var(--lavender)", ideas: ["Painting", "Hiking", "Live music", "Cooking", "Gaming", "Writing"] },
-  health: { label: "Health", color: "var(--sage)", ideas: ["Morning walks", "Good sleep", "Yoga", "Therapy"] },
-  work: { label: "Career & learning", color: "var(--champagne)", ideas: ["My career", "A course", "A side project", "Reading"] },
-  growth: { label: "Who I'm becoming", color: "color-mix(in oklab, var(--lavender) 60%, var(--champagne))", ideas: ["Being braver", "Travel", "Living alone well"] },
-  values: { label: "Values", color: "var(--text)", ideas: [] },
-  future: { label: "Future goals", color: "var(--champagne)", ideas: [] },
+  people: { label: "Friends & family", color: cloth.tomato, ideas: ["My sister", "College friends", "My grandma", "Work friend"] },
+  interests: { label: "Hobbies & creativity", color: cloth.sky, ideas: ["Painting", "Hiking", "Live music", "Cooking", "Gaming", "Writing"] },
+  health: { label: "Health", color: "#5fd6a0", ideas: ["Morning walks", "Good sleep", "Yoga", "Therapy"] },
+  work: { label: "Career & learning", color: cloth.yellow, ideas: ["My career", "A course", "A side project", "Reading"] },
+  growth: { label: "Who I'm becoming", color: cloth.pink, ideas: ["Being braver", "Travel", "Living alone well"] },
+  values: { label: "Values", color: cloth.milk, ideas: [] },
+  future: { label: "Future goals", color: cloth.yellow, ideas: [] },
 };
 
 const VALUES = ["Kindness", "Curiosity", "Courage", "Connection", "Creativity", "Honesty", "Independence", "Adventure", "Calm", "Growth", "Fun", "Loyalty", "Health", "Purpose"];
+
+/** Four-pointed cut-out star. */
+const starPath = (r: number) => {
+  const k = r * 0.3;
+  return `M0 ${-r} L${k} ${-k} L${r} 0 L${k} ${k} L0 ${r} L${-k} ${k} L${-r} 0 L${-k} ${-k}Z`;
+};
 
 export function Sky({
   state,
@@ -45,7 +52,7 @@ export function Sky({
       ref={ref}
       viewBox="0 0 340 300"
       style={{ height }}
-      className={clsx("w-full rounded-md bg-[radial-gradient(ellipse_at_top,var(--surface-3),var(--bg-deep))]", onSkyClick && "cursor-crosshair")}
+      className={clsx("w-full rounded-lg bg-[#170d3a]", onSkyClick && "cursor-crosshair")}
       role="img"
       aria-label={`Your constellation: ${state.stars.map((s) => s.label).join(", ") || "empty sky"}`}
       onClick={(e) => {
@@ -55,19 +62,21 @@ export function Sky({
       }}
     >
       <rect width="340" height="300" fill="transparent" />
-      {bg.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill="var(--text)" opacity=".25" pointerEvents="none" />)}
+      {bg.map((s, i) => <circle key={i} cx={s.x} cy={s.y} r={s.r} fill={cloth.lilac} opacity=".6" pointerEvents="none" />)}
       {state.links.map(([a, b], i) =>
         byId[a] && byId[b] ? (
-          <m.line key={i} x1={byId[a].x} y1={byId[a].y} x2={byId[b].x} y2={byId[b].y} stroke="var(--lavender)" strokeOpacity=".55" strokeWidth="1.2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8 }} pointerEvents="none" />
+          <m.line key={i} x1={byId[a].x} y1={byId[a].y} x2={byId[b].x} y2={byId[b].y} stroke={cloth.lilac} strokeWidth="2" strokeDasharray="5 4" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8 }} pointerEvents="none" />
         ) : null,
       )}
       {state.stars.map((s, i) => {
         const big = s.cat === "values";
         return (
           <g key={s.id} onClick={(e) => { e.stopPropagation(); onStarClick?.(s.id); }} className={onStarClick ? "cursor-pointer" : undefined}>
-            <m.circle cx={s.x} cy={s.y} r={big ? 14 : 11} fill={cats[s.cat].color} opacity={selected === s.id ? 0.35 : 0.13} initial={{ scale: 0 }} animate={{ scale: 1 }} />
-            <m.circle cx={s.x} cy={s.y} r={big ? 4.5 : 3.2} fill={cats[s.cat].color} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 300, damping: 12 }} style={{ animation: `twinkle ${3 + (i % 4)}s ease-in-out infinite` }} />
-            <text x={s.x} y={s.y + (big ? 24 : 20)} textAnchor="middle" fontSize={big ? 11 : 10} fontWeight={big ? 700 : 500} fill="var(--text)" opacity=".9" pointerEvents="none">{s.label}</text>
+            <circle cx={s.x} cy={s.y} r={16} fill={cloth.milk} opacity={selected === s.id ? 0.3 : 0} />
+            <g transform={`translate(${s.x} ${s.y}) rotate(${(i * 23) % 40})`}>
+              <m.path d={starPath(big ? 14 : 11)} fill={cats[s.cat].color} initial={{ scale: 0, rotate: -60 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 12 }} />
+            </g>
+            <text x={s.x} y={s.y + (big ? 27 : 24)} textAnchor="middle" fontSize={big ? 12.5 : 12} fontWeight={big ? 700 : 600} fill={cloth.milk} pointerEvents="none">{s.label}</text>
           </g>
         );
       })}
@@ -161,7 +170,7 @@ export function Universe({ day, onComplete, mode }: GameProps & { mode: "identit
           </div>
           {mode === "identity" && (
             <div className="flex flex-wrap gap-2 pt-1">
-              {cats[cat].ideas.map((i) => <button key={i} type="button" onClick={() => addStar(i)} className="rounded-full bg-surface-2 px-3 py-1.5 text-[13px] text-muted hover:text-text">+ {i}</button>)}
+              {cats[cat].ideas.map((i) => <button key={i} type="button" onClick={() => addStar(i)} className="min-h-9 rounded-md bg-surface-2 px-3 text-[14px] font-medium text-text">+ {i}</button>)}
             </div>
           )}
         </form>
