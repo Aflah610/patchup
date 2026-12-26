@@ -55,7 +55,7 @@ export default async function Landing() {
             <span className="text-[14.5px] font-semibold">{price} once. No subscription.</span>
           </div>
         </div>
-        <HeroArt className="-mx-5 w-[calc(100%+2.5rem)] max-w-none md:mx-0 md:w-full md:self-end" />
+        <HeroArt className="-mx-5 w-[calc(100%+2.5rem)] max-w-none md:mx-0 md:w-full md:self-end md:rounded-t-[2.5rem] md:bg-[#ff8468] md:pt-10" />
       </section>
 
       <section className="bg-[#14805e] text-white" aria-labelledby="quilt-h">

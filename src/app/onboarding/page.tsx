@@ -162,7 +162,7 @@ export default function Onboarding() {
           {step === 0 && (
             <div className="flex flex-1 flex-col">
               <HeroArt className="-mx-5 mt-1 w-[calc(100%+2.5rem)] max-w-none" />
-              <h1 className="mt-6 font-display text-[2.9rem] leading-[0.95]">{brand.tagline}</h1>
+              <h1 className="mt-6 font-display text-[2.9rem] leading-[0.95]">{brand.tagline.split(/(patch-up)/).map((t, i) => (t === "patch-up" ? <span key={i} className="whitespace-nowrap">{t}</span> : t))}</h1>
               <p className="mt-4 text-[16px] leading-relaxed text-muted">
                 {brand.shortName} is a private 30-day journey for the days after a breakup. Each day has a short idea, an interactive exercise and one small real-world step. Go at your own pace. Nothing resets.
               </p>
